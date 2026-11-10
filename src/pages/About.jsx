@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Helmet } from 'react-helmet';
 import './about.css';
-import abImage from '../assets/about.png';
+import abImage from '../assets/about.webp';
 import ContactSection from '../components/ContactSection';
 import {
   FaUserMd,

@@ -1,46 +1,9 @@
 import React, { useState } from "react";
 import { Helmet } from "react-helmet";
-import { Link } from "react-router-dom";
 import bannerImg from "../assets/Blogs/rail-ambulance.webp";
 import "./Blog1.css";
 
-/* FAQ Item Component */
-const FaqItem = ({ q, a }) => {
-  const [open, setOpen] = useState(false);
-
-  return (
-    <div className={`faq-dropdown-item ${open ? "faq-open" : ""}`}>
-      <button
-        type="button"
-        className="faq-dropdown-question"
-        onClick={() => setOpen(!open)}
-        aria-expanded={open}
-      >
-        <span>{q}</span>
-        <span className="faq-dropdown-icon">
-          <svg
-            width="18"
-            height="18"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <polyline points="6 9 12 15 18 9" />
-          </svg>
-        </span>
-      </button>
-      {open && (
-        <div className="faq-dropdown-answer">
-          <p>{a}</p>
-        </div>
-      )}
-    </div>
-  );
-};
-
+/* FAQ data */
 const faqs = [
   {
     q: "What is a train ambulance service?",
@@ -65,6 +28,62 @@ const faqs = [
   {
     q: "What is the difference between a rail ambulance and a regular train?",
     a: "A regular train is designed for general passengers, whereas a rail ambulance service is specifically coordinated for patients who require medical assistance and supervision during long-distance travel.",
+  },
+];
+
+/* Reusable FAQ item */
+const FaqItem = ({ q, a }) => {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className={`b5-faq-item ${open ? "b5-faq-open" : ""}`}>
+      <button
+        className="b5-faq-question"
+        onClick={() => setOpen(!open)}
+        aria-expanded={open}
+      >
+        <span>{q}</span>
+        <span className="b5-faq-chevron">&#9662;</span>
+      </button>
+      {open && (
+        <div className="b5-faq-answer">
+          <p>{a}</p>
+        </div>
+      )}
+    </div>
+  );
+};
+
+/* How it works steps */
+const howItWorksSteps = [
+  {
+    step: "01",
+    title: "Patient Assessment",
+    desc: "The process starts with understanding the patient's medical condition. Relevant medical reports, prescriptions, current treatment, mobility, oxygen requirements, and other clinical details may be reviewed. This helps determine the level of medical support required during transportation.",
+  },
+  {
+    step: "02",
+    title: "Route and Travel Planning",
+    desc: "The patient's pickup location, destination city, preferred hospital, and travel requirements are considered while planning the journey. For long-distance transfers, the team also needs to coordinate the timing of ground ambulance transportation with the train schedule.",
+  },
+  {
+    step: "03",
+    title: "Train and Medical Arrangements",
+    desc: "Depending on the patient's requirements, suitable railway arrangements and medical support are coordinated. Railway plans may vary with different circumstances like path selection, whether an express or super fast train is available, patient needs and medical staff requirements, etc.",
+  },
+  {
+    step: "04",
+    title: "Ground Ambulance Pickup",
+    desc: "The patient may be transported from the existing hospital or residence to the railway station using a ground ambulance. This is particularly important for bedridden or medically dependent patients who cannot safely travel to the station independently.",
+  },
+  {
+    step: "05",
+    title: "Medical Supervision During the Journey",
+    desc: "During the train journey, the assigned medical team provides care according to the patient's requirements. This may include monitoring vital signs, administering prescribed medicines, managing oxygen, supporting medical equipment, and responding to changes in the patient's condition.",
+  },
+  {
+    step: "06",
+    title: "Destination Transfer",
+    desc: "After reaching the destination station, a ground ambulance can be coordinated to take the patient to the receiving hospital. This creates a bed-to-bed patient transfer, reducing the need for the family to arrange multiple stages of transportation separately.",
   },
 ];
 
@@ -111,13 +130,13 @@ const TrainAmbulanceServicesIndia = () => {
             journey without being constantly monitored and assisted if needed.
           </p>
           <p>
-            <Link to="/">Train ambulance service</Link> is considered an
-            excellent and cost-effective solution in India for such
-            long-distance patient transfers. It's essentially the merger of a
-            train with ambulance services - providing the right medical
-            equipment, health workers on board, ground ambulance assistance,
-            among other things, that allow the patients to move safely from one
-            healthcare center to another without being too physically challenged
+            Train ambulance service is considered an excellent and
+            cost-effective solution in India for such long-distance patient
+            transfers. It's essentially the merger of a train with ambulance
+            services - providing the right medical equipment, health workers on
+            board, ground ambulance assistance, among other things, that allow
+            the patients to move safely from one healthcare center to another
+            without being too physically challenged
           </p>
           <p>
             With this article, you get a comprehensive explanation of what train
@@ -126,6 +145,12 @@ const TrainAmbulanceServicesIndia = () => {
             make a reservation for it, as well as the factors that determine
             train ambulance cost, in general, etc.
           </p>
+          <p>
+            <a href="/" style={{ textDecoration: "underline" }}>
+              Train Ambulance
+            </a>
+          </p>
+
           {/* What Is */}
           <h2>What Is a Train Ambulance Service?</h2>
           <p>
@@ -192,68 +217,17 @@ const TrainAmbulanceServicesIndia = () => {
           </p>
           <p>A typical process involves the following steps:</p>
 
-          <h3>1. Patient Assessment</h3>
-          <p>
-            The process starts with understanding the patient's medical
-            condition. Relevant medical reports, prescriptions, current
-            treatment, mobility, oxygen requirements, and other clinical details
-            may be reviewed.
-          </p>
-          <p>
-            This helps determine the level of medical support required during
-            transportation.
-          </p>
-          <h3>2. Route and Travel Planning</h3>
-          <p>
-            The patient's pickup location, destination city, preferred hospital,
-            and travel requirements are considered while planning the journey.
-          </p>
-          <p>
-            For long-distance transfers, the team also needs to coordinate the
-            timing of ground ambulance transportation with the train schedule.
-          </p>
-          <h3>3. Train and Medical Arrangements</h3>
-          <p>
-            Depending on the patient's requirements, suitable railway
-            arrangements and medical support are coordinated.
-          </p>
-          <p>
-            If passengers or relatives of train ambulance patients want to know
-            something about their IRCTC medical transportation, they also have
-            to know that railway ticketing and patient transport have their
-            respective separate procedures. Railway plans may vary with the
-            different circumstances like path selection, whether an express or
-            super fast train is available, patient needs and medical staff
-            requirements, etc.
-          </p>
-          <h3>4. Ground Ambulance Pickup</h3>
-          <p>
-            The patient may be transported from the existing hospital or
-            residence to the railway station using a ground ambulance.
-          </p>
-          <p>
-            This is particularly important for bedridden or medically dependent
-            patients who cannot safely travel to the station independently.
-          </p>
-          <h3>5. Medical Supervision During the Journey</h3>
-          <p>
-            During the train journey, the assigned medical team provides care
-            according to the patient's requirements.
-          </p>
-          <p>
-            This may include monitoring vital signs, administering prescribed
-            medicines, managing oxygen, supporting medical equipment, and
-            responding to changes in the patient's condition.
-          </p>
-          <h3>6. Destination Transfer</h3>
-          <p>
-            After reaching the destination station, a ground ambulance can be
-            coordinated to take the patient to the receiving hospital.
-          </p>
-          <p>
-            This creates a bed-to-bed patient transfer, reducing the need for
-            the family to arrange multiple stages of transportation separately.
-          </p>
+          <div className="b5-cost-factors">
+            {howItWorksSteps.map((s, i) => (
+              <div key={i} className="b5-cost-card">
+                <div className="b5-cost-num">{s.step}</div>
+                <div>
+                  <h3>{s.title}</h3>
+                  <p>{s.desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
 
           {/* Equipment */}
           <h2>What Medical Equipment Can Be Available?</h2>
@@ -305,8 +279,8 @@ const TrainAmbulanceServicesIndia = () => {
           {/* Cost */}
           <h2>Train Ambulance Cost in India</h2>
           <p>
-            One of the most common questions families ask is: &ldquo;How much
-            does a train ambulance cost?&rdquo;
+            One of the most common questions families ask is: &ldquo;How much does a
+            train ambulance cost?&rdquo;
           </p>
           <p>
             There is no single fixed train ambulance price for every patient
@@ -351,9 +325,9 @@ const TrainAmbulanceServicesIndia = () => {
             found online.
           </p>
           <p>
-            <Link to="/" style={{ textDecoration: "underline" }}>
+            <a href="/" style={{ textDecoration: "underline" }}>
               train ambulance
-            </Link>
+            </a>
           </p>
 
           {/* Comparison Table */}
@@ -374,12 +348,8 @@ const TrainAmbulanceServicesIndia = () => {
               </thead>
               <tbody>
                 <tr>
-                  <td className="b5-cell-plain">
-                    Designed for general passengers
-                  </td>
-                  <td className="b5-cell-plain">
-                    Arranged for medical patient transportation
-                  </td>
+                  <td className="b5-cell-plain">Designed for general passengers</td>
+                  <td className="b5-cell-plain">Arranged for medical patient transportation</td>
                 </tr>
                 <tr>
                   <td className="b5-cell-plain">No dedicated medical team</td>
@@ -400,9 +370,7 @@ const TrainAmbulanceServicesIndia = () => {
                   </td>
                 </tr>
                 <tr>
-                  <td className="b5-cell-plain">
-                    Family manages most arrangements
-                  </td>
+                  <td className="b5-cell-plain">Family manages most arrangements</td>
                   <td>
                     <span className="b5-cell-check">
                       <span className="b5-check-mark">✓</span>
@@ -411,9 +379,7 @@ const TrainAmbulanceServicesIndia = () => {
                   </td>
                 </tr>
                 <tr>
-                  <td className="b5-cell-plain">
-                    Not designed for continuous patient monitoring
-                  </td>
+                  <td className="b5-cell-plain">Not designed for continuous patient monitoring</td>
                   <td>
                     <span className="b5-cell-check">
                       <span className="b5-check-mark">✓</span>
@@ -422,9 +388,7 @@ const TrainAmbulanceServicesIndia = () => {
                   </td>
                 </tr>
                 <tr>
-                  <td className="b5-cell-plain">
-                    May not be appropriate for bedridden patients
-                  </td>
+                  <td className="b5-cell-plain">May not be appropriate for bedridden patients</td>
                   <td>
                     <span className="b5-cell-check">
                       <span className="b5-check-mark">✓</span>
@@ -509,16 +473,19 @@ const TrainAmbulanceServicesIndia = () => {
             single well-planned transfer.
           </p>
           <p>
-            <Link to="/trainambulance" style={{ textDecoration: "underline" }}>
+            <a
+              href="https://humancaretrainambulance.com/trainambulance"
+              style={{ textDecoration: "underline" }}
+            >
               Humancare Train Ambulance
-            </Link>
+            </a>
           </p>
 
           {/* FAQ */}
-          <h2>Frequently Asked Questions</h2>
-          <div className="faq-dropdown-list">
-            {faqs.map((faq, index) => (
-              <FaqItem key={index} q={faq.q} a={faq.a} />
+          <h2 className="b5-faq-heading">Frequently Asked Questions</h2>
+          <div className="b5-faq-list">
+            {faqs.map((faq, i) => (
+              <FaqItem key={i} q={faq.q} a={faq.a} />
             ))}
           </div>
 
@@ -541,6 +508,21 @@ const TrainAmbulanceServicesIndia = () => {
             Train Ambulance to discuss the patient's medical requirements,
             route, and transfer arrangements.
           </p>
+
+          {/* CTA Banner */}
+          <div className="b5-cta-banner">
+            <div className="b5-cta-content">
+              <h3>Plan a Safe Long-Distance Patient Transfer</h3>
+              <p>
+                Contact Humancare Train Ambulance with the patient's medical
+                details and travel requirements. We will assess the requirements
+                and coordinate the medical and transportation arrangements.
+              </p>
+            </div>
+            <a href="tel:+919833997373" className="b5-cta-btn">
+              &#128222; Call Now - 24x7
+            </a>
+          </div>
         </div>
       </section>
     </>

@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Helmet } from "react-helmet";
-import bannerImg from "../assets/Blogs/Humancare-Train-Ambulance-from-Kolkata-to-Vellore.webp";
+import bannerImg from "../assets/Blogs/humancare-train-ambulance-from-kolkata-to-vellore.webp";
 import "./Blog1.css";
 
 /* FAQ data */

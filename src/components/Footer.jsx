@@ -13,7 +13,7 @@ const Footer = () => {
       <div className="footer-container">
         <div className="footer-column">
           <div className="footer-logo">
-<img src={logo} alt="Logo" className="logo-image"  />
+<img src={logo} alt="Logo" className="logo-image" loading="lazy" decoding="async"  />
           </div>
           <p className="footer-description">
             Providing professional emergency medical services 24/7, ensuring the highest standard of care when you need it most.

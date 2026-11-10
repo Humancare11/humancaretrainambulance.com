@@ -6,7 +6,7 @@
  * -------------------------------------------------------------------------
  */
 
-import React, { useState, useRef } from "react";
+import React, { useState } from "react";
 import "./TrainAmbulanceVaranasi.css";
 import train1 from "../../assets/City/Mumbai/train-ambulance-the-right-choice-for-a-patient-in-mumbai.webp";
 import train2 from "../../assets/City/TAM-Varanasi/train-ambulance-service-in-varanasi.webp";

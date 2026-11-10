@@ -64,6 +64,8 @@ const Bhubaneswar = lazy(() => import("./pages/City-Pages/Bhubaneswar"));
 const Chandigarh = lazy(() => import("./pages/City-Pages/Chandigarh"));
 const Coimbatore = lazy(() => import("./pages/City-Pages/Coimbatore"));
 const Vellore = lazy(() => import("./pages/City-Pages/Vellore"));
+const Kanpur = lazy(() => import("./pages/City-Pages/Kanpur"));
+const Prayagraj = lazy(() => import("./pages/City-Pages/Prayagraj"));
 
 // Google ADS
 const LandingPage = lazy(() => import("./ads/LandingPage"));
@@ -287,6 +289,15 @@ function App() {
             element={<Vellore />}
           />
 
+          <Route
+            path="/train-ambulance-services-in-kanpur"
+            element={<Kanpur />}
+          />
+          <Route
+            path="/train-ambulance-services-in-prayagraj"
+            element={<Prayagraj />}
+          />
+
           {/* ----------------Ads--------------- */}
           <Route path="/train-ambulance-services" element={<LandingPage />} />
           <Route path="/rail-ambulance-services" element={<Core />} />
@@ -304,15 +315,7 @@ function App() {
             path="/blogs/what-makes-humancare-the-best-rail-ambulance-service-in-india"
             element={<Blog1 />}
           />
-          <Route
-            path="/blogs/what-makes-humancare-the-best-rail-ambulance-service-in-india"
-            element={<Blog1 />}
-          />
 
-          <Route
-            path="/blogs/train-ambulance-charges-vs-air-ambulance-cost"
-            element={<Blog2 />}
-          />
           <Route
             path="/blogs/train-ambulance-charges-vs-air-ambulance-cost"
             element={<Blog2 />}
@@ -322,12 +325,7 @@ function App() {
             path="/blogs/irctc-train-ambulance-booking-guide"
             element={<Blog3 />}
           />
-          <Route
-            path="/blogs/irctc-train-ambulance-booking-guide"
-            element={<Blog3 />}
-          />
 
-          <Route path="/blogs/inside-a-train-ambulance" element={<Blog4 />} />
           <Route path="/blogs/inside-a-train-ambulance" element={<Blog4 />} />
 
           <Route

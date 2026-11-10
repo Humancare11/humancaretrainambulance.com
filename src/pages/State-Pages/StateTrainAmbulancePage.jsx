@@ -6,7 +6,7 @@ import "./StateTrainAmbulancePage.css";
    Swap this object (or move it to states.js and pass it as the
    `data` prop) to regenerate the whole page for another state.
    ============================================================ */
-export const maharashtraData = {
+const maharashtraData = {
   state: "Maharashtra",
   slug: "train-ambulance-service-in-maharashtra",
 

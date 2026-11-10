@@ -1,5 +1,5 @@
-import React, { useState } from "react";
-import "./ContactSection.css";
+import React, { useRef, useState } from "react";
+import "./contactsection.css";
 
 const ContactSection = () => {
   const [formData, setFormData] = useState({
@@ -15,41 +15,56 @@ const ContactSection = () => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
+  // Same-origin PHP endpoint (backend/routes/contact.php); override for other hosts via VITE_CONTACT_API_URL.
+  const CONTACT_API_URL =
+    import.meta.env.VITE_CONTACT_API_URL || "/backend/api/contact";
+  const startedAt = useRef(Date.now());
+  const [submitting, setSubmitting] = useState(false);
+  const inFlight = useRef(false); // synchronous guard (state updates are async)
+
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (inFlight.current) return; // prevents duplicate submissions on double click
+    inFlight.current = true;
+    setSubmitting(true);
+    setStatus({ type: "", message: "" });
 
     try {
-      const res = await fetch(
-        "https://humancaretrainambulance.com/Contact.php",
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(formData),
-        },
-      );
+      const res = await fetch(CONTACT_API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...formData,
+          website: e.target.elements.website?.value || "", // honeypot (must stay empty)
+          started_at: startedAt.current,
+        }),
+      });
 
-      const result = await res.json();
+      let result = {};
+      try {
+        result = await res.json();
+      } catch {
+        // non-JSON response -> handled below
+      }
 
-      if (result.status === "success") {
+      if (res.ok && (result.success === true || result.status === "success")) {
         setStatus({
           type: "success",
           message: result.message || "Message sent successfully!",
         });
-        setFormData({
-          name: "",
-          email: "",
-          number: "",
-          service: "",
-          message: "",
-        });
+        setFormData({ name: "", email: "", number: "", service: "", message: "" });
+        startedAt.current = Date.now();
       } else {
         setStatus({
           type: "error",
-          message: result.message || "Something went wrong.",
+          message: result.message || "Something went wrong. Please try again.",
         });
       }
-    } catch (error) {
+    } catch {
       setStatus({ type: "error", message: "Network error. Please try again." });
+    } finally {
+      inFlight.current = false;
+      setSubmitting(false);
     }
   };
 
@@ -96,7 +111,7 @@ const ContactSection = () => {
       <div className="contact-form-column">
         <form className="contact-form" onSubmit={handleSubmit}>
           {status.message && (
-            <p style={{ color: status.type === "success" ? "green" : "red" }}>
+            <p role="status" style={{ color: status.type === "success" ? "green" : "red" }}>
               {status.message}
             </p>
           )}
@@ -163,8 +178,18 @@ const ContactSection = () => {
             className="form-textarea"
           ></textarea>
 
-          <button type="submit" className="send-enquiry-button">
-            Send Enquiry
+          {/* honeypot: hidden from people, bots fill it in */}
+          <input
+            type="text"
+            name="website"
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+            style={{ position: "absolute", left: "-9999px", width: 1, height: 1, opacity: 0 }}
+          />
+
+          <button type="submit" className="send-enquiry-button" disabled={submitting}>
+            {submitting ? "Sending..." : "Send Enquiry"}
           </button>
         </form>
       </div>

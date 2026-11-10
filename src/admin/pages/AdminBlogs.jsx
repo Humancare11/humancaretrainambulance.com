@@ -148,7 +148,7 @@ export default function AdminBlogs() {
                   <h2>{item.title}</h2>
                   <p className="adm-blog-slug">/{item.slug}</p>
                   <dl className="adm-blog-meta">
-                    <div><dt>Category</dt><dd>Existing page</dd></div>
+                    <div><dt>Category</dt><dd>Uncategorized</dd></div>
                     <div><dt>Published</dt><dd>{dateLabel(item.date)}</dd></div>
                   </dl>
                   <div className="adm-blog-actions">

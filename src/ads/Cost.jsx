@@ -1,7 +1,7 @@
 import React from 'react';
 import { Helmet } from 'react-helmet';
 import "./core.css";
-import serv3 from "../assets/trainsec.png";
+import serv3 from "../assets/trainsec.webp";
 import {
   Phone,
   MessageCircle,
@@ -62,7 +62,7 @@ function Cost() {
     },
   ];
 
-  const supportBullets = [
+  const _supportBullets = [
     "Train ambulance support for long-distance patient transportation",
     "Rail ambulance arrangements based on patient medical requirements",
     "ICU-level medical equipment options for patients who require advanced support",
@@ -323,7 +323,7 @@ function Cost() {
           </div>
 
           <div className="core-section-two-image">
-            <img src={serv3} alt="Train Ambulance Service in India" />
+            <img src={serv3} alt="Train Ambulance Service in India" loading="lazy" decoding="async" />
           </div>
         </div>
       </section>

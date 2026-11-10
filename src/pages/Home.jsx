@@ -35,7 +35,7 @@ const TestimonialsSection = lazy(() =>
 );
 const ContactSection = lazy(() => import("../components/ContactSection"));
 
-const Rail = new URL("../assets/contact.png", import.meta.url).href;
+const Rail = new URL("../assets/contact.webp", import.meta.url).href;
 const Railcost = new URL(
   "../assets/Train Ambulance cost In India.png",
   import.meta.url,

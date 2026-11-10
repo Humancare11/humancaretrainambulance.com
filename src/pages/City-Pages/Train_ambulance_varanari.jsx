@@ -32,7 +32,7 @@
  * -------------------------------------------------------------------------
  */
 
-import React, { useState, useRef } from "react";
+import React, { useState } from "react";
 import "./TrainAmbulanceVaranasi.css";
 import train1 from "../../assets/City/TAM-Varanasi/rail-ambulance-service-in-varanasi.webp";
 import train2 from "../../assets/City/TAM-Varanasi/train-ambulance-service-in-varanasi.webp";
@@ -986,27 +986,6 @@ function SeoHead() {
    ========================================================================= */
 function TrainAmbulanceVaranasiPage() {
   const [openFaq, setOpenFaq] = useState(0);
-  const [formSuccess, setFormSuccess] = useState(false);
-  const formRef = useRef(null);
-  const successRef = useRef(null);
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    const form = formRef.current;
-    if (form && !form.checkValidity()) {
-      form.reportValidity();
-      return;
-    }
-    // TODO: replace with actual submission (fetch to your API / CRM / lead endpoint)
-    setFormSuccess(true);
-    if (form) form.reset();
-    if (successRef.current) {
-      successRef.current.scrollIntoView({
-        behavior: "smooth",
-        block: "center",
-      });
-    }
-  };
 
   return (
     <>

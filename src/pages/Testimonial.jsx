@@ -1,7 +1,7 @@
 import React from 'react';
 import { Helmet } from 'react-helmet';
 import './testimonial.css';
-import abImage from '../assets/testimonial.png';
+import abImage from '../assets/testimonial.webp';
 import TestimonialsSection from '../components/TestimonialsSection';
 import ContactSection from '../components/ContactSection';
 import {

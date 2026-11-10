@@ -1,6 +1,6 @@
 import React from "react";
 import { Helmet } from "react-helmet";
-import abImage from "../assets/contact.png";
+import abImage from "../assets/contact.webp";
 import "./contact.css";
 import ContactSection from "../components/ContactSection";
 import { FaPhoneAlt, FaWhatsapp } from "react-icons/fa";

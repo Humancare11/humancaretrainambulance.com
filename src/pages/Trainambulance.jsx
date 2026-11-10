@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { Helmet } from 'react-helmet';
 import './trainambulance.css';
-import abImage from '../assets/trainbanner.png';
-import trainsec from '../assets/trainsec.png';
+import abImage from '../assets/trainbanner.webp';
+import trainsec from '../assets/trainsec.webp';
 import ContactSection from '../components/ContactSection';
 import {
   FaPhoneAlt,
@@ -192,7 +192,7 @@ function Trainambulance() {
         <div className="ta-about-inner">
           <div className="ta-about-grid">
             <div className="ta-about-image">
-              <img src={trainsec} alt="Train Ambulance medical setup" className="ta-about-img" />
+              <img src={trainsec} alt="Train Ambulance medical setup" className="ta-about-img" loading="lazy" decoding="async" />
             </div>
             <div className="ta-about-content">
               <span className="ta-label">Why Train Ambulance?</span>

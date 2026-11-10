@@ -48,3 +48,16 @@ CREATE TABLE IF NOT EXISTS blogs (
     KEY idx_blogs_category_id (category_id),
     CONSTRAINT fk_blogs_category FOREIGN KEY (category_id) REFERENCES categories(id) ON DELETE SET NULL ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Added by migration 2026_11_10_001 (kept here so fresh installs get it too)
+CREATE TABLE IF NOT EXISTS request_attempts (
+    id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    scope VARCHAR(20) NOT NULL,
+    ip_hash CHAR(64) NOT NULL,
+    subject_hash CHAR(64) NULL,
+    success TINYINT(1) NOT NULL DEFAULT 0,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (id),
+    KEY idx_attempts_ip (scope, ip_hash, created_at),
+    KEY idx_attempts_subject (scope, subject_hash, created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

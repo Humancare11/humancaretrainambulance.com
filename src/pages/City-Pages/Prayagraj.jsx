@@ -679,9 +679,19 @@ function Prayagraj() {
                 {FAQS.map(([q, a], i) => {
                   const open = openFaq === i;
                   return (
-                    <div className={`kl-faq-item${open ? " kl-open" : ""}`} key={q}>
-                      <button className="kl-faq-q" aria-expanded={open} onClick={() => setOpenFaq(open ? -1 : i)}>
-                        {q}<span className="kl-plus">+</span>
+                    <div
+                      className={`kl-faq-item${open ? " kl-open" : ""}`}
+                      key={q}
+                    >
+                      <button
+                        className="kl-faq-q"
+                        aria-expanded={open}
+                        onClick={() => setOpenFaq(open ? -1 : i)}
+                      >
+                        {q}
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                          <path d="M6 9l6 6 6-6" />
+                        </svg>
                       </button>
                       <div className="kl-faq-a"><p>{a}</p></div>
                     </div>

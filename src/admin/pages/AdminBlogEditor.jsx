@@ -365,7 +365,10 @@ export default function AdminBlogEditor() {
     setForm((current) => {
       const links = [...(current.metadata.related_links || [])];
       links[index] = { ...links[index], [field]: value };
-      return { ...current, metadata: { ...current.metadata, related_links: links } };
+      return {
+        ...current,
+        metadata: { ...current.metadata, related_links: links },
+      };
     });
   };
 
@@ -613,13 +616,13 @@ export default function AdminBlogEditor() {
               value={form.metadata.focus_keyword}
               onChange={(value) => updateMetadata("focus_keyword", value)}
             />
-            <Field
+            {/* <Field
               label="Secondary keywords"
               name="secondary-keywords"
               value={(form.metadata.secondary_keywords || []).join(", ")}
               onChange={(value) => updateMetadata("secondary_keywords", value)}
               hint="Separate keywords with commas."
-            />
+            /> */}
             <Field
               label="Canonical URL"
               name="canonical-url"
@@ -782,7 +785,9 @@ export default function AdminBlogEditor() {
                     label={`Link ${index + 1} title`}
                     name={`related-link-title-${index}`}
                     value={link.title}
-                    onChange={(value) => updateRelatedLink(index, "title", value)}
+                    onChange={(value) =>
+                      updateRelatedLink(index, "title", value)
+                    }
                   />
                   <Field
                     label="URL (https://... or /blogs/post-slug)"

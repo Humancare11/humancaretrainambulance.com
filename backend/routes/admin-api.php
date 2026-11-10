@@ -18,7 +18,7 @@ require_once __DIR__ . '/../middleware/AuthMiddleware.php';
 
 /* ── CORS (dev only) ──────────────────────────────────────── */
 $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
-$allowedOrigins = array_filter(array_map('trim', explode(',', env('CORS_ORIGINS', 'http://localhost:5173,http://localhost:3000'))));
+$allowedOrigins = array_filter(array_map('trim', explode(',', env('CORS_ORIGINS', ''))));
 if (in_array($origin, $allowedOrigins, true)) {
     header('Access-Control-Allow-Origin: ' . $origin);
     header('Access-Control-Allow-Credentials: true');
@@ -35,8 +35,32 @@ function adminJsonResponse(array $payload, int $code = 200): void
 {
     http_response_code($code);
     header('Content-Type: application/json; charset=utf-8');
+    header('Cache-Control: no-store');
+    header('X-Content-Type-Options: nosniff');
     echo json_encode($payload, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
     exit;
+}
+
+/** One log line per admin action (ids only - no content, e-mail or IP). */
+function adminAudit(string $action, int $blogId = 0): void
+{
+    error_log(sprintf('[admin-audit] admin=%d action=%s blog=%d', (int)($_SESSION['admin_id'] ?? 0), $action, $blogId));
+}
+
+/** Delete an uploaded image file when no other post still uses it. */
+function removeOrphanUpload(?string $path, int $exceptBlogId): void
+{
+    if (!is_string($path) || !preg_match('#^/backend/uploads/blog-images/([A-Za-z0-9._-]+)$#', $path, $m)) {
+        return;
+    }
+    $stmt = getDatabaseConnection()->prepare('SELECT COUNT(*) FROM blogs WHERE featured_image = :p AND id <> :id');
+    $stmt->execute([':p' => $path, ':id' => $exceptBlogId]);
+    if ((int)$stmt->fetchColumn() === 0) {
+        $file = __DIR__ . '/../uploads/blog-images/' . $m[1];
+        if (is_file($file)) {
+            @unlink($file);
+        }
+    }
 }
 
 function isAdmin(): bool
@@ -104,7 +128,12 @@ try {
         $input  = jsonBody() ?: $_POST;
         $result = AuthController::login($input);
         if (!$result['success']) {
-            adminJsonResponse($result, 401);
+            $status = (int)($result['status'] ?? 401);
+            if ($status === 429 && isset($result['retry_after'])) {
+                header('Retry-After: ' . (int)$result['retry_after']);
+            }
+            unset($result['status']);
+            adminJsonResponse($result, $status);
         }
         ensureSessionStarted();
         $admin = Admin::findById((int)$_SESSION['admin_id']);
@@ -248,11 +277,17 @@ try {
         if ($blog === null) {
             adminJsonResponse(['success' => false, 'message' => 'Blog not found.'], 404);
         }
+        $blogMeta = json_decode((string)($blog['metadata'] ?? ''), true);
+        if (empty($blog['category_id']) || trim((string)$blog['featured_image']) === '' || trim((string)$blog['author']) === ''
+            || trim((string)(is_array($blogMeta) ? ($blogMeta['featured_image_alt'] ?? '') : '')) === '') {
+            adminJsonResponse(['success' => false, 'message' => 'Publishing requires a category, author, featured image, and image alt text.'], 422);
+        }
         $publishedAt = $blog['published_at'] ?? null;
         if (empty($publishedAt)) {
             $publishedAt = date('Y-m-d H:i:s');
         }
         Blog::updateStatus($id, 'published', $publishedAt);
+        adminAudit('blog_publish', $id);
         adminJsonResponse(['success' => true, 'message' => 'Blog published.']);
     }
 
@@ -266,6 +301,7 @@ try {
             adminJsonResponse(['success' => false, 'message' => 'Blog not found.'], 404);
         }
         Blog::updateStatus($id, 'draft', null);
+        adminAudit('blog_unpublish', $id);
         adminJsonResponse(['success' => true, 'message' => 'Blog unpublished (moved to draft).']);
     }
 
@@ -298,6 +334,7 @@ try {
         if (!$result['success']) {
             adminJsonResponse($result, 422);
         }
+        adminAudit('blog_create', (int)($result['id'] ?? 0));
         adminJsonResponse($result, 201);
     }
 
@@ -330,6 +367,7 @@ try {
         if (!$result['success']) {
             adminJsonResponse($result, 422);
         }
+        adminAudit('blog_update', $id);
         adminJsonResponse($result);
     }
 
@@ -346,6 +384,8 @@ try {
         if (!$deleted) {
             adminJsonResponse(['success' => false, 'message' => 'Blog could not be deleted.'], 500);
         }
+        removeOrphanUpload($blog['featured_image'] ?? null, $id);
+        adminAudit('blog_delete', $id);
         adminJsonResponse(['success' => true, 'message' => 'Blog deleted successfully.']);
     }
 

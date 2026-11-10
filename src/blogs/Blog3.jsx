@@ -239,6 +239,20 @@ const Blog3 = () => {
             onboard facilities — being informed helps you make the best choice
             during emergencies.
           </p>
+          {/* CTA Banner */}
+          <div className="b5-cta-banner">
+            <div className="b5-cta-content">
+              <h3>Book a Train Ambulance with Humancare</h3>
+              <p>
+                Contact Humancare Train Ambulance with the patient's medical
+                details, current location, destination, and required travel date.
+                Our team will assess and coordinate the complete medical transfer.
+              </p>
+            </div>
+            <a href="tel:+919833997373" className="b5-cta-btn">
+              &#128222; Call Now - 24x7
+            </a>
+          </div>
         </div>
       </section>
     </>

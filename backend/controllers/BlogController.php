@@ -166,7 +166,8 @@ class BlogController
         $title = sanitizeText((string)($input['title'] ?? ''));
         $slug = trim((string)($input['slug'] ?? ''));
         $excerpt = sanitizeText((string)($input['excerpt'] ?? ''));
-        $content = (string)($input['content'] ?? '');
+        // Sanitised on write as well as on output (defence in depth for the admin editor, which re-opens stored HTML).
+        $content = safeHtml((string)($input['content'] ?? ''));
         $author = sanitizeText((string)($input['author'] ?? ''));
         $tags = sanitizeText((string)($input['tags'] ?? ''));
         $metaTitle = sanitizeText((string)($input['meta_title'] ?? ''));
@@ -213,6 +214,9 @@ class BlogController
         }
 
         $featuredImage = sanitizeText((string)($input['featured_image'] ?? ''));
+        if (!blogFieldUrlIsValid($featuredImage)) {
+            return ['success' => false, 'message' => 'Featured image must be an uploaded image path or a valid URL.'];
+        }
         if ($uploadedFile !== null && ($uploadedFile['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE) {
             $uploadResult = UploadController::uploadBlogImage($uploadedFile);
             if (!$uploadResult['success']) {
@@ -278,7 +282,8 @@ class BlogController
         $title = sanitizeText((string)($input['title'] ?? ''));
         $slug = trim((string)($input['slug'] ?? ''));
         $excerpt = sanitizeText((string)($input['excerpt'] ?? ''));
-        $content = (string)($input['content'] ?? '');
+        // Sanitised on write as well as on output (defence in depth for the admin editor, which re-opens stored HTML).
+        $content = safeHtml((string)($input['content'] ?? ''));
         $author = sanitizeText((string)($input['author'] ?? ''));
         $tags = sanitizeText((string)($input['tags'] ?? ''));
         $metaTitle = sanitizeText((string)($input['meta_title'] ?? ''));
@@ -327,6 +332,9 @@ class BlogController
         $featuredImage = array_key_exists('featured_image', $input)
             ? sanitizeText((string)$input['featured_image'])
             : ($blog['featured_image'] ?? '');
+        if (!blogFieldUrlIsValid($featuredImage)) {
+            return ['success' => false, 'message' => 'Featured image must be an uploaded image path or a valid URL.'];
+        }
         if ($uploadedFile !== null && ($uploadedFile['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE) {
             $uploadResult = UploadController::uploadBlogImage($uploadedFile);
             if (!$uploadResult['success']) {

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, FileText, FolderOpen, Globe, Pencil, Plus } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import fallbackImage from '../../assets/logo.webp';
+import staticBlogs from '../staticBlogs';
 
 const metricCards = [
   { key: 'total', label: 'Total blogs', icon: FileText, tone: 'blue' },
@@ -61,7 +62,7 @@ export default function AdminDashboard() {
         {metricCards.map(({ key, label, icon, tone }) => (
           <article className="adm-stat-card" key={key}>
             <span className={`adm-stat-icon ${tone}`}>{React.createElement(icon, { size: 21, 'aria-hidden': true })}</span>
-            <div><strong className="adm-stat-val">{stats?.[key] ?? 0}</strong><span className="adm-stat-label">{label}</span></div>
+            <div><strong className="adm-stat-val">{(stats?.[key] ?? 0) + (key === 'total' || key === 'published' ? staticBlogs.length : 0)}</strong><span className="adm-stat-label">{label}</span></div>
           </article>
         ))}
       </section>

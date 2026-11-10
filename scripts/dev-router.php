@@ -33,6 +33,13 @@ if (preg_match('#^/backend/api/admin/(login|logout|me|stats|upload|categories|bl
     return true;
 }
 
+// Contact form API
+if (preg_match('#^/backend/api/contact/?$#', $path)) {
+    $_SERVER['SCRIPT_FILENAME'] = $root . '/backend/routes/contact.php';
+    require $_SERVER['SCRIPT_FILENAME'];
+    return true;
+}
+
 // Public API
 if (preg_match('#^/backend/api/(blogs|categories)/?$#', $path) || preg_match('#^/backend/api/blogs/[^/]+/?$#', $path)) {
     $_SERVER['SCRIPT_FILENAME'] = $root . '/backend/routes/api.php';

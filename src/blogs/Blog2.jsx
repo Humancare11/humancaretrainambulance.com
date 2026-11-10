@@ -181,6 +181,20 @@ const Blog2 = () => {
             train or seeking details on rail ambulance cost, Humancare ensures
             the perfect balance between affordability and quality care.
           </p>
+          {/* CTA Banner */}
+          <div className="b5-cta-banner">
+            <div className="b5-cta-content">
+              <h3>Need a Train Ambulance? Talk to Humancare</h3>
+              <p>
+                Contact Humancare Train Ambulance with the patient's medical
+                details and travel requirements. We will evaluate the most
+                appropriate and cost-effective medical transportation option.
+              </p>
+            </div>
+            <a href="tel:+919833997373" className="b5-cta-btn">
+              &#128222; Call Now - 24x7
+            </a>
+          </div>
         </div>
       </section>
     </>

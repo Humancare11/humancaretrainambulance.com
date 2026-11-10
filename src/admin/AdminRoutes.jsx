@@ -1,5 +1,6 @@
 import React from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
+import { Helmet } from "react-helmet";
 import { AuthProvider } from "./context/AuthContext";
 import ProtectedRoute from "./components/ProtectedRoute";
 import AdminLayout from "./components/AdminLayout";
@@ -17,6 +18,10 @@ import AdminCategories from "./pages/AdminCategories";
 export default function AdminRoutes() {
   return (
     <AuthProvider>
+      <Helmet>
+        <meta name="robots" content="noindex, nofollow" />
+        <title>Admin | Humancare</title>
+      </Helmet>
       <Routes>
         <Route path="login" element={<AdminLogin />} />
         <Route element={<ProtectedRoute />}>

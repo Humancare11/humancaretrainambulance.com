@@ -236,6 +236,11 @@ export default [
     "changefreq": "weekly"
   },
   {
+    "path": "/train-ambulance-services-in-kanpur",
+    "priority": "0.8",
+    "changefreq": "weekly"
+  },
+  {
     "path": "/train-ambulance-services-in-kolkata",
     "priority": "0.8",
     "changefreq": "weekly"
@@ -257,6 +262,11 @@ export default [
   },
   {
     "path": "/train-ambulance-services-in-patna",
+    "priority": "0.8",
+    "changefreq": "weekly"
+  },
+  {
+    "path": "/train-ambulance-services-in-prayagraj",
     "priority": "0.8",
     "changefreq": "weekly"
   },

@@ -45,6 +45,31 @@ function publicBlogData(array $blog): array
     ];
 }
 
+/**
+ * Slim payload for the blog LIST (cards): no article body and no heavy metadata.
+ * The full post, including sanitised content, is served by GET /backend/api/blogs/:slug.
+ */
+function publicBlogListData(array $blog): array
+{
+    $metadata = json_decode((string)($blog['metadata'] ?? ''), true);
+    $metadata = is_array($metadata) ? $metadata : [];
+    return [
+        'id' => (int)$blog['id'],
+        'title' => $blog['title'],
+        'slug' => $blog['slug'],
+        'excerpt' => $blog['excerpt'],
+        'featured_image' => $blog['featured_image'],
+        'author' => $blog['author'],
+        'category' => [
+            'id' => isset($blog['category_id']) ? (int)$blog['category_id'] : null,
+            'name' => $blog['category_name'] ?? null,
+        ],
+        'published_at' => $blog['published_at'],
+        'updated_at' => $blog['updated_at'],
+        'metadata' => array_intersect_key($metadata, ['featured_image_alt' => true]),
+    ];
+}
+
 function routeApiRequest(): void
 {
     $method = strtoupper($_SERVER['REQUEST_METHOD'] ?? 'GET');
@@ -64,7 +89,7 @@ function routeApiRequest(): void
         $total = Blog::countPublished();
         jsonResponse([
             'success' => true,
-            'data' => array_map('publicBlogData', $posts),
+            'data' => array_map('publicBlogListData', $posts),
             'pagination' => [
                 'page' => $page,
                 'per_page' => $perPage,

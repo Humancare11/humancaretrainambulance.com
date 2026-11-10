@@ -1,5 +1,8 @@
 <?php
 
+// Variables already present in the real process environment win over any .env file (12-factor).
+$GLOBALS['__process_env_keys'] = array_keys(getenv() ?: []);
+
 function loadEnvFile(string $path): void
 {
     if (!is_file($path)) {
@@ -27,6 +30,10 @@ function loadEnvFile(string $path): void
 
         if ($value !== '' && ($value[0] === '"' || $value[0] === "'")) {
             $value = trim($value, "\"'");
+        }
+
+        if (in_array($key, $GLOBALS['__process_env_keys'], true)) {
+            continue;
         }
 
         $_ENV[$key] = $value;
@@ -63,13 +70,44 @@ function env(string $key, mixed $default = null): mixed
     return $default;
 }
 
+function appIsProduction(): bool
+{
+    return strtolower((string)env('APP_ENV', '')) === 'production';
+}
+
+/**
+ * Database settings come ONLY from the environment (.env). There are no
+ * fallback credentials: a missing or unsafe configuration stops the request.
+ */
 function databaseConfig(): array
 {
+    $host = env('DB_HOST');
+    $name = env('DB_NAME');
+    $user = env('DB_USER');
+    $password = env('DB_PASSWORD'); // may be empty only outside production
+
+    $missing = [];
+    foreach (['DB_HOST' => $host, 'DB_NAME' => $name, 'DB_USER' => $user, 'DB_PASSWORD' => $password] as $key => $value) {
+        if ($value === null || ($key !== 'DB_PASSWORD' && trim((string)$value) === '')) {
+            $missing[] = $key;
+        }
+    }
+    if ($missing !== []) {
+        // Names of the missing settings only - never their values.
+        error_log('Database configuration incomplete; missing: ' . implode(', ', $missing));
+        throw new RuntimeException('Database is not configured.');
+    }
+
+    if (appIsProduction() && (strtolower((string)$user) === 'root' || (string)$password === '')) {
+        error_log('Refusing to start in production with the root DB user or an empty DB password.');
+        throw new RuntimeException('Database configuration is not allowed in production.');
+    }
+
     return [
-        'host' => env('DB_HOST', '127.0.0.1'),
-        'name' => env('DB_NAME', 'tam_blog_local'),
-        'user' => env('DB_USER', 'root'),
-        'password' => env('DB_PASSWORD', ''),
+        'host' => (string)$host,
+        'name' => (string)$name,
+        'user' => (string)$user,
+        'password' => (string)$password,
         'charset' => 'utf8mb4',
     ];
 }
@@ -85,16 +123,22 @@ function getDatabaseConnection(): PDO
         $config['charset']
     );
 
-    $pdo = new PDO(
-        $dsn,
-        $config['user'],
-        $config['password'],
-        [
-            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-            PDO::ATTR_EMULATE_PREPARES => false,
-        ]
-    );
+    try {
+        $pdo = new PDO(
+            $dsn,
+            $config['user'],
+            $config['password'],
+            [
+                PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+                PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+                PDO::ATTR_EMULATE_PREPARES => false,
+            ]
+        );
+    } catch (PDOException $exception) {
+        // Log only the driver error code; the message can contain host/user details.
+        error_log('Database connection failed (code ' . $exception->getCode() . ').');
+        throw new RuntimeException('Database is unavailable.');
+    }
 
     // Keep MySQL NOW() in the same timezone as PHP date()/time().
     $pdo->exec("SET time_zone = '" . date('P') . "'");
