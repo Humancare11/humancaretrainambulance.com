@@ -8,7 +8,8 @@ RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:[0-9]+)?$ [NC]
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
 # ── Block direct access to internal backend folders/files ─────
-RewriteCond %{THE_REQUEST} \s/backend/(config|controllers|models|helpers|middleware|database|routes|admin)/ [NC,OR]
+RewriteCond %{THE_REQUEST} \s/backend/(config|controllers|models|helpers|middleware|database|routes|admin|services)/ [NC,OR]
+RewriteCond %{THE_REQUEST} \s/backend/vendor/ [NC,OR]
 RewriteCond %{THE_REQUEST} \s/backend/(index\.php|blog\.php|test-db\.php|README\.md)[\s?] [NC]
 RewriteRule ^ - [F,L]
 
@@ -16,7 +17,7 @@ RewriteRule ^ - [F,L]
 RewriteRule ^$ - [F,L]
 
 # ── Protect sensitive files ──────────────────────────────────
-<FilesMatch "(^\.env|^\.git|\.(sql|md|log|bak|orig|ini|sh|yml|yaml|lock)$)">
+<FilesMatch "(^\.env|^\.git|^composer\.(json|lock)$|\.(sql|md|log|bak|orig|ini|sh|yml|yaml|lock)$)">
     Require all denied
 </FilesMatch>
 
@@ -31,6 +32,8 @@ RewriteRule ^api/admin/blogs/?$ /backend/routes/admin-api.php [L,QSA]
 RewriteRule ^api/admin/blogs/([0-9]+)/publish/?$ /backend/routes/admin-api.php [L,QSA]
 RewriteRule ^api/admin/blogs/([0-9]+)/unpublish/?$ /backend/routes/admin-api.php [L,QSA]
 RewriteRule ^api/admin/blogs/([0-9]+)/?$ /backend/routes/admin-api.php [L,QSA]
+RewriteRule ^api/admin/contact-enquiries/?$ /backend/routes/admin-api.php [L,QSA]
+RewriteRule ^api/admin/contact-enquiries/([0-9]+)/?$ /backend/routes/admin-api.php [L,QSA]
 
 # ── Contact form API ─────────────────────────────────────────
 RewriteRule ^api/contact/?$ /backend/routes/contact.php [L,QSA]

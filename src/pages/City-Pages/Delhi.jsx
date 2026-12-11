@@ -6,8 +6,8 @@
  * -------------------------------------------------------------------------
  */
 
-import React, { useState } from "react";
 import "./TrainAmbulanceVaranasi.css";
+import FAQSection from "../../components/FAQSection";
 import train1 from "../../assets/City/Delhi/medical-transport-team-with-patient-stretcher-at-delhi-railway-station.webp";
 import train2 from "../../assets/City/Delhi/train-ambulance-cost-estimate.webp";
 import HeroBanner from "../../assets/City/Delhi/train-ambulance-service-in-delhi.jpg";
@@ -25,7 +25,7 @@ const CONTACT = {
   email: "ops@humancareworldwide.com",
   domain: "https://www.humancaretrainambulance.com",
   pageUrl:
-    "https://www.humancaretrainambulance.com/train-ambulance-services-in-delhi",
+    "https://www.humancaretrainambulance.com/india/delhi/train-ambulance-service-in-delhi",
 };
 
 /* =========================================================================
@@ -770,7 +770,6 @@ function SeoHead() {
    PAGE COMPONENT
    ========================================================================= */
 function Delhi() {
-  const [openFaq, setOpenFaq] = useState(0);
 
   return (
     <>
@@ -1230,46 +1229,17 @@ function Delhi() {
           </section>
 
           {/* ============ FAQ ============ */}
-          <section className="kl-section" id="faqs">
-            <div className="kl-container">
-              <div className="kl-section-head kl-center">
-                <span className="kl-eyebrow">COMMON QUESTIONS</span>
-                <h2>
-                  Train Ambulance Service in Delhi — Frequently Asked Questions
-                </h2>
-                <p>
-                  Answers to common questions families ask about arranging a
-                  train ambulance in Delhi, medical support, booking, routes and
-                  patient transportation by rail. These FAQs are also structured
-                  to support clear answers for search engines and AI-generated
-                  results.
-                </p>
-              </div>
-              <div className="kl-faq-list" id="faqList">
-                {FAQS.map(([q, a], i) => {
-                  const open = openFaq === i;
-                  return (
-                    <div
-                      className={`kl-faq-item${open ? " kl-open" : ""}`}
-                      key={q}
-                    >
-                      <button
-                        className="kl-faq-q"
-                        aria-expanded={open}
-                        onClick={() => setOpenFaq(open ? -1 : i)}
-                      >
-                        {q}
-                        <span className="kl-plus">+</span>
-                      </button>
-                      <div className="kl-faq-a">
-                        <p>{a}</p>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          </section>
+          <FAQSection
+            eyebrow="Common questions"
+            title={"Frequently Asked Questions About Train Ambulance in Delhi"}
+            description="Answers about train ambulance support in Delhi, including medical care, booking, routes, and patient transfers."
+            className="location-faq"
+            id="faqs"
+            faqs={FAQS.map(([question, answer]) => ({
+              question: question.replace(/^\d+\.\s*/, ""),
+              answer,
+            }))}
+          />
 
           {/* ============ FINAL CTA ============ */}
           <section className="kl-section kl-section-dark">

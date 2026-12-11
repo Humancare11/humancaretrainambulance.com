@@ -49,6 +49,25 @@ CREATE TABLE IF NOT EXISTS blogs (
     CONSTRAINT fk_blogs_category FOREIGN KEY (category_id) REFERENCES categories(id) ON DELETE SET NULL ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+CREATE TABLE IF NOT EXISTS contact_enquiries (
+    id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(150) NOT NULL,
+    phone VARCHAR(20) NOT NULL,
+    service VARCHAR(40) NOT NULL,
+    message TEXT NOT NULL,
+    status ENUM('new', 'contacted', 'in_progress', 'resolved', 'closed') NOT NULL DEFAULT 'new',
+    email_status ENUM('pending', 'sent', 'failed') NOT NULL DEFAULT 'pending',
+    admin_notes TEXT NULL,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    PRIMARY KEY (id),
+    KEY idx_contact_status_created (status, created_at),
+    KEY idx_contact_created (created_at),
+    KEY idx_contact_email (email),
+    KEY idx_contact_phone (phone)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 -- Added by migration 2026_11_10_001 (kept here so fresh installs get it too)
 CREATE TABLE IF NOT EXISTS request_attempts (
     id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,

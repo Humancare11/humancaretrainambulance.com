@@ -4,7 +4,8 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "node scripts/start-local-dev.mjs",
+    "dev:frontend": "vite",
     "prebuild": "node generate-sitemap.js",
     "build": "vite build && node generate-sitemap.js",
     "lint": "eslint .",

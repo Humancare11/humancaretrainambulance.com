@@ -14,6 +14,22 @@
 $root = dirname(__DIR__);
 $path = rawurldecode((string)parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH));
 
+// XAMPP's configured session directory can be unwritable by the PHP built-in
+// server user. Keep local admin sessions in a private, user-writable temp folder
+// so PHP warnings do not corrupt JSON API responses.
+if (PHP_SAPI === 'cli-server') {
+    $tempRoot = getenv('TEMP') ?: (getenv('TMP') ?: sys_get_temp_dir());
+    $sessionPath = rtrim($tempRoot, "/\\") . DIRECTORY_SEPARATOR . 'humancaretrainambulance-php-sessions';
+    if ((!is_dir($sessionPath) && !@mkdir($sessionPath, 0700, true) && !is_dir($sessionPath)) || !is_writable($sessionPath)) {
+        error_log('Local PHP session directory is unavailable.');
+        http_response_code(503);
+        header('Content-Type: application/json; charset=utf-8');
+        echo json_encode(['success' => false, 'message' => 'Local PHP sessions are unavailable.']);
+        return true;
+    }
+    ini_set('session.save_path', $sessionPath);
+}
+
 // Uploaded images (static, images only)
 if (preg_match('#^/backend/uploads/blog-images/[A-Za-z0-9._-]+\.(png|jpe?g|gif|webp)$#i', $path)) {
     $file = $root . $path;
@@ -26,8 +42,9 @@ if (preg_match('#^/backend/uploads/blog-images/[A-Za-z0-9._-]+\.(png|jpe?g|gif|w
 }
 
 // Admin API
-if (preg_match('#^/backend/api/admin/(login|logout|me|stats|upload|categories|blogs)/?$#', $path)
-    || preg_match('#^/backend/api/admin/blogs/[0-9]+(/(publish|unpublish))?/?$#', $path)) {
+if (preg_match('#^/backend/api/admin/(login|logout|me|stats|upload|categories|blogs|contact-enquiries)/?$#', $path)
+    || preg_match('#^/backend/api/admin/blogs/[0-9]+(/(publish|unpublish))?/?$#', $path)
+    || preg_match('#^/backend/api/admin/contact-enquiries/[0-9]+/?$#', $path)) {
     $_SERVER['SCRIPT_FILENAME'] = $root . '/backend/routes/admin-api.php';
     require $_SERVER['SCRIPT_FILENAME'];
     return true;

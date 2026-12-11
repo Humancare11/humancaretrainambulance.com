@@ -9,6 +9,7 @@ import AdminDashboard from "./pages/AdminDashboard";
 import AdminBlogs from "./pages/AdminBlogs";
 import AdminBlogEditor from "./pages/AdminBlogEditor";
 import AdminCategories from "./pages/AdminCategories";
+import AdminContactEnquiries from "./pages/AdminContactEnquiries";
 
 /**
  * Entry point for everything under /admin/*.
@@ -31,6 +32,7 @@ export default function AdminRoutes() {
             <Route path="blogs/new" element={<AdminBlogEditor />} />
             <Route path="blogs/edit/:id" element={<AdminBlogEditor />} />
             <Route path="categories" element={<AdminCategories />} />
+            <Route path="contact-enquiries" element={<AdminContactEnquiries />} />
           </Route>
         </Route>
         <Route path="*" element={<Navigate to="/admin/dashboard" replace />} />

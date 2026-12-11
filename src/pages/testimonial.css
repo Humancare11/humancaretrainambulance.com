@@ -1,5 +1,5 @@
 /* =========================================================
-   testimonial.css — Premium redesign (white/grey/blue)
+   Testimonial page proof-led layout
    ========================================================= */
 
 :root {
@@ -58,18 +58,18 @@
 .tm-hero-section {
   position: relative;
   isolation: isolate;
-  min-height: 640px;
-  padding: 100px 24px 76px;
+  min-height: 700px;
+  padding: 112px 24px 72px;
   background:
-    radial-gradient(ellipse at 78% 30%, rgba(69,123,157,0.42), transparent 35%),
-    linear-gradient(135deg, #142a49 0%, #1d3557 52%, #24496b 100%);
+    radial-gradient(ellipse at 82% 5%, rgba(49, 60, 143, 0.34), transparent 38%),
+    linear-gradient(135deg, #0a004c 0%, #0a004c 55%, #0a004c 100%);
   overflow: hidden;
 }
 
 .tm-hero-section::before {
   position: absolute; top: 8%; right: 8%;
   width: 240px; height: 240px;
-  border-radius: 50%; background: rgba(230,57,70,0.12);
+  border-radius: 50%; background: rgba(171,30,48,0.2);
   filter: blur(2px); z-index: -1; content: "";
   pointer-events: none;
 }
@@ -77,7 +77,7 @@
 .tm-hero-section::after {
   position: absolute; bottom: 4%; left: 28%;
   width: 180px; height: 180px;
-  border-radius: 50%; background: rgba(255,255,255,0.07);
+  border-radius: 50%; background: rgba(49,60,143,0.22);
   filter: blur(2px); z-index: -1; content: "";
   pointer-events: none;
 }
@@ -86,10 +86,19 @@
 
 .tm-hero-grid {
   display: grid;
-  grid-template-columns: minmax(0,1.05fr) minmax(0,0.95fr);
-  gap: clamp(42px,7vw,96px);
-  align-items: center;
-  min-height: 480px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 30px;
+  justify-items: center;
+}
+
+.tm-hero-content {
+  max-width: 860px;
+  text-align: center;
+}
+
+.tm-hero-buttons,
+.tm-hero-trust-strip {
+  justify-content: center;
 }
 
 .tm-hero-title {
@@ -99,6 +108,10 @@
   line-height: 1.06;
   color: #fff;
   margin: 0 0 16px;
+}
+
+#root .site-hero .tm-hero-title.site-hero__title {
+  font-size: clamp(2.35rem, 4.2vw, 3.6rem);
 }
 
 .tm-hero-subtitle {
@@ -153,14 +166,14 @@
 
 .tm-hero-image-wrapper { position: relative; display: flex; justify-content: center; padding: 14px; }
 .tm-hero-card {
-  position: relative; max-width: 540px; width: 100%; padding: 12px;
+  position: relative; max-width: 860px; width: 100%; padding: 12px;
   border: 1px solid rgba(255,255,255,0.55); border-radius: 28px;
-  background: rgba(255,255,255,0.17); transform: rotate(1deg);
+  background: rgba(255,255,255,0.17); transform: none;
   box-shadow: 0 32px 80px rgba(5,18,37,0.35), inset 0 1px 0 rgba(255,255,255,0.55);
   backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
 }
 .tm-hero-img {
-  width: 100%; min-height: 300px; max-height: 400px;
+  width: 100%; min-height: 260px; max-height: 340px;
   border-radius: 19px; object-fit: cover; display: block;
 }
 .tm-hero-image-note {
@@ -182,7 +195,7 @@
 /* ── Metrics ── */
 .tm-metrics-section {
   padding: clamp(52px,6vw,80px) 24px;
-  background: #fff;
+  background: var(--tm-light);
 }
 .tm-metrics-inner {
   max-width: 1100px; margin: 0 auto;
@@ -192,7 +205,7 @@
 .tm-metric-card {
   display: flex; flex-direction: column; align-items: center;
   padding: 30px 22px; border-radius: var(--tm-radius);
-  background: var(--tm-light); border: 1px solid rgba(255,255,255,0.95);
+  background: #fff; border: 1px solid rgba(57,50,102,0.12);
   box-shadow: var(--tm-shadow);
   text-align: center;
   transition: transform 200ms, border-color 200ms;
@@ -245,6 +258,7 @@
   background: #fff0f0; border: 1px solid rgba(230,57,70,0.12);
   display: flex; align-items: center; justify-content: center;
   font-size: 1.8rem; margin: 0 auto 16px;
+  filter: grayscale(1);
 }
 .tm-partner-name { font-size: 1.05rem; font-weight: 750; color: var(--tm-blue); margin: 0 0 6px; }
 .tm-partner-desc { font-size: 0.9rem; color: var(--tm-muted); }
@@ -253,8 +267,8 @@
 .tm-cta-section {
   padding: clamp(60px,8vw,100px) 24px;
   background:
-    radial-gradient(ellipse at 82% 5%, rgba(69,123,157,0.45), transparent 35%),
-    linear-gradient(135deg, #142a49 0%, #1d3557 58%, #24496b 100%);
+    radial-gradient(ellipse at 82% 5%, rgba(49,60,143,0.55), transparent 40%),
+    linear-gradient(125deg, var(--brand-blue), var(--brand-light-blue));
   text-align: center;
 }
 .tm-cta-inner { max-width: 700px; margin: 0 auto; }
@@ -301,4 +315,146 @@
 }
 @media (max-width: 480px) {
   .tm-partner-grid { grid-template-columns: 1fr; }
+}
+
+/* Page layout rules moved from site-page-ui.css. */
+/* Shared section and card treatment for the main pages, following /india. */
+#root
+  :is(
+    .home-refresh,
+    .about-page-ui,
+    .train-page-ui,
+    .testimonial-page-ui,
+    .blog-page-ui,
+    .contact-page
+  ) {
+  --page-navy: #1d2853;
+  --page-blue: #313c8f;
+  --page-red: var(--brand-red);
+  --page-ink: #18213c;
+  --page-muted: #61708a;
+  --page-line: #dce3ed;
+  --page-soft: #f5f7fb;
+  color: var(--page-ink);
+  font-family: "IBM Plex Sans", "Segoe UI", Arial, sans-serif;
+}
+
+#root
+  :is(.about-page-ui, .train-page-ui, .testimonial-page-ui)
+  > section:not(.site-hero):not(.hc-faq) {
+  padding-block: clamp(68px, 8vw, 104px);
+}
+
+#root
+  :is(.about-page-ui, .train-page-ui, .testimonial-page-ui)
+  :is(
+    .ab-intro-section,
+    .ab-services-section,
+    .ab-values-section,
+    .ab-commitment-section,
+    .ab-diff-section,
+    .ta-about-section,
+    .ta-how-section,
+    .ta-benefits-section,
+    .tm-metrics-section,
+    .tm-reviews-section,
+    .tm-network-section
+  ) {
+  background-color: #fff;
+}
+
+#root
+  :is(.about-page-ui, .train-page-ui, .testimonial-page-ui)
+  :is(
+    .ab-values-section,
+    .ab-diff-section,
+    .ta-benefits-section,
+    .tm-network-section
+  ) {
+  background-color: var(--page-soft);
+}
+
+#root
+  :is(.about-page-ui, .train-page-ui, .testimonial-page-ui)
+  :is(.ab-section-heading, .ta-section-heading, .tm-section-heading) {
+  color: var(--page-navy);
+  font-family: "IBM Plex Sans", "Segoe UI", Arial, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+}
+
+#root
+  :is(.about-page-ui, .train-page-ui, .testimonial-page-ui)
+  :is(
+    .ab-intro-text,
+    .ab-services-text,
+    .ab-commitment-text,
+    .ab-diff-text,
+    .ta-about-text,
+    .ta-how-desc,
+    .ta-benefit-desc,
+    .tm-section-desc,
+    .tm-partner-desc
+  ) {
+  color: var(--page-muted);
+  line-height: 1.75;
+}
+
+#root
+  :is(.about-page-ui, .train-page-ui, .testimonial-page-ui)
+  :is(.ab-label, .ta-label, .tm-label) {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--page-red);
+  font-family: "IBM Plex Mono", "Courier New", monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+
+#root .testimonial-page-ui :is(.tm-metric-card, .tm-partner-card) {
+  border: 1px solid var(--page-line);
+  border-radius: 14px;
+  background: linear-gradient(150deg, #fff, #f8faff);
+  box-shadow: 0 4px 16px rgba(29, 40, 83, 0.055);
+}
+
+#root
+  :is(.about-page-ui, .train-page-ui, .testimonial-page-ui)
+  :is(
+    .ab-commitment-card:hover,
+    .ab-diff-card:hover,
+    .ta-how-card:hover,
+    .ta-benefit-card:hover,
+    .tm-metric-card:hover,
+    .tm-partner-card:hover
+  ) {
+  border-color: #c5cede;
+  box-shadow: 0 14px 30px rgba(29, 40, 83, 0.1);
+  transform: translateY(-4px);
+}
+
+#root .testimonial-page-ui .tm-cta-section {
+  background:
+    radial-gradient(
+      ellipse at 82% 5%,
+      rgba(84, 101, 190, 0.34),
+      transparent 38%
+    ),
+    linear-gradient(135deg, #171f46 0%, #222e62 55%, #1d2853 100%);
+}
+
+#root
+  :is(.about-page-ui, .train-page-ui, .testimonial-page-ui)
+  .ab-section-heading::after,
+#root
+  :is(.about-page-ui, .train-page-ui, .testimonial-page-ui)
+  .ta-section-heading::after,
+#root
+  :is(.about-page-ui, .train-page-ui, .testimonial-page-ui)
+  .tm-section-heading::after {
+  display: none;
 }

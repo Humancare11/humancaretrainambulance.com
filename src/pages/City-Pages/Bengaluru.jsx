@@ -6,8 +6,8 @@
  * -------------------------------------------------------------------------
  */
 
-import React, { useState } from "react";
 import "./TrainAmbulanceVaranasi.css";
+import FAQSection from "../../components/FAQSection";
 import train1 from "../../assets/City/Bengaluru/what-is-a-train-ambulance-service.webp";
 import train2 from "../../assets/City/Bengaluru/what-determines-train-ambulance-cost-in-bengaluru.webp";
 import HeroBanner from "../../assets/City/Bengaluru/train-ambulance-service-in-bengaluru.webp";
@@ -25,7 +25,7 @@ const CONTACT = {
   email: "ops@humancareworldwide.com",
   domain: "https://www.humancaretrainambulance.com",
   pageUrl:
-    "https://www.humancaretrainambulance.com/train-ambulance-services-in-bengaluru",
+    "https://www.humancaretrainambulance.com/india/karnataka/train-ambulance-service-in-bengaluru",
 };
 
 /* =========================================================================
@@ -365,19 +365,19 @@ const ROUTES = [
 
 const BOOKING = [
   [
-    "1. Call or WhatsApp Us",
+    "Call or WhatsApp Us",
     "Share the patient's current condition, pickup location in Bengaluru, present hospital details and the destination city with our coordination team.",
   ],
   [
-    "2. Get a Transfer Plan & Quote",
+    "Get a Transfer Plan & Quote",
     "We assess the patient's medical requirements, check suitable train and berth options, arrange the appropriate medical team and provide the expected transfer cost.",
   ],
   [
-    "3. Confirm & Prepare",
+    "Confirm & Prepare",
     "After confirmation, our team coordinates with the treating hospital, prepares the required medical equipment and arranges pickup and railway travel details.",
   ],
   [
-    "4. Bedside-to-Bedside Transfer",
+    "Bedside-to-Bedside Transfer",
     "Our team manages the patient's transfer from the Bengaluru hospital or residence to the railway station, provides medical support during the train journey and coordinates the final ambulance transfer to the destination hospital.",
   ],
 ];
@@ -781,7 +781,6 @@ function SeoHead() {
    PAGE COMPONENT
    ========================================================================= */
 function Bengaluru() {
-  const [openFaq, setOpenFaq] = useState(0);
 
   return (
     <>
@@ -1265,48 +1264,17 @@ function Bengaluru() {
           </section>
 
           {/* ============ FAQ ============ */}
-          <section className="kl-section" id="faqs">
-            <div className="kl-container">
-              <div className="kl-section-head kl-center">
-                <span className="kl-eyebrow">COMMON QUESTIONS</span>
-                <h2>
-                  Train Ambulance Service in Bengaluru — Frequently Asked
-                  Questions
-                </h2>
-                <p>
-                  Answers to common questions about train ambulance service in
-                  Bengaluru, including booking, medical support, train ambulance
-                  cost, railway arrangements, onboard equipment and
-                  long-distance patient transfers. Structured FAQ content can
-                  help search engines understand these common patient-transfer
-                  queries.
-                </p>
-              </div>
-              <div className="kl-faq-list" id="faqList">
-                {FAQS.map(([q, a], i) => {
-                  const open = openFaq === i;
-                  return (
-                    <div
-                      className={`kl-faq-item${open ? " kl-open" : ""}`}
-                      key={q}
-                    >
-                      <button
-                        className="kl-faq-q"
-                        aria-expanded={open}
-                        onClick={() => setOpenFaq(open ? -1 : i)}
-                      >
-                        {q}
-                        <span className="kl-plus">+</span>
-                      </button>
-                      <div className="kl-faq-a">
-                        <p>{a}</p>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          </section>
+          <FAQSection
+            eyebrow="Common questions"
+            title={"Frequently Asked Questions About Train Ambulance in Bengaluru"}
+            description="Answers about train ambulance support in Bengaluru, including medical care, booking, routes, and patient transfers."
+            className="location-faq"
+            id="faqs"
+            faqs={FAQS.map(([question, answer]) => ({
+              question: question.replace(/^\d+\.\s*/, ""),
+              answer,
+            }))}
+          />
 
           {/* ============ FINAL CTA ============ */}
           <section className="kl-section kl-section-dark">

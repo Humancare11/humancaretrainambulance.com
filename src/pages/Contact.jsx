@@ -3,6 +3,7 @@ import { Helmet } from "react-helmet";
 import abImage from "../assets/contact.webp";
 import "./contact.css";
 import ContactSection from "../components/ContactSection";
+import FAQSection, { sharedServiceFaqs } from "../components/FAQSection";
 import { FaPhoneAlt, FaWhatsapp } from "react-icons/fa";
 
 function Contact() {
@@ -18,25 +19,25 @@ function Contact() {
       </Helmet>
 
       {/* ── Hero Section (Home Page Style) ── */}
-      <section className="contact-hero-section">
-        <div className="contact-hero-container">
-          <div className="contact-hero-grid">
-            <div className="contact-hero-content">
-              <span className="contact-hero-label">Available 24×7 Nationwide</span>
-              <h1 className="contact-hero-title">
+      <section className="contact-hero-section site-hero">
+        <div className="contact-hero-container site-hero__container">
+          <div className="contact-hero-grid site-hero__grid">
+            <div className="contact-hero-content site-hero__content">
+              <span className="contact-hero-label site-hero__eyebrow">Available 24×7 Nationwide</span>
+              <h1 className="contact-hero-title site-hero__title">
                 Contact Humancare Train Ambulance
               </h1>
-              <h2 className="contact-hero-subtitle">
+              <h2 className="contact-hero-subtitle site-hero__subtitle">
                 24/7 Train Ambulance Services &amp; Medical Transfer Coordination Across India
               </h2>
-              <p className="contact-hero-text">
+              <p className="contact-hero-text site-hero__text">
                 Need urgent train ambulance support? Contact Humancare Worldwide
                 for safe, quick, and affordable patient transfer by rail across
                 India. Available 24/7 with medical team, documentation, and
                 end-to-end coordination.
               </p>
 
-              <div className="contact-hero-buttons">
+              <div className="contact-hero-buttons site-hero__actions">
                 <a href="tel:+919833997373" className="contact-btn-accent">
                   <FaPhoneAlt />
                   <span>Call Us 24/7</span>
@@ -55,25 +56,25 @@ function Contact() {
                 </a>
               </div>
 
-              <div className="contact-hero-trust-strip" aria-label="Service highlights">
+              <div className="contact-hero-trust-strip site-hero__trust" aria-label="Service highlights">
                 <span>Immediate 30-min response</span>
                 <span>Medical team onboard</span>
                 <span>Pan-India IRCTC coordination</span>
               </div>
             </div>
 
-            <div className="contact-hero-image-wrapper">
-              <div className="contact-hero-card">
+            <div className="contact-hero-image-wrapper site-hero__media">
+              <div className="contact-hero-card site-hero__card">
                 <img
                   src={abImage}
                   alt="Contact Humancare Train Ambulance Services"
-                  className="contact-hero-img"
+                  className="contact-hero-img site-hero__image"
                   loading="eager"
                   fetchPriority="high"
                 />
               </div>
-              <div className="contact-hero-image-note">
-                <span className="contact-hero-status-dot" />
+              <div className="contact-hero-image-note site-hero__note">
+                <span className="contact-hero-status-dot site-hero__status-dot" />
                 <span>
                   <strong>24/7 Emergency Support</strong>
                   <small>Doctors, paramedics &amp; ICU setup on rails</small>
@@ -101,6 +102,13 @@ function Contact() {
           </div>
         </div>
       </section>
+
+      <FAQSection
+        eyebrow="Need a quick answer?"
+        title="Questions About Train Ambulance Transfers"
+        description="Review common details about medical suitability, transfer documents, and coordinating patient transport."
+        faqs={sharedServiceFaqs}
+      />
     </main>
   );
 }

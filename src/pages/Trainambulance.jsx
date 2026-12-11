@@ -1,9 +1,9 @@
-import React, { useState } from 'react';
-import { Helmet } from 'react-helmet';
-import './trainambulance.css';
-import abImage from '../assets/trainbanner.webp';
-import trainsec from '../assets/trainsec.webp';
-import ContactSection from '../components/ContactSection';
+import { Helmet } from "react-helmet";
+import "./trainambulance.css";
+import abImage from "../assets/trainbanner.webp";
+import trainsec from "../assets/trainsec.webp";
+import ContactSection from "../components/ContactSection";
+import FAQSection from "../components/FAQSection";
 import {
   FaPhoneAlt,
   FaClipboardCheck,
@@ -17,7 +17,7 @@ import {
   FaRupeeSign,
   FaHandHoldingMedical,
   FaMapMarkerAlt,
-} from 'react-icons/fa';
+} from "react-icons/fa";
 
 const howSteps = [
   {
@@ -117,66 +117,70 @@ const faqs = [
 const stats = [
   { value: "1500+", label: "Lives Safely Transported" },
   { value: "99.8%", label: "Successful Transfers" },
-  { value: "24/7",  label: "Coordination Available" },
+  { value: "24/7", label: "Coordination Available" },
   { value: "48hrs", label: "Max Journey Duration" },
 ];
 
 function Trainambulance() {
-  const [openFaq, setOpenFaq] = useState(null);
-  const toggleFaq = (idx) => setOpenFaq(openFaq === idx ? null : idx);
-
   return (
-    <>
+    <main className="train-page-ui">
       <Helmet>
         <title>Train Ambulance Service in India | ICU Rail Ambulance</title>
         <meta
           name="description"
           content="Get safe and medically supported train ambulance services across India with ICU support, trained medical professionals, oxygen, monitoring, and patient care."
         />
-        <link rel="canonical" href="https://humancaretrainambulance.com/Trainambulance" />
+        <link
+          rel="canonical"
+          href="https://humancaretrainambulance.com/Trainambulance"
+        />
       </Helmet>
 
       {/* ── Hero ── */}
-      <section className="ta-hero-section">
-        <div className="ta-hero-container">
-          <div className="ta-hero-grid">
-            <div className="ta-hero-content">
-              <h1 className="ta-hero-title">
+      <section className="ta-hero-section site-hero">
+        <div className="ta-hero-container site-hero__container">
+          <div className="ta-hero-grid site-hero__grid">
+            <div className="ta-hero-content site-hero__content">
+              <h1 className="ta-hero-title site-hero__title">
                 Specialized Train Ambulance Care for Long-Distance Transfers
               </h1>
-              <h2 className="ta-hero-subtitle">
-                Safe Medical Transportation with Professional Care &amp; Monitoring
+              <h2 className="ta-hero-subtitle site-hero__subtitle">
+                Safe Medical Transportation with Professional Care &amp;
+                Monitoring
               </h2>
-              <p className="ta-hero-text">
+              <p className="ta-hero-text site-hero__text">
                 Safe medical transportation for patients who need professional
                 care, monitoring, and support throughout their railway journey.
                 Humancare Train Ambulance can guide you through India's
-                long-distance travel with preparation as per your medical condition.
+                long-distance travel with preparation as per your medical
+                condition.
               </p>
-              <div className="ta-hero-buttons">
+              <div className="ta-hero-buttons site-hero__actions">
                 <a href="tel:+919833997373" className="ta-btn-accent">
                   <FaPhoneAlt aria-hidden="true" />
                   <span>Call Us 24/7</span>
                 </a>
-                <a href="/contact" className="ta-btn-outline">Know More</a>
+                <a href="/contact" className="ta-btn-outline">
+                  Know More
+                </a>
               </div>
-              <div className="ta-hero-trust-strip">
+              <div className="ta-hero-trust-strip site-hero__trust">
                 <span>Nationwide coverage</span>
                 <span>ICU onboard setup</span>
                 <span>24×7 coordination</span>
               </div>
             </div>
-            <div className="ta-hero-image-wrapper">
-              <div className="ta-hero-card">
+            <div className="ta-hero-image-wrapper site-hero__media">
+              <div className="ta-hero-card site-hero__card">
                 <img
                   src={abImage}
                   alt="Train Ambulance Service in India"
-                  className="ta-hero-img"
+                  className="ta-hero-img site-hero__image"
                   loading="eager"
                 />
               </div>
-              <div className="ta-hero-image-note">
-                <span className="ta-hero-status-dot" />
+              <div className="ta-hero-image-note site-hero__note">
+                <span className="ta-hero-status-dot site-hero__status-dot" />
                 <span>
                   <strong>Advanced ICU on Rails</strong>
                   <small>Ventilator, oxygen &amp; monitoring available</small>
@@ -192,30 +196,41 @@ function Trainambulance() {
         <div className="ta-about-inner">
           <div className="ta-about-grid">
             <div className="ta-about-image">
-              <img src={trainsec} alt="Train Ambulance medical setup" className="ta-about-img" loading="lazy" decoding="async" />
+              <img
+                src={trainsec}
+                alt="Train Ambulance medical setup"
+                className="ta-about-img"
+                loading="lazy"
+                decoding="async"
+              />
             </div>
             <div className="ta-about-content">
               <span className="ta-label">Why Train Ambulance?</span>
               <h2 className="ta-section-heading">
-                Why Choose a Train Ambulance for Long-Distance Patient Transfers?
+                Why Choose a Train Ambulance for Long-Distance Patient
+                Transfers?
               </h2>
               <p className="ta-about-text">
-                For patients who are medically stable and in need of ongoing monitoring
-                during movement, a train ambulance can be an efficient and cost-effective
-                solution for long-distance travel. It offers transportation between various
-                cities with the necessary medical escort while optimizing the widespread
-                rail system in India.
+                For patients who are medically stable and in need of ongoing
+                monitoring during movement, a train ambulance can be an
+                efficient and cost-effective solution for long-distance travel.
+                It offers transportation between various cities with the
+                necessary medical escort while optimizing the widespread rail
+                system in India.
               </p>
               <p className="ta-about-text">
-                For patients who do not require emergency air evacuation, a train ambulance
-                can be a practical option. Every journey is customized as per each patient's
-                clinical needs with trained clinicians and suitable onboard medical attention.
-                Patients who are traveling for treatment, hospital transfer, or returning home
-                can rely on Humancare Train Ambulance even for planned transfers.
+                For patients who do not require emergency air evacuation, a
+                train ambulance can be a practical option. Every journey is
+                customized as per each patient's clinical needs with trained
+                clinicians and suitable onboard medical attention. Patients who
+                are traveling for treatment, hospital transfer, or returning
+                home can rely on Humancare Train Ambulance even for planned
+                transfers.
               </p>
               <p className="ta-about-text">
-                In case of long-distance travel, select a train ambulance service which
-                brings safe travel with suitable medical backup and complete coordination.
+                In case of long-distance travel, select a train ambulance
+                service which brings safe travel with suitable medical backup
+                and complete coordination.
               </p>
             </div>
           </div>
@@ -226,7 +241,9 @@ function Trainambulance() {
       <section className="ta-stats-section">
         <div className="ta-stats-inner">
           <div className="ta-icu-card">
-            <div className="ta-icu-icon"><FaHeartbeat size={34} /></div>
+            <div className="ta-icu-icon">
+              <FaHeartbeat size={34} />
+            </div>
             <h3>Advanced ICU Support on Rails</h3>
             <p>
               Our ICU train ambulance can be arranged with essential medical
@@ -268,7 +285,9 @@ function Trainambulance() {
       <section className="ta-benefits-section">
         <div className="ta-benefits-inner">
           <span className="ta-label">Key Benefits</span>
-          <h2 className="ta-section-heading">Key Benefits of Our Train Ambulance Service</h2>
+          <h2 className="ta-section-heading">
+            Key Benefits of Our Train Ambulance Service
+          </h2>
           <div className="ta-benefits-grid">
             {benefits.map((b) => (
               <div className="ta-benefit-card" key={b.title}>
@@ -280,57 +299,39 @@ function Trainambulance() {
           </div>
         </div>
       </section>
-
-      {/* ── FAQ ── */}
-      <section className="ta-faq-section">
-        <div className="ta-faq-inner">
-          <span className="ta-label">FAQs</span>
-          <h2 className="ta-section-heading">Frequently Asked Questions About Train Ambulance Services</h2>
-          <div className="ta-faq-list">
-            {faqs.map((faq, idx) => (
-              <div
-                className={`ta-faq-item ${openFaq === idx ? "ta-faq-open" : ""}`}
-                key={idx}
-              >
-                <button
-                  className="ta-faq-question"
-                  onClick={() => toggleFaq(idx)}
-                  aria-expanded={openFaq === idx}
-                >
-                  <span>{faq.q}</span>
-                  <span className="ta-faq-icon">{openFaq === idx ? "−" : "+"}</span>
-                </button>
-                {openFaq === idx && (
-                  <div className="ta-faq-answer">
-                    <p>{faq.a}</p>
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* ── CTA ── */}
       <section className="ta-cta-section">
         <div className="ta-cta-inner">
           <h2 className="ta-cta-title">Need a Train Ambulance Service?</h2>
           <p className="ta-cta-desc">
             Contact Humancare Train Ambulance for coordinated, medically
-            supported long-distance patient transfers across India. Available 24×7.
+            supported long-distance patient transfers across India. Available
+            24×7.
           </p>
           <div className="ta-cta-buttons">
             <a href="tel:+919833997373" className="ta-cta-accent">
               <FaPhoneAlt aria-hidden="true" />
               <span>Call Now</span>
             </a>
-            <a href="/contact" className="ta-cta-outline">Send Enquiry</a>
+            <a href="/contact" className="ta-cta-outline">
+              Send Enquiry
+            </a>
           </div>
         </div>
       </section>
 
       <ContactSection />
-    </>
+      {/* ── FAQ ── */}
+      <FAQSection
+        eyebrow="Need a quick answer?"
+        title="Frequently Asked Questions About Train Ambulance Services"
+        description="Practical answers about medical support, railway coordination, and patient transfers by train ambulance."
+        faqs={faqs.map(({ q, a }) => ({
+          question: q.replace(/^\d+\.\s*/, ""),
+          answer: a,
+        }))}
+      />
+    </main>
   );
 }
 

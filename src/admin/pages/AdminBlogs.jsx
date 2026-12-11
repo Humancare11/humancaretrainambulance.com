@@ -1,9 +1,10 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { ArrowUpRight, Eye, FileText, Pencil, Plus, Search, Trash2 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import fallbackImage from '../../assets/logo.webp';
-import staticBlogs from '../staticBlogs';
+
+const BLOG_STATUSES = new Set(['all', 'published', 'scheduled', 'pending_review', 'draft', 'archived']);
 
 function dateLabel(value) {
   return value ? new Date(value.replace(' ', 'T')).toLocaleDateString() : '—';
@@ -12,8 +13,10 @@ function dateLabel(value) {
 export default function AdminBlogs() {
   const { apiRequest } = useAuth();
   const location = useLocation();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const requestedStatus = searchParams.get('status') || 'all';
+  const status = BLOG_STATUSES.has(requestedStatus) ? requestedStatus : 'all';
   const [blogs, setBlogs] = useState([]);
-  const [status, setStatus] = useState('all');
   const [search, setSearch] = useState('');
   const [loading, setLoading] = useState(true);
   const [busyId, setBusyId] = useState(null);
@@ -52,6 +55,13 @@ export default function AdminBlogs() {
     }
   };
 
+  const changeStatusFilter = (nextStatus) => {
+    const nextParams = new URLSearchParams(searchParams);
+    if (nextStatus === 'all') nextParams.delete('status');
+    else nextParams.set('status', nextStatus);
+    setSearchParams(nextParams);
+  };
+
   const deleteBlog = async (blog) => {
     if (!window.confirm('Are you sure you want to permanently delete this blog?')) return;
     setBusyId(blog.id);
@@ -67,11 +77,6 @@ export default function AdminBlogs() {
       setBusyId(null);
     }
   };
-
-  const needle = search.trim().toLowerCase();
-  const existingBlogs = status === 'all' || status === 'published'
-    ? staticBlogs.filter((item) => !needle || item.title.toLowerCase().includes(needle) || item.slug.includes(needle))
-    : [];
 
   return (
     <div className="adm-page">
@@ -90,7 +95,7 @@ export default function AdminBlogs() {
             <input className="adm-search-input" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search by title or excerpt" />
           </label>
           <label className="sr-only" htmlFor="blog-status-filter">Filter by status</label>
-          <select id="blog-status-filter" className="adm-select adm-status-filter" value={status} onChange={(event) => setStatus(event.target.value)}>
+          <select id="blog-status-filter" className="adm-select adm-status-filter" value={status} onChange={(event) => changeStatusFilter(event.target.value)}>
             <option value="all">All statuses</option><option value="published">Published</option><option value="scheduled">Scheduled</option><option value="pending_review">Pending review</option><option value="draft">Draft</option><option value="archived">Archived</option>
           </select>
         </div>
@@ -133,33 +138,6 @@ export default function AdminBlogs() {
         )}
       </section>
 
-      {existingBlogs.length > 0 && (
-        <section className="adm-card adm-card-pad" style={{ marginTop: 24 }}>
-          <h2 className="adm-section-title">Existing website blogs ({existingBlogs.length})</h2>
-          <p className="adm-muted" style={{ marginBottom: 16 }}>These pages were written in code and are live on the website. They are shown here for reference and can’t be edited or deleted from the dashboard.</p>
-          <div className="adm-blog-grid">
-            {existingBlogs.map((item) => (
-              <article className="adm-blog-card" key={item.slug}>
-                <div className="adm-blog-card-image">
-                  <img src={item.image} alt="" />
-                  <span className="adm-badge published">published</span>
-                </div>
-                <div className="adm-blog-card-content">
-                  <h2>{item.title}</h2>
-                  <p className="adm-blog-slug">/{item.slug}</p>
-                  <dl className="adm-blog-meta">
-                    <div><dt>Category</dt><dd>Uncategorized</dd></div>
-                    <div><dt>Published</dt><dd>{dateLabel(item.date)}</dd></div>
-                  </dl>
-                  <div className="adm-blog-actions">
-                    <Link className="adm-btn adm-btn-secondary adm-btn-sm" to={`/blogs/${item.slug}`} target="_blank" rel="noreferrer"><Eye size={15} /> View</Link>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
-      )}
     </div>
   );
 }

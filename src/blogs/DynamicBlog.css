@@ -7,21 +7,22 @@
   align-items: center;
   justify-content: center;
   padding: 40px 20px;
-  color: #475569;
+  color: var(--brand-blue);
   font-size: 1.05rem;
   text-align: center;
 }
 
 .dyn-blog-section {
-  background-color: #f8fafc;
-  padding: 60px 20px;
+  background-color: var(--brand-wash);
+  padding: 0 24px 84px;
 }
 
-/* Wider reading card than the 1250px default in Blog1.css (dynamic posts only) */
+/* Keep the article column aligned to a comfortable editorial reading width. */
 .dyn-blog-section .content-wrapper.dyn-blog-body {
-  max-width: 1400px;
+  max-width: 920px;
   width: 100%;
-  padding: 48px 56px;
+  margin: -76px auto 0;
+  padding: clamp(28px, 5vw, 58px);
 }
 
 .dyn-blog-body .dyn-blog-meta {
@@ -29,7 +30,7 @@
   flex-wrap: wrap;
   gap: 8px 18px;
   font-size: 0.9rem;
-  color: #64748b;
+  color: var(--brand-muted);
   margin-bottom: 24px;
 }
 
@@ -51,7 +52,9 @@
   left: auto;
   transform: none;
   width: 100%;
-  padding: 90px 20px 50px;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding: 160px 24px 120px;
   overflow-wrap: anywhere;
 }
 
@@ -60,8 +63,8 @@
 .dyn-blog-body th, .dyn-blog-body td { overflow-wrap: normal; word-break: normal; white-space: nowrap; }
 
 .dyn-blog-body h3 { margin: 0 0 8px; }            /* same Bootstrap default (28px) as the existing blogs */
-.dyn-blog-body h4 { font-size: 20px; font-weight: 600; color: #0f172a; margin: 18px 0 8px; }
-.dyn-blog-body ol { list-style: decimal; margin: 0 0 18px 22px; color: #475569; }
+.dyn-blog-body h4 { font-size: 20px; font-weight: 600; color: var(--brand-blue); margin: 18px 0 8px; }
+.dyn-blog-body ol { list-style: decimal; margin: 0 0 18px 22px; color: var(--brand-muted); }
 .dyn-blog-body ol li { margin-bottom: 12px; line-height: 1.7; }
 /* same link look as the in-article links of the existing blogs */
 /* links look like the surrounding text, underlined; turn blue on hover */
@@ -70,13 +73,13 @@
 .dyn-blog-body img { max-width: 100%; height: auto; border-radius: 14px; margin: 12px 0; }
 /* quote -> same as the existing "quick answer" box */
 .dyn-blog-body blockquote {
-  background: #f0f9ff;
-  border-left: 5px solid #0ea5e9;
+  background: var(--brand-wash);
+  border-left: 5px solid var(--brand-red);
   border-radius: 10px;
   padding: 20px 24px;
   margin: 24px 0;
 }
-.dyn-blog-body blockquote p { margin-bottom: 0; color: #1e3a5f; }
+.dyn-blog-body blockquote p { margin-bottom: 0; color: var(--brand-blue); }
 /* tables -> same as the existing comparison table */
 .dyn-blog-body table {
   display: table;
@@ -84,12 +87,12 @@
   margin: 24px 0 32px;
   border-collapse: collapse;
   border-radius: 16px;
-  border: 1px solid #eef1f6;
-  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.08);
+  border: 1px solid var(--brand-line);
+  box-shadow: var(--brand-shadow);
   background: #fff;
 }
 .dyn-blog-body th {
-  background: #0b1330;
+  background: var(--brand-blue);
   color: #fff;
   padding: 18px 24px;
   text-align: left;
@@ -104,21 +107,21 @@
   vertical-align: middle;
   font-size: 14px;
   line-height: 1.55;
-  border-bottom: 1px solid #eef1f6;
+  border-bottom: 1px solid var(--brand-line);
 }
-.dyn-blog-body tbody tr:nth-child(odd) { background: #f6f8fc; }
+.dyn-blog-body tbody tr:nth-child(odd) { background: var(--brand-wash); }
 .dyn-blog-body tbody tr:nth-child(even) { background: #fff; }
 .dyn-blog-body tbody tr:last-child td { border-bottom: none; }
 
-.dyn-blog-related { max-width: 1400px; margin: 28px auto 0; padding: 0 4px; }
-.dyn-blog-related h2 { font-size: 20px; color: #0f172a; margin-bottom: 10px; }
+.dyn-blog-related { max-width: 920px; margin: 28px auto 0; padding: 0 24px; }
+.dyn-blog-related h2 { font-size: 20px; color: var(--brand-blue); margin-bottom: 10px; }
 .dyn-blog-related ul { list-style: disc; margin-left: 22px; }
-.dyn-blog-related a, .dyn-blog-back a { color: #1d3557; font-weight: 600; }
-.dyn-blog-back { max-width: 1400px; margin: 24px auto 0; }
+.dyn-blog-related a, .dyn-blog-back a { color: var(--brand-light-blue); font-weight: 600; }
+.dyn-blog-back { max-width: 920px; margin: 24px auto 0; padding: 0 24px; }
 
 @media (max-width: 768px) {
-  .dyn-blog-section { padding: 36px 0; }
-  .dyn-blog-section .content-wrapper.dyn-blog-body { width: auto; padding: 28px 22px; }
+  .dyn-blog-section { padding: 0 16px 58px; }
+  .dyn-blog-section .content-wrapper.dyn-blog-body { width: auto; margin-top: -44px; padding: 28px 22px; }
   .dyn-blog-body th, .dyn-blog-body td { padding: 14px 16px; }
   /* small screens: let wide tables scroll sideways instead of overflowing */
   .dyn-blog-body table { display: block; overflow-x: auto; }

@@ -62,9 +62,10 @@ function sanitizeHtmlNode(DOMNode $node): string
     }
 
     $allowedTags = [
-        'a', 'blockquote', 'br', 'code', 'div', 'em', 'h1', 'h2', 'h3', 'h4', 'h5',
-        'h6', 'hr', 'i', 'img', 'li', 'ol', 'p', 'pre', 'span', 'strong', 'b', 'ul',
-        'table', 'thead', 'tbody', 'tfoot', 'tr', 'th', 'td',
+        'a', 'article', 'blockquote', 'br', 'button', 'code', 'details', 'div', 'em',
+        'figcaption', 'figure', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'hr', 'i', 'img',
+        'li', 'main', 'ol', 'p', 'pre', 'section', 'span', 'strong', 'b', 'summary',
+        'ul', 'table', 'thead', 'tbody', 'tfoot', 'tr', 'th', 'td',
     ];
     $children = '';
     foreach ($node->childNodes as $child) {
@@ -76,17 +77,47 @@ function sanitizeHtmlNode(DOMNode $node): string
     }
 
     $allowedAttributes = [
-        'a' => ['href', 'title'],
+        'a' => ['href', 'title', 'class'],
+        'article' => ['class'],
+        'button' => ['class', 'type', 'aria-expanded', 'aria-controls'],
+        'details' => ['class', 'open'],
+        'div' => ['class', 'hidden'],
+        'figure' => ['class'],
+        'figcaption' => ['class'],
         'img' => ['src', 'alt', 'title', 'width', 'height'],
+        'main' => ['class'],
+        'section' => ['class'],
+        'span' => ['class'],
+        'summary' => ['class'],
         'td' => ['colspan', 'rowspan'],
         'th' => ['colspan', 'rowspan', 'scope'],
     ];
     $attributes = '';
-    foreach ($allowedAttributes[$tag] ?? [] as $attribute) {
+    foreach (array_unique(array_merge(['class'], $allowedAttributes[$tag] ?? [])) as $attribute) {
         if (!$node->hasAttribute($attribute)) {
             continue;
         }
         $value = trim($node->getAttribute($attribute));
+        if ($attribute === 'class' && !preg_match('/^[A-Za-z0-9 _-]{1,512}$/', $value)) {
+            continue;
+        }
+        if ($attribute === 'type' && ($tag !== 'button' || $value !== 'button')) {
+            continue;
+        }
+        if ($attribute === 'aria-expanded' && !in_array($value, ['true', 'false'], true)) {
+            continue;
+        }
+        if ($attribute === 'aria-controls' && !preg_match('/^[A-Za-z0-9_-]{1,128}$/', $value)) {
+            continue;
+        }
+        if ($attribute === 'open' && $tag === 'details') {
+            $attributes .= ' open';
+            continue;
+        }
+        if ($attribute === 'hidden' && $tag !== 'button') {
+            $attributes .= ' hidden';
+            continue;
+        }
         if (($tag === 'a' && $attribute === 'href') || ($tag === 'img' && $attribute === 'src')) {
             if (!safeHtmlUrl($value)) {
                 continue;

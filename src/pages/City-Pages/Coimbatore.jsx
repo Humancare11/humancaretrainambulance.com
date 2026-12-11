@@ -6,8 +6,8 @@
  * -------------------------------------------------------------------------
  */
 
-import React, { useState } from "react";
 import "./TrainAmbulanceVaranasi.css";
+import FAQSection from "../../components/FAQSection";
 import train1 from "../../assets/City/Delhi/medical-transport-team-with-patient-stretcher-at-delhi-railway-station.webp";
 import train2 from "../../assets/City/Delhi/train-ambulance-cost-estimate.webp";
 import HeroBanner from "../../assets/City/Delhi/train-ambulance-service-in-delhi.jpg";
@@ -25,7 +25,7 @@ const CONTACT = {
   email: "ops@humancareworldwide.com",
   domain: "https://www.humancaretrainambulance.com",
   pageUrl:
-    "https://www.humancaretrainambulance.com/train-ambulance-services-in-Coimbatore",
+    "https://www.humancaretrainambulance.com/india/tamil-nadu/train-ambulance-service-in-coimbatore",
 };
 
 /* =========================================================================
@@ -806,7 +806,6 @@ function SeoHead() {
    PAGE COMPONENT
    ========================================================================= */
 function Coimbatore() {
-  const [openFaq, setOpenFaq] = useState(0);
 
   return (
     <>
@@ -1291,52 +1290,18 @@ function Coimbatore() {
           </section>
 
           {/* ============ FAQS ============ */}
-          <section className="kl-section" id="faq">
-            <div className="kl-container">
-              <div className="kl-section-head">
-                <span className="kl-eyebrow">FREQUENTLY ASKED QUESTIONS</span>
-                <h2>
-                  Train Ambulance Service in Coimbatore — Frequently Asked
-                  Questions
-                </h2>
-                <p>
-                  Families arranging a Train Ambulance Service in Coimbatore
-                  often need information about medical support, equipment,
-                  routes, pricing, booking, and ambulance connections. Here are
-                  answers to common questions about medically supported railway
-                  transfers.
-                </p>
-              </div>
-              <div className="kl-faq-list">
-                {FAQS.map(([question, answer], idx) => {
-                  const isOpen = openFaq === idx;
-                  return (
-                    <div
-                      className={`kl-faq-item ${isOpen ? "open" : ""}`}
-                      key={question}
-                    >
-                      <button
-                        className="kl-faq-q"
-                        onClick={() => setOpenFaq(isOpen ? -1 : idx)}
-                        aria-expanded={isOpen}
-                      >
-                        <span>{question}</span>
-                        <svg
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="2"
-                        >
-                          <path d="m6 9 6 6 6-6" />
-                        </svg>
-                      </button>
-                      {isOpen && <div className="kl-faq-a">{answer}</div>}
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          </section>
+          <FAQSection
+            eyebrow="Common questions"
+            title={"Frequently Asked Questions About Train Ambulance in Coimbatore"}
+            description="Answers about train ambulance support in Coimbatore, including medical care, booking, routes, and patient transfers."
+            className="location-faq"
+            id="faq"
+            idAlias="faqs"
+            faqs={FAQS.map(([question, answer]) => ({
+              question: question.replace(/^\d+\.\s*/, ""),
+              answer,
+            }))}
+          />
 
           {/* ============ FINAL CTA ============ */}
           <section className="kl-final-cta">

@@ -65,15 +65,17 @@ RewriteRule (^|/)\.(env|git|svn) - [F,NC,L]
 
 # ── Block direct access to backend internals & setup scripts ─
 # Each internal folder also carries its own "Require all denied" .htaccess.
-RewriteCond %{THE_REQUEST} \s/backend/(config|controllers|models|helpers|middleware|database|routes)(/|\s|\?) [NC]
+RewriteCond %{THE_REQUEST} \s/backend/(config|controllers|models|helpers|middleware|database|routes|services)(/|\s|\?) [NC]
 RewriteRule ^ - [F,L]
 RewriteRule ^backend/?$ - [F,L]
 RewriteCond %{ENV:REDIRECT_STATUS} ^$
-RewriteRule ^backend/(config|controllers|models|helpers|middleware|database)(/|$) - [F,NC,L]
+RewriteRule ^backend/(config|controllers|models|helpers|middleware|database|services)(/|$) - [F,NC,L]
 
 # ── Admin API ────────────────────────────────────────────────
 RewriteRule ^backend/api/admin/(login|logout|me|stats|upload|categories|blogs)/?$ backend/routes/admin-api.php [L,QSA]
 RewriteRule ^backend/api/admin/blogs/[0-9]+(/(publish|unpublish))?/?$ backend/routes/admin-api.php [L,QSA]
+RewriteRule ^backend/api/admin/contact-enquiries/?$ backend/routes/admin-api.php [L,QSA]
+RewriteRule ^backend/api/admin/contact-enquiries/[0-9]+/?$ backend/routes/admin-api.php [L,QSA]
 
 # ── Contact form API ─────────────────────────────────────────
 RewriteRule ^backend/api/contact/?$ backend/routes/contact.php [L,QSA]

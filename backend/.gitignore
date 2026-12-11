@@ -1,5 +1,6 @@
 *.log
 .env
+vendor/
 uploads/blog-images/*
 !uploads/blog-images/.gitkeep
 

@@ -1,8 +1,7 @@
-import React, { Suspense, lazy, useState } from "react";
+import { Suspense, lazy } from "react";
 import { Helmet } from "react-helmet";
 import {
   CheckCircle2,
-  ChevronDown,
   Clock,
   CreditCard,
   Globe,
@@ -29,6 +28,9 @@ import {
 import "./home.css";
 import "./home-refresh.css";
 import heroImage from "../assets/10.webp";
+import journeyImage from "../assets/Blogs/rail-ambulance.webp";
+import indiaCoverageImage from "../assets/State-Page/state-train-ambulance-image.webp";
+import FAQSection from "../components/FAQSection";
 
 const TestimonialsSection = lazy(() =>
   import("../components/TestimonialsSection"),
@@ -55,7 +57,7 @@ const SectionLoader = () => (
         width: "32px",
         height: "32px",
         border: "3px solid #e2e8f0",
-        borderTop: "3px solid #2563eb",
+        borderTop: "3px solid #ab1e30",
         borderRadius: "50%",
         animation: "spin 0.8s linear infinite",
       }}
@@ -97,12 +99,6 @@ const faqs = [
 ];
 
 const Home = () => {
-  const [openIndex, setOpenIndex] = useState(null);
-
-  const toggleFAQ = (index) => {
-    setOpenIndex((currentIndex) => (currentIndex === index ? null : index));
-  };
-
   return (
     <main className="home-refresh">
       <Helmet>
@@ -169,24 +165,24 @@ const Home = () => {
         </script>
       </Helmet>
 
-      <section id="home" className="hero-section">
+      <section id="home" className="hero-section site-hero">
         <div className="hero-container">
-          <div className="hero-grid">
-            <div className="hero-content">
-              <h1 className="hero-title">
+          <div className="hero-grid site-hero__grid">
+            <div className="hero-content site-hero__content">
+              <h1 className="hero-title site-hero__title">
                 <span className="satish">Train Ambulance Service in India</span>
               </h1>
-              <h2 className="hero-subtext">
+              <h2 className="hero-subtext site-hero__subtitle">
                 24×7 ICU Rail Ambulance for Long-Distance Patient Transfer
               </h2>
-              <p className="hero-subtext">
+              <p className="hero-subtext site-hero__text">
                 Avail safe and trusted train ambulance in India. For smooth and
                 safe traveling, your patient can be shifted by train ambulance
                 with skilled MD doctors, nurses, and paramedical staff, along
                 with oxygen, ventilator, and monitoring machine services
                 according to their medical condition.
               </p>
-              <div className="hero-buttons">
+              <div className="hero-buttons site-hero__actions">
                 <a href="tel:+919833997373" className="btn-link-wrapper">
                   <button className="btn-accent">Request Ambulance</button>
                 </a>
@@ -198,27 +194,27 @@ const Home = () => {
                   <button className="btn-outline">Learn More</button>
                 </a>
               </div>
-              <div className="hero-trust-strip" aria-label="Service highlights">
+              <div className="hero-trust-strip site-hero__trust" aria-label="Service highlights">
                 <span>Nationwide transfers</span>
                 <span>Medical team onboard</span>
                 <span>24×7 coordination</span>
               </div>
             </div>
 
-            <div className="hero-image-wrapper">
-              <div className="hero-card">
+            <div className="hero-image-wrapper site-hero__media">
+              <div className="hero-card site-hero__card">
                 <img
                   src={heroImage}
                   alt="Train ambulance for long-distance patient transfer"
-                  className="hero-train-image"
+                  className="hero-train-image site-hero__image"
                   loading="eager"
                   fetchPriority="high"
                   width="1200"
                   height="600"
                 />
               </div>
-              <div className="hero-image-note">
-                <span className="hero-status-dot" />
+              <div className="hero-image-note site-hero__note">
+                <span className="hero-status-dot site-hero__status-dot" />
                 <span>
                   <strong>Care throughout the journey</strong>
                   <small>Support planned around each patient</small>
@@ -229,24 +225,38 @@ const Home = () => {
         </div>
       </section>
 
-      <section className="benefits-section">
-        <div className="benefits-container">
-          <h2 className="benefits-title">Bringing Medical Care Along the Journey</h2>
-          <p className="benefits-description">
-            At Humancare Train Ambulance we provide easy long-distance patient
-            transfer through reliable train transportation combined with expert
-            medical services. Our train ambulance service is tailored to the
-            needs of each patient, helping families plan a secure transfer
-            between locations without compromising the quality or continuity of
-            medical care. Older or bed-ridden patients, post-operative patients,
-            or those in need of constant monitoring and care can be overseen by
-            the right medical team. We can provide oxygen, observation of vital
-            signs, ICU equipment, mechanical ventilators, medication, and trained
-            medical professionals during the journey. From medical team
-            arrangements to station handovers and onward destination ambulance
-            support, our team manages the important details of the journey.
-          </p>
-          <div className="equipment-grid-home" style={{ marginTop: "32px" }}>
+      <section className="benefits-section journey-section">
+        <div className="benefits-container journey-container">
+          <div className="journey-visual">
+            <img
+              src={journeyImage}
+              alt="Medical professionals caring for a patient during train ambulance travel"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <div className="journey-intro">
+            <p className="home-section-eyebrow">Patient-first rail transfers</p>
+            <h2 className="benefits-title">Bringing Medical Care Along the Journey</h2>
+            <p className="benefits-description">
+              At Humancare Train Ambulance we provide easy long-distance patient
+              transfer through reliable train transportation combined with expert
+              medical services. Our train ambulance service is tailored to the
+              needs of each patient, helping families plan a secure transfer
+              between locations without compromising the quality or continuity of
+              medical care. Older or bed-ridden patients, post-operative patients,
+              or those in need of constant monitoring and care can be overseen by
+              the right medical team. We can provide oxygen, observation of vital
+              signs, ICU equipment, mechanical ventilators, medication, and trained
+              medical professionals during the journey. From medical team
+              arrangements to station handovers and onward destination ambulance
+              support, our team manages the important details of the journey.
+            </p>
+            <a className="home-text-link" href="/Trainambulance">
+              Learn more about train ambulance care <span aria-hidden="true">→</span>
+            </a>
+          </div>
+          <div className="equipment-grid-home journey-cards">
             {[
               {
                 icon: <FaUserMd size={28} />,
@@ -441,6 +451,81 @@ const Home = () => {
             <p>
               Onboard medical assistance in train until safe hospital handover.
             </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="home-facilities-section" aria-labelledby="home-facilities-title">
+        <div className="home-section-heading">
+          <p className="home-section-eyebrow">Care planned around the patient</p>
+          <h2 id="home-facilities-title">Medical Support for the Journey</h2>
+          <p>
+            Medical staff and equipment can be arranged according to the
+            patient’s condition and the transfer plan, following a discussion
+            with our team.
+          </p>
+        </div>
+        <div className="home-facilities-grid">
+          {[
+            {
+              icon: <FaHeartbeat size={25} aria-hidden="true" />,
+              title: "Patient Monitoring",
+              description:
+                "Monitoring support may be arranged when it is part of the patient’s assessed care requirements.",
+            },
+            {
+              icon: <FaMedkit size={25} aria-hidden="true" />,
+              title: "Oxygen & ICU Equipment",
+              description:
+                "Oxygen, ventilator support, and other equipment can be discussed and planned for the specific transfer.",
+            },
+            {
+              icon: <FaUserMd size={25} aria-hidden="true" />,
+              title: "Medical Escort",
+              description:
+                "Doctors, nurses, or paramedics may accompany the patient depending on the level of care required.",
+            },
+            {
+              icon: <FaAmbulance size={25} aria-hidden="true" />,
+              title: "Station Transfers",
+              description:
+                "Ambulance support at departure and arrival can be coordinated as part of the overall journey plan.",
+            },
+          ].map((item) => (
+            <article className="home-facility-card" key={item.title}>
+              <span className="home-facility-icon">{item.icon}</span>
+              <h3>{item.title}</h3>
+              <p>{item.description}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="home-coverage-section" aria-labelledby="home-coverage-title">
+        <div className="home-coverage-inner">
+          <div className="home-coverage-copy">
+            <p className="home-section-eyebrow">Location-based coordination</p>
+            <h2 id="home-coverage-title">Explore Train Ambulance Support Across India</h2>
+            <p>
+              We help families discuss long-distance transfers between cities
+              and states. Routes and arrangements are confirmed case by case
+              based on the patient’s needs and available railway connections.
+            </p>
+            <div className="home-coverage-links" aria-label="Explore service locations">
+              <a href="/india">Explore states and cities <span aria-hidden="true">→</span></a>
+              <a href="/contact">Ask about a route <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
+          <div className="home-coverage-image-wrap">
+            <img
+              src={indiaCoverageImage}
+              alt="Illustrated map of India showing train and ambulance transportation"
+              loading="lazy"
+              decoding="async"
+            />
+            <span className="home-coverage-caption">
+              Availability depends on the route and patient’s requirements.
+            </span>
           </div>
         </div>
       </section>
@@ -665,46 +750,38 @@ const Home = () => {
       <Suspense fallback={<SectionLoader />}>
         <TestimonialsSection />
       </Suspense>
+<Suspense fallback={<SectionLoader />}>
+        <ContactSection />
+      </Suspense>
+      <FAQSection
+        eyebrow="Need a quick answer?"
+        title="Frequently Asked Questions About Train Ambulance Service"
+        description="Practical answers to help families understand train ambulance arrangements and plan a medically supported transfer."
+        faqs={faqs}
+      />
 
-      <section className="faq-section">
-        <div className="faq-container">
-          <h2 className="faq-title">
-            Frequently Asked Questions About Train Ambulance Service
-          </h2>
-          {faqs.map((faq, index) => (
-            <div
-              key={faq.question}
-              className={`faq-item ${openIndex === index ? "active" : ""}`}
-            >
-              <div
-                className="faq-question"
-                role="button"
-                tabIndex={0}
-                aria-expanded={openIndex === index}
-                onClick={() => toggleFAQ(index)}
-                onKeyDown={(event) => {
-                  if (event.key === "Enter" || event.key === " ") {
-                    event.preventDefault();
-                    toggleFAQ(index);
-                  }
-                }}
-              >
-                <h3>{faq.question}</h3>
-                <ChevronDown
-                  className={`faq-icon ${openIndex === index ? "rotate" : ""}`}
-                />
-              </div>
-              <div className="faq-answer">
-                <p>{faq.answer}</p>
-              </div>
-            </div>
-          ))}
+      <section className="home-final-cta" aria-labelledby="home-final-cta-title">
+        <div className="home-final-cta-inner">
+          <div>
+            <p className="home-section-eyebrow">We’re here to help</p>
+            <h2 id="home-final-cta-title">Need Help Planning a Patient Transfer?</h2>
+            <p>
+              Talk with our team about the patient’s condition, route, and
+              medical support requirements.
+            </p>
+          </div>
+          <div className="home-final-cta-actions">
+            <a href="tel:+919833997373" className="home-final-cta-primary">
+              Call +91 98339 97373
+            </a>
+            <a href="/contact" className="home-final-cta-secondary">
+              Request a callback
+            </a>
+          </div>
         </div>
       </section>
 
-      <Suspense fallback={<SectionLoader />}>
-        <ContactSection />
-      </Suspense>
+
     </main>
   );
 };

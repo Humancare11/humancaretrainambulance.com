@@ -73,6 +73,11 @@ class Blog
         $stmt = $pdo->prepare('SELECT b.*, c.name AS category_name FROM blogs b LEFT JOIN categories c ON c.id = b.category_id WHERE b.slug = :slug LIMIT 1');
         $stmt->execute([':slug' => $slug]);
         $blog = $stmt->fetch();
+        if (!$blog) {
+            $stmt = $pdo->prepare("SELECT b.*, c.name AS category_name FROM blogs b LEFT JOIN categories c ON c.id = b.category_id WHERE JSON_VALID(b.metadata) AND JSON_SEARCH(b.metadata, 'one', :slug, NULL, '$.legacy_aliases') IS NOT NULL LIMIT 1");
+            $stmt->execute([':slug' => $slug]);
+            $blog = $stmt->fetch();
+        }
         return $blog ?: null;
     }
 

@@ -9,6 +9,7 @@ require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../models/Admin.php';
 require_once __DIR__ . '/../models/Blog.php';
 require_once __DIR__ . '/../models/Category.php';
+require_once __DIR__ . '/../models/ContactEnquiry.php';
 require_once __DIR__ . '/../controllers/AuthController.php';
 require_once __DIR__ . '/../controllers/BlogController.php';
 require_once __DIR__ . '/../controllers/UploadController.php';
@@ -181,16 +182,57 @@ try {
         requireAdmin();
         $pdo        = getDatabaseConnection();
         $categories = $pdo->query('SELECT COUNT(*) AS total FROM categories')->fetch();
+        $enquiryStats = ContactEnquiry::summary();
+        $stats = [
+            'total' => Blog::countAll(),
+            'published' => Blog::countAll('published'),
+            'draft' => Blog::countAll('draft'),
+            'archived' => Blog::countAll('archived'),
+            'total_categories' => (int)($categories['total'] ?? 0),
+        ];
+        $stats = array_merge($stats, $enquiryStats);
         adminJsonResponse([
             'success' => true,
-            'data'    => [
-                'total'             => Blog::countAll(),
-                'published'         => Blog::countAll('published'),
-                'draft'             => Blog::countAll('draft'),
-                'archived'          => Blog::countAll('archived'),
-                'total_categories'  => (int)($categories['total'] ?? 0),
+            'data' => $stats,
+        ]);
+    }
+
+    /* GET /backend/api/admin/contact-enquiries */
+    if ($method === 'GET' && $path === '/backend/api/admin/contact-enquiries') {
+        requireAdmin();
+        $page = min(1000000, max(1, (int)($_GET['page'] ?? 1)));
+        $perPage = min(100, max(1, (int)($_GET['per_page'] ?? 20)));
+        $filter = $_GET['filter'] ?? 'all';
+        $searchValue = $_GET['search'] ?? '';
+        if (!is_string($filter) || !is_string($searchValue)) {
+            adminJsonResponse(['success' => false, 'message' => 'Invalid enquiry filters.'], 422);
+        }
+        $filter = trim($filter);
+        $search = mb_substr(trim($searchValue), 0, 150);
+        if (!in_array($filter, ContactEnquiry::FILTERS, true)) {
+            adminJsonResponse(['success' => false, 'message' => 'Invalid enquiry filter.'], 422);
+        }
+        $result = ContactEnquiry::paginate($perPage, ($page - 1) * $perPage, $filter, $search);
+        adminJsonResponse([
+            'success' => true,
+            'data' => $result['data'],
+            'pagination' => [
+                'page' => $page,
+                'per_page' => $perPage,
+                'total' => $result['total'],
+                'total_pages' => (int)ceil($result['total'] / $perPage),
             ],
         ]);
+    }
+
+    /* GET /backend/api/admin/contact-enquiries/:id */
+    if ($method === 'GET' && preg_match('#^/backend/api/admin/contact-enquiries/(\d+)$#', $path, $m)) {
+        requireAdmin();
+        $enquiry = ContactEnquiry::find((int)$m[1]);
+        if ($enquiry === null) {
+            adminJsonResponse(['success' => false, 'message' => 'Enquiry not found.'], 404);
+        }
+        adminJsonResponse(['success' => true, 'data' => $enquiry]);
     }
 
     /* GET /backend/api/admin/categories */

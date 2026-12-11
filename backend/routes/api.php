@@ -17,7 +17,8 @@ function publicBlogData(array $blog): array
         'breadcrumb_title', 'og_title', 'og_description', 'og_image', 'twitter_title',
         'twitter_description', 'twitter_image', 'related_blog_ids', 'related_links', 'related_services', 'faq_enabled',
         'related_locations', 'cta_enabled', 'cta_heading', 'cta_description',
-        'cta_button_text', 'cta_url', 'faqs',
+        'cta_button_text', 'cta_url', 'faqs', 'legacy_template', 'legacy_aliases',
+        'legacy_full_markup', 'legacy_twitter_card', 'legacy_jsonld', 'og_url',
     ] as $key) {
         if (array_key_exists($key, $metadata)) {
             $publicMetadata[$key] = $metadata[$key];

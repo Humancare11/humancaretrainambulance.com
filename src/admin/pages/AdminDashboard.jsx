@@ -1,16 +1,18 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, FileText, FolderOpen, Globe, Pencil, Plus } from 'lucide-react';
+import { AlertTriangle, ArrowRight, Clock3, FileText, FolderOpen, Globe, Inbox, Pencil, Plus } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import fallbackImage from '../../assets/logo.webp';
-import staticBlogs from '../staticBlogs';
 
 const metricCards = [
-  { key: 'total', label: 'Total blogs', icon: FileText, tone: 'blue' },
-  { key: 'published', label: 'Published', icon: Globe, tone: 'green' },
-  { key: 'draft', label: 'Drafts', icon: Pencil, tone: 'yellow' },
-  { key: 'archived', label: 'Archived', icon: FileText, tone: 'gray' },
-  { key: 'total_categories', label: 'Categories', icon: FolderOpen, tone: 'red' },
+  { key: 'total', label: 'Total blogs', icon: FileText, tone: 'blue', to: '/admin/blogs' },
+  { key: 'published', label: 'Published', icon: Globe, tone: 'green', to: '/admin/blogs?status=published' },
+  { key: 'draft', label: 'Drafts', icon: Pencil, tone: 'yellow', to: '/admin/blogs?status=draft' },
+  { key: 'archived', label: 'Archived', icon: FileText, tone: 'gray', to: '/admin/blogs?status=archived' },
+  { key: 'total_categories', label: 'Categories', icon: FolderOpen, tone: 'red', to: '/admin/categories' },
+  { key: 'total_enquiries', label: 'Total Enquiries', icon: Inbox, tone: 'blue', to: '/admin/contact-enquiries?filter=all' },
+  { key: 'new_enquiries', label: 'New Enquiries', icon: Clock3, tone: 'yellow', to: '/admin/contact-enquiries?filter=last_7_days' },
+  { key: 'email_failed_enquiries', label: 'Email Failed', icon: AlertTriangle, tone: 'red', to: '/admin/contact-enquiries?filter=email_failed' },
 ];
 
 function dateLabel(value) {
@@ -53,18 +55,27 @@ export default function AdminDashboard() {
         <div>
           <p className="adm-eyebrow">Humancare content studio</p>
           <h1>Dashboard</h1>
-          <p className="adm-muted">An overview of your articles and publishing activity.</p>
+          <p className="adm-muted">An overview of your content and customer enquiries.</p>
         </div>
         <Link className="adm-btn adm-btn-primary" to="/admin/blogs/new"><Plus size={17} /> Create blog</Link>
       </div>
 
-      <section className="adm-stats-grid" aria-label="Blog statistics">
-        {metricCards.map(({ key, label, icon, tone }) => (
-          <article className="adm-stat-card" key={key}>
-            <span className={`adm-stat-icon ${tone}`}>{React.createElement(icon, { size: 21, 'aria-hidden': true })}</span>
-            <div><strong className="adm-stat-val">{(stats?.[key] ?? 0) + (key === 'total' || key === 'published' ? staticBlogs.length : 0)}</strong><span className="adm-stat-label">{label}</span></div>
-          </article>
-        ))}
+      <section className="adm-stats-grid" aria-label="Dashboard statistics">
+        {metricCards.map(({ key, label, icon, tone, to }) => {
+          const cardContent = (
+            <>
+              <span className={`adm-stat-icon ${tone}`}>{React.createElement(icon, { size: 21, 'aria-hidden': true })}</span>
+              <div><strong className="adm-stat-val">{stats?.[key] ?? 0}</strong><span className="adm-stat-label">{label}</span></div>
+            </>
+          );
+          return to ? (
+            <Link className="adm-stat-card adm-stat-card-link" key={key} to={to}>
+              {cardContent}
+            </Link>
+          ) : (
+            <article className="adm-stat-card" key={key}>{cardContent}</article>
+          );
+        })}
       </section>
 
       <section className="adm-card">

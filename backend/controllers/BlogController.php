@@ -18,9 +18,10 @@ function normalizeBlogMetadata($value): array
         'image_credit', 'social_share_image', 'subcategory', 'author_designation',
         'author_bio', 'medical_reviewer', 'reviewer_designation', 'review_date',
         'reading_time', 'publish_at', 'visibility', 'focus_keyword', 'meta_robots',
-        'schema_type', 'breadcrumb_title', 'og_title', 'og_description', 'og_image',
-        'twitter_title', 'twitter_description', 'twitter_image', 'related_locations',
+        'schema_type', 'breadcrumb_title', 'og_title', 'og_description', 'og_image', 'og_url',
+        'twitter_title', 'twitter_description', 'twitter_image', 'legacy_twitter_card', 'related_locations',
         'cta_heading', 'cta_description', 'cta_button_text', 'cta_url', 'internal_notes',
+        'legacy_template',
     ];
     $normalized = [];
     foreach ($textFields as $field) {
@@ -34,6 +35,7 @@ function normalizeBlogMetadata($value): array
         'visibility' => ['public', 'private'],
         'meta_robots' => ['index,follow', 'noindex,follow', 'index,nofollow', 'noindex,nofollow'],
         'schema_type' => ['BlogPosting', 'Article', 'NewsArticle', 'FAQPage'],
+        'legacy_twitter_card' => ['summary', 'summary_large_image', 'app', 'player'],
     ];
     foreach ($enumValues as $field => $allowed) {
         if (isset($normalized[$field]) && !in_array($normalized[$field], $allowed, true)) {
@@ -41,7 +43,32 @@ function normalizeBlogMetadata($value): array
         }
     }
 
-    foreach (['featured', 'cta_enabled', 'faq_enabled'] as $field) {
+    if (isset($value['legacy_template'])) {
+        $template = sanitizeText((string)$value['legacy_template']);
+        $allowedTemplates = [
+            'Blog1', 'Blog2', 'Blog3', 'Blog4', 'Blog5', 'KolkatatoVellore',
+            'TrainAmbulanceServicesIndia', 'WhatIsaTrainAmbulance',
+            'HowDoesTrainAmbulanceWork', 'TrainAmbulanceEligibility',
+            'TrainAmbulancesafety', 'TrainAmbulanceBedRiddenPatients',
+            'TrainAmbulanceVentilatorSupport',
+        ];
+        if (in_array($template, $allowedTemplates, true)) {
+            $normalized['legacy_template'] = $template;
+        }
+    }
+
+    $normalized['legacy_aliases'] = [];
+    if (is_array($value['legacy_aliases'] ?? null)) {
+        foreach (array_slice($value['legacy_aliases'], 0, 10) as $alias) {
+            $alias = strtolower(trim((string)$alias));
+            if (preg_match('/^[a-z0-9]+(?:-[a-z0-9]+)*$/', $alias)) {
+                $normalized['legacy_aliases'][] = $alias;
+            }
+        }
+        $normalized['legacy_aliases'] = array_values(array_unique($normalized['legacy_aliases']));
+    }
+
+    foreach (['featured', 'cta_enabled', 'faq_enabled', 'legacy_full_markup'] as $field) {
         $normalized[$field] = filter_var($value[$field] ?? false, FILTER_VALIDATE_BOOLEAN);
     }
 
@@ -61,6 +88,19 @@ function normalizeBlogMetadata($value): array
         array_map('intval', $normalized['related_blog_ids']),
         static fn(int $id): bool => $id > 0
     )));
+
+    $normalized['legacy_jsonld'] = [];
+    if (is_array($value['legacy_jsonld'] ?? null)) {
+        foreach (array_slice($value['legacy_jsonld'], 0, 5) as $schema) {
+            if (!is_array($schema)) {
+                continue;
+            }
+            $encodedSchema = json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+            if (is_string($encodedSchema) && strlen($encodedSchema) <= 50000) {
+                $normalized['legacy_jsonld'][] = json_decode($encodedSchema, true);
+            }
+        }
+    }
 
     // Manually added related-blog links: [{title, url}] (http(s) or site-relative only)
     $normalized['related_links'] = [];

@@ -158,6 +158,49 @@ The development proxy forwards the public API and uploaded blog images.
 Same-origin production requests avoid browser CORS configuration. Admin pages
 are not routed through the public API.
 
+## Contact enquiries and SMTP
+
+The public contact form posts JSON to `POST /backend/api/contact`. The endpoint
+validates the existing form fields, stores each accepted enquiry in
+`contact_enquiries`, then sends an authenticated SMTP notification. A saved
+enquiry remains saved if SMTP is unavailable; the response includes the enquiry
+ID and `email_status` (`sent` or `failed`) separately from the storage result.
+
+For an existing database, apply the additive migration once after taking a
+backup:
+
+```text
+backend/database/migrations/2026_11_20_002_contact_enquiries.sql
+```
+
+Fresh databases created from `backend/database/schema.sql` already include the
+table. Install the locked PHP mailer dependency from the `backend/` directory:
+
+```bash
+composer install --no-dev --prefer-dist --optimize-autoloader
+```
+
+Copy the root `.env.example` to the root `.env` (or set equivalent server
+environment variables). PHP must have PDO MySQL, OpenSSL, and the mbstring extensions enabled. Configure `SMTP_HOST`, `SMTP_PORT`, `SMTP_ENCRYPTION`,
+`SMTP_USERNAME`, and `SMTP_PASSWORD` using the mailbox provider's authenticated
+SMTP settings. The configured sender must be
+`webdev@humancareworldwide.com`; notifications default to
+`ops@humancareworldwide.com`. The sender address is also the SMTP username and
+the customer address is used only as Reply-To. Never place the mailbox password
+in the frontend or commit it.
+
+Set `CORS_ORIGINS` to the exact allowed website origins when frontend/API are
+cross-origin. Same-origin requests do not need a CORS allowlist entry. The
+Contact Enquiries navigation item is available to authenticated admins at
+`/admin/contact-enquiries`; list/detail/update endpoints are under
+`/backend/api/admin/contact-enquiries` and use the existing session and CSRF
+protection. Enquiries are retained in the database; status values are `new`,
+`contacted`, `in_progress`, `resolved`, and `closed`.
+
+Do not consider SMTP delivery configured until a staging message has been
+confirmed at the recipient mailbox. Apply the migration before deploying the
+new API/admin code.
+
 ## Backend structure
 
 ```text
