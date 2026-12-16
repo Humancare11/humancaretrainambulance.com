@@ -1,6 +1,6 @@
 import React from 'react'
 import "./LandingPage.css";
-import TrainICU from "../assets/trainsec.png";
+import TrainICU from "../assets/trainsec.webp";
 import TrainEmergency from "../assets/Rail-Ambulance.webp";
 import { useState } from "react";
 // import { Helmet } from "react-helmet-async";

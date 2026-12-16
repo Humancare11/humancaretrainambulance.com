@@ -6,8 +6,8 @@
  * -------------------------------------------------------------------------
  */
 
-import React, { useState } from "react";
 import "./TrainAmbulanceVaranasi.css";
+import FAQSection from "../../components/FAQSection";
 import train1 from "../../assets/City/Hyderabad/what-is-a-train-ambulance-service-in-hyderabad.webp";
 import train2 from "../../assets/City/Hyderabad/what-factors-determine-train-ambulance-cost-from-hyderabad.webp";
 import HeroBanner from "../../assets/City/Hyderabad/hyderabad-train-ambulance.webp";
@@ -25,7 +25,7 @@ const CONTACT = {
   email: "ops@humancareworldwide.com",
   domain: "https://www.humancaretrainambulance.com",
   pageUrl:
-    "https://www.humancaretrainambulance.com/train-ambulance-services-in-hubballi",
+    "https://www.humancaretrainambulance.com/india/karnataka/train-ambulance-service-in-hubballi",
 };
 
 /* =========================================================================
@@ -80,36 +80,36 @@ const IconBolt = () => (
    DATA
    ========================================================================= */
 const ABOUT_POINTS = [
-  "End-to-end coordination for medical rail transportation from Hubballi",
-  "Medical support planned according to the patient's condition",
-  "Suitable option for selected long-distance patient transfers",
-  "Ground ambulance coordination available for connecting road transfers",
+  "Medical review and transfer planning before departure",
+  "Assistance with railway travel and patient movement",
+  "Medical escort and equipment according to the patient's requirements",
+  "Road ambulance coordination between the pickup location, railway station and destination hospital",
 ];
 
 const WHY_US = [
   {
     tone: "",
     icon: <IconShield />,
-    title: "Medical Support Throughout the Journey",
-    text: "Patients can travel with trained medical personnel based on their clinical requirements. The accompanying team can assist with patient monitoring, prescribed medicines, oxygen support, and other necessary care during the journey.",
+    title: "Medical Review Before the Journey",
+    text: "The patient's current condition, treatment details, mobility, medical reports, pickup location and destination can be reviewed before preparing the transfer plan. This helps determine the level of support required during transportation.",
   },
   {
     tone: "kl-accent",
     icon: <IconBolt />,
-    title: "Assistance Available Around the Clock",
-    text: "Patient transfers do not always happen during convenient hours. Humancare Train Ambulance provides round-the-clock assistance for families looking to understand their transportation options, discuss medical requirements, and arrange a suitable rail transfer.",
+    title: "Railway Arrangement Based on Patient Mobility",
+    text: "Railway arrangements can be planned according to the patient's mobility, stretcher requirements, journey duration and available travel options. Patient positioning and movement requirements are considered during the planning process.",
   },
   {
     tone: "kl-gold",
     icon: <IconPin />,
-    title: "Hospital-to-Hospital Transfer Coordination",
-    text: "A train journey is only one part of the transportation process. Road ambulance arrangements can be coordinated for transporting the patient between the hospital or residence in Hubballi, the railway station, and the receiving hospital at the destination.",
+    title: "Medical Support During Transit",
+    text: "A doctor, nurse or trained patient attendant may accompany the patient depending on the required level of supervision. The medical escort can assist with monitoring, prescribed care and patient support throughout the journey.",
   },
   {
     tone: "",
     icon: <IconBill />,
-    title: "Transparent Train Ambulance Pricing",
-    text: "The train ambulance cost can vary depending on the route, patient's medical condition, type of accommodation, medical equipment, accompanying personnel, and other transportation requirements. The train ambulance price is therefore determined according to the individual transfer plan rather than using a single fixed rate.",
+    title: "Ambulance Support From the Pickup Location",
+    text: "Road ambulance transportation can be arranged from the patient's Hubballi residence or hospital to the railway station. This helps connect the local pickup with the railway portion of the transfer.",
   },
   {
     tone: "kl-accent",
@@ -123,8 +123,8 @@ const WHY_US = [
         <path d="M4 4h16v12H5l-1 4V4Z" />
       </svg>
     ),
-    title: "Communication With the Patient's Family",
-    text: "Long-distance medical travel can leave families concerned about their patient's journey. The Humancare Train Ambulance team helps keep attendants informed about important transportation arrangements and the progress of the transfer.",
+    title: "Destination-Side Patient Transfer",
+    text: "At the destination, road ambulance support can be coordinated to transfer the patient from the railway station to the receiving hospital or healthcare facility.",
   },
   {
     tone: "kl-gold",
@@ -138,8 +138,8 @@ const WHY_US = [
         <path d="M3 12h4l3 8 4-16 3 8h4" />
       </svg>
     ),
-    title: "Care Planned Around Patient Needs",
-    text: "Every patient has different medical requirements. From basic assistance and oxygen support to continuous monitoring and specialized equipment, the train ambulance can be planned according to the level of care required for the journey.",
+    title: "Transfer Plan Prepared for the Individual Patient",
+    text: "The medical escort, equipment, railway arrangement and ambulance support can be selected according to the patient's individual condition and travel requirements rather than following one fixed arrangement.",
   },
 ];
 
@@ -228,21 +228,6 @@ const EQUIPMENT = [
     ),
     title: "Emergency and Routine Medical Supplies",
     text: "The accompanying medical team can carry essential supplies relevant to the patient's treatment plan and anticipated medical requirements during the transfer.",
-  },
-  {
-    icon: (
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-      >
-        <rect x="4" y="6" width="16" height="12" rx="2" />
-        <path d="M4 10h16" />
-      </svg>
-    ),
-    title: "Emergency Medical Supplies",
-    text: "The medical team can carry essential medicines and supplies appropriate to the patient's condition and the planned journey, supporting the patient's care during transportation.",
   },
   {
     icon: (
@@ -463,6 +448,7 @@ const AREAS = [
   "Unkal",
   "Old Hubballi",
   "Navanagar",
+  "Keshwapur",
   "Shirur Park",
   "Tarihal",
   "Amargol",
@@ -795,7 +781,6 @@ function SeoHead() {
    PAGE COMPONENT
    ========================================================================= */
 function Hubballi() {
-  const [openFaq, setOpenFaq] = useState(0);
 
   return (
     <>
@@ -869,7 +854,7 @@ function Hubballi() {
                   <div className="kl-img-slot">
                     <img
                       src={HeroBanner}
-                      alt="ICU-equipped train ambulance coach interior with ventilator and monitor, Hyderabad"
+                      alt="ICU-equipped train ambulance coach interior with ventilator and monitor, Hubballi"
                       loading="eager"
                       width="640"
                       height="480"
@@ -923,7 +908,7 @@ function Hubballi() {
                   <div className="kl-img-slot">
                     <img
                       src={train1}
-                      alt="Medical transport team with patient stretcher at Hyderabad railway station"
+                      alt="Medical transport team with patient stretcher at Hubballi railway station"
                       loading="lazy"
                       width="600"
                       height="440"
@@ -1239,47 +1224,17 @@ function Hubballi() {
           </section>
 
           {/* ============ FAQ ============ */}
-          <section className="kl-section" id="faqs">
-            <div className="kl-container">
-              <div className="kl-section-head kl-center">
-                <span className="kl-eyebrow">COMMON QUESTIONS</span>
-                <h2>
-                  Train Ambulance Service in Hubballi — Frequently Asked
-                  Questions
-                </h2>
-                <p>
-                  Answers to common questions families ask when arranging
-                  medical rail transportation from Hubballi. These FAQs are
-                  designed to provide clear information about train ambulance
-                  booking, train ambulance cost, medical support, routes, and
-                  patient transfer arrangements.
-                </p>
-              </div>
-              <div className="kl-faq-list" id="faqList">
-                {FAQS.map(([q, a], i) => {
-                  const open = openFaq === i;
-                  return (
-                    <div
-                      className={`kl-faq-item${open ? " kl-open" : ""}`}
-                      key={q}
-                    >
-                      <button
-                        className="kl-faq-q"
-                        aria-expanded={open}
-                        onClick={() => setOpenFaq(open ? -1 : i)}
-                      >
-                        {q}
-                        <span className="kl-plus">+</span>
-                      </button>
-                      <div className="kl-faq-a">
-                        <p>{a}</p>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          </section>
+          <FAQSection
+            eyebrow="Common questions"
+            title={"Frequently Asked Questions About Train Ambulance in Hubballi"}
+            description="Answers about train ambulance support in Hubballi, including medical care, booking, routes, and patient transfers."
+            className="location-faq"
+            id="faqs"
+            faqs={FAQS.map(([question, answer]) => ({
+              question: question.replace(/^\d+\.\s*/, ""),
+              answer,
+            }))}
+          />
 
           {/* ============ FINAL CTA ============ */}
           <section className="kl-section kl-section-dark">

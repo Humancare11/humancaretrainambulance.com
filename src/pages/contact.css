@@ -1,14 +1,13 @@
 /* =========================================================
-   contact.css — Hero section UI matched with Home page
-   Clean White / Grey (#f4f7fb) / Blue (#1d3557) Palette
+   Contact page action-first layout
    ========================================================= */
 
 .contact-page {
-  --ct-blue: #1d3557;
-  --ct-red: #e63946;
-  --ct-ink: #20364f;
-  --ct-muted: #5d7185;
-  --ct-light: #f4f7fb;
+  --ct-blue: var(--brand-blue);
+  --ct-red: var(--brand-red);
+  --ct-ink: var(--brand-blue);
+  --ct-muted: var(--brand-muted);
+  --ct-light: var(--brand-wash);
   color: var(--ct-ink);
   overflow: hidden;
 }
@@ -17,11 +16,11 @@
 .contact-hero-section {
   position: relative;
   isolation: isolate;
-  min-height: 640px;
-  padding: 100px 24px 76px;
+  min-height: 660px;
+  padding: 112px 24px 82px;
   background:
-    radial-gradient(ellipse at 78% 30%, rgba(69, 123, 157, 0.42), transparent 35%),
-    linear-gradient(135deg, #142a49 0%, #1d3557 52%, #24496b 100%);
+    radial-gradient(ellipse at 82% 5%, rgba(49, 60, 143, 0.34), transparent 38%),
+    linear-gradient(135deg, #0a004c 0%, #0a004c 55%, #0a004c 100%);
   overflow: hidden;
 }
 
@@ -40,7 +39,7 @@
   right: 8%;
   width: 250px;
   height: 250px;
-  background: rgba(230, 57, 70, 0.12);
+  background: rgba(171, 30, 48, 0.2);
 }
 
 .contact-hero-section::after {
@@ -48,7 +47,7 @@
   left: 28%;
   width: 190px;
   height: 190px;
-  background: rgba(255, 255, 255, 0.07);
+  background: rgba(49, 60, 143, 0.22);
 }
 
 .contact-hero-container {
@@ -58,13 +57,15 @@
 
 .contact-hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
-  gap: clamp(42px, 7vw, 96px);
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(40px, 6vw, 84px);
   align-items: center;
   min-height: 480px;
 }
 
 .contact-hero-content {
+  grid-column: 2;
+  grid-row: 1;
   max-width: 620px;
 }
 
@@ -72,8 +73,8 @@
   display: inline-block;
   padding: 5px 16px;
   border-radius: 99px;
-  background: rgba(230, 57, 70, 0.18);
-  color: #ff6b6b;
+  background: rgba(171, 30, 48, 0.24);
+  color: #fff;
   font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -213,6 +214,8 @@
 /* Hero Image Card (Home style) */
 .contact-hero-image-wrapper {
   position: relative;
+  grid-column: 1;
+  grid-row: 1;
   display: flex;
   justify-content: center;
   padding: 14px;
@@ -268,8 +271,8 @@
   width: 11px;
   height: 11px;
   border-radius: 50%;
-  background: #10b981;
-  box-shadow: 0 0 0 5px rgba(16, 185, 129, 0.16);
+  background: var(--brand-red);
+  box-shadow: 0 0 0 5px rgba(171, 30, 48, 0.16);
 }
 
 .contact-hero-image-note span {
@@ -323,6 +326,12 @@
     gap: 48px;
     min-height: auto;
   }
+
+  .contact-hero-content,
+  .contact-hero-image-wrapper {
+    grid-column: 1;
+    grid-row: auto;
+  }
   .contact-hero-content {
     max-width: 100%;
     text-align: center;
@@ -374,4 +383,47 @@
   .contact-map-card {
     height: 340px;
   }
+}
+
+/* Page layout rules moved from site-page-ui.css. */
+/* Shared section and card treatment for the main pages, following /india. */
+#root
+  :is(
+    .home-refresh,
+    .about-page-ui,
+    .train-page-ui,
+    .testimonial-page-ui,
+    .blog-page-ui,
+    .contact-page
+  ) {
+  --page-navy: #1d2853;
+  --page-blue: #313c8f;
+  --page-red: var(--brand-red);
+  --page-ink: #18213c;
+  --page-muted: #61708a;
+  --page-line: #dce3ed;
+  --page-soft: #f5f7fb;
+  color: var(--page-ink);
+  font-family: "IBM Plex Sans", "Segoe UI", Arial, sans-serif;
+}
+
+#root .contact-page > .contact-map-section {
+  padding-block: clamp(68px, 8vw, 104px);
+}
+
+#root .contact-page .contact-section-container {
+  max-width: 1200px;
+  border: 1px solid var(--page-line);
+  border-radius: 14px;
+  box-shadow: 0 8px 26px rgba(29, 40, 83, 0.08);
+  font-family: "IBM Plex Sans", "Segoe UI", Arial, sans-serif;
+}
+
+#root .contact-page .contact-title {
+  color: var(--page-navy);
+  font-size: clamp(1.75rem, 3vw, 2.45rem);
+}
+
+#root .contact-page > .contact-map-section {
+  background-color: var(--page-soft);
 }

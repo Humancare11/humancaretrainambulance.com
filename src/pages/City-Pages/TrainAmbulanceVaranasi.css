@@ -42,8 +42,8 @@ html {
   --color-primary: #163b6d;
   --color-primary-dark: #0b2545;
   --color-primary-tint: #e3eaf4;
-  --color-accent: #d6402d;
-  --color-accent-dark: #ac2e1f;
+  --color-accent: var(--brand-red);
+  --color-accent-dark: var(--brand-red);
   --color-accent-tint: #fbe6e2;
   --color-gold: #3e7cc7;
   --color-gold-tint: #e7effa;
@@ -54,7 +54,8 @@ html {
   --radius-sm: 8px;
   --radius-md: 14px;
   --radius-lg: 22px;
-  --shadow-sm: 0 1px 3px rgba(11, 37, 69, 0.08), 0 1px 2px rgba(11, 37, 69, 0.06);
+  --shadow-sm:
+    0 1px 3px rgba(11, 37, 69, 0.08), 0 1px 2px rgba(11, 37, 69, 0.06);
   --shadow-md: 0 8px 24px rgba(11, 37, 69, 0.1);
   --shadow-lg: 0 20px 45px rgba(11, 37, 69, 0.16);
   --container: 1180px;
@@ -168,7 +169,7 @@ p {
   line-height: 1.65;
 }
 
-p+p {
+p + p {
   margin-top: 0.9em;
 }
 
@@ -249,7 +250,10 @@ p+p {
   border-radius: 999px;
   font-weight: 600;
   font-size: 0.95rem;
-  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    background-color 0.15s ease;
   white-space: nowrap;
 }
 
@@ -348,8 +352,12 @@ p+p {
   position: relative;
   overflow: hidden;
   background:
-    radial-gradient(1100px 500px at 85% -10%, rgba(214, 64, 45, 0.18), transparent 60%),
-    linear-gradient(180deg, var(--color-primary-dark) 0%, var(--color-primary) 100%);
+    radial-gradient(
+      ellipse at 82% 5%,
+      rgba(49, 60, 143, 0.34),
+      transparent 38%
+    ),
+    linear-gradient(135deg, #0a004c 0%, #0a004c 55%, #0a004c 100%);
   color: #fff;
   padding-block: clamp(48px, 6vw, 84px);
 }
@@ -360,9 +368,11 @@ p+p {
   right: 0;
   bottom: 0;
   height: 10px;
-  background-image: repeating-linear-gradient(90deg,
-      rgba(255, 255, 255, 0.55) 0 26px,
-      transparent 26px 46px);
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.55) 0 26px,
+    transparent 26px 46px
+  );
   opacity: 0.35;
 }
 
@@ -460,7 +470,7 @@ p+p {
 .kl-img-slot img {
   width: 100%;
   height: 100%;
-  max-height: 420px;
+  /* max-height: 420px; */
   object-fit: cover;
   display: block;
 }
@@ -609,7 +619,9 @@ p+p {
   border-radius: var(--radius-md);
   padding: 24px;
   box-shadow: var(--shadow-sm);
-  transition: box-shadow 0.2s ease, transform 0.2s ease;
+  transition:
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
   display: flex;
   flex-direction: column;
 }
@@ -716,7 +728,9 @@ p+p {
   display: flex;
   flex-direction: column;
   gap: 14px;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .kl-equip-card:hover {
@@ -779,7 +793,9 @@ p+p {
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-sm);
   align-items: flex-start;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .kl-equip-item:hover {
@@ -1009,7 +1025,11 @@ table.kl-compare-table .kl-no {
    FINAL CALL TO ACTION
    ========================================================================= */
 .kl-final-cta {
-  background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-primary) 100%);
+  background: linear-gradient(
+    135deg,
+    var(--color-primary-dark) 0%,
+    var(--color-primary) 100%
+  );
   color: #fff;
   padding-block: clamp(56px, 7vw, 92px);
   text-align: center;
@@ -1090,4 +1110,443 @@ table.kl-compare-table .kl-no {
 :focus-visible {
   outline: 3px solid var(--color-accent);
   outline-offset: 2px;
+}
+
+/* State and city landing pages use the same palette and section rhythm. */
+#root main#top {
+  --color-primary-dark: #1d2853;
+  --color-primary: #313c8f;
+  --color-accent: var(--brand-red);
+  --color-accent-dark: var(--brand-red);
+  --color-accent-tint: #fff0f2;
+  --color-ink: #18213c;
+  --color-ink-soft: #61708a;
+  --color-line: #dce3ed;
+  --color-surface: #fff;
+  --color-surface-2: #f5f7fb;
+  --red: var(--brand-red);
+  --red-dark: var(--brand-red);
+  --dark-blue: #1d2853;
+  --light-blue: #313c8f;
+  --navy: #1d2853;
+  --ink: #18213c;
+  --slate: #61708a;
+  --line: #dce3ed;
+  --fog: #f5f7fb;
+  color: #18213c;
+  font-family: "IBM Plex Sans", "Segoe UI", Arial, sans-serif;
+}
+
+#root main#top :is(h1, h2, h3, h4, p, li, a, button) {
+  font-family: "IBM Plex Sans", "Segoe UI", Arial, sans-serif;
+}
+
+#root main#top :is(h1, h2, h3, h4) {
+  color: #1d2853;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+
+#root main#top :is(.hero, .kl-hero) {
+  min-height: 0;
+  padding: clamp(94px, 10vw, 120px) 24px clamp(58px, 7vw, 92px);
+  background:
+    radial-gradient(
+      ellipse at 82% 5%,
+      rgba(49, 60, 143, 0.34),
+      transparent 38%
+    ),
+    linear-gradient(135deg, #0a004c 0%, #0a004c 55%, #0a004c 100%);
+}
+
+#root main#top .hero::before,
+#root main#top .kl-hero-rail {
+  display: none;
+}
+
+#root main#top .hero-grid,
+#root main#top .kl-hero-grid {
+  grid-template-columns: minmax(0, 1fr) minmax(360px, 0.92fr);
+  gap: clamp(36px, 6vw, 84px);
+  align-items: center;
+}
+
+#root main#top :is(.hero h1, .hero .state-name, .kl-hero h1, .kl-hero h1 span) {
+  color: #fff;
+  font-family: "IBM Plex Sans", "Segoe UI", Arial, sans-serif;
+  font-size: clamp(2.35rem, 5vw, 4.25rem);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+}
+
+#root main#top .kl-hero h1,
+#root main#top .kl-hero h1 span {
+  font-size: clamp(2rem, 3.25vw, 3.1rem);
+  line-height: 1.12;
+}
+
+#root main#top :is(.hero-lead, .kl-hero-sub) {
+  max-width: 590px;
+  color: #d6dced;
+  font-size: clamp(1rem, 1.4vw, 1.08rem);
+  line-height: 1.8;
+}
+
+#root main#top :is(.eyebrow, .kl-eyebrow) {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #ab1e30;
+  font-family: "IBM Plex Mono", "Courier New", monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+#root main#top .eyebrow::before,
+#root main#top .kl-eyebrow::before {
+  display: none;
+}
+
+#root main#top :is(.hero-visual, .kl-hero-visual) {
+  min-height: 320px;
+  height: auto;
+  aspect-ratio: 1.18 / 1;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 20px;
+  background: #f8fbff;
+  box-shadow: 0 24px 70px rgba(8, 14, 38, 0.28);
+}
+
+#root main#top :is(.hero-visual .rail-scene, .kl-hero-visual .kl-img-slot) {
+  width: 100%;
+  height: 100%;
+  min-height: 320px;
+  border: 0;
+  border-radius: 20px;
+  box-shadow: none;
+}
+
+#root main#top #about .kl-split {
+  grid-template-columns: minmax(0, 1.05fr) minmax(340px, 0.95fr);
+  align-items: stretch;
+  gap: clamp(30px, 5vw, 68px);
+}
+
+#root main#top #about .kl-split > div:last-child {
+  min-width: 0;
+  align-self: stretch;
+}
+
+#root main#top #about .kl-split > div:last-child .kl-img-slot {
+  position: sticky;
+  top: 118px;
+  height: clamp(540px, 78vh, 760px);
+  max-height: none;
+  border: 1px solid var(--color-line);
+  border-radius: 20px;
+  background: #f8fbff;
+  box-shadow: 0 18px 42px rgba(29, 40, 83, 0.14);
+}
+
+#root main#top #about .kl-split > div:last-child .kl-img-slot img {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: cover;
+}
+
+#root main#top :is(.hero-ctas, .kl-hero-cta-row) :is(.btn, .kl-btn) {
+  min-height: 48px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+#root main#top .hero .btn-accent,
+#root main#top .kl-hero .kl-btn-accent {
+  border-color: var(--brand-red);
+  background: var(--brand-red);
+  box-shadow: 0 8px 20px rgba(171, 30, 48, 0.23);
+}
+
+#root main#top .hero .btn-outline,
+#root main#top .kl-hero .kl-btn-outline {
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #fff;
+}
+
+#root main#top :is(.hero-trust, .kl-hero-badges) {
+  color: #c4cce1;
+}
+
+#root main#top :is(.hero-trust svg, .kl-hero-badge svg) {
+  color: #ffb6c0;
+}
+
+#root main#top :is(.section--tinted, .kl-section-tint, .kl-bg-soft) {
+  background: #f5f7fb;
+}
+
+#root main#top .kl-section-alt,
+#root
+  main#top
+  .kl-section:not(.kl-section-tint):not(.kl-section-dark):not(.kl-section-alt) {
+  background: #fff;
+}
+
+#root main#top :is(.section, .kl-section) {
+  padding-block: clamp(68px, 8vw, 104px);
+}
+
+#root main#top .container,
+#root main#top .kl-container {
+  width: min(1200px, calc(100% - 48px));
+  max-width: 1200px;
+  padding-inline: 0;
+}
+
+#root main#top :is(.section-head, .kl-section-head) {
+  max-width: 780px;
+  margin-bottom: 34px;
+}
+
+#root main#top :is(.section-head h2, .kl-section-head h2) {
+  color: #1d2853;
+  font-size: clamp(1.75rem, 3vw, 2.45rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+}
+
+#root main#top :is(.section-head p, .kl-section-head p) {
+  color: #61708a;
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+#root
+  main#top
+  :is(
+    .feature-card,
+    .service-card,
+    .team-card,
+    .city-card,
+    .route-card,
+    .intro-card,
+    .kl-card,
+    .kl-equip-card,
+    .kl-equip-item,
+    .kl-cost-card,
+    .kl-route-card
+  ) {
+  border: 1px solid #dce3ed;
+  border-radius: 14px;
+  background: linear-gradient(150deg, #fff 0%, #f8faff 100%);
+  box-shadow: 0 4px 16px rgba(29, 40, 83, 0.055);
+}
+
+#root
+  main#top
+  :is(
+    .feature-card:hover,
+    .service-card:hover,
+    .team-card:hover,
+    .city-card:hover,
+    .route-card:hover,
+    .kl-card:hover,
+    .kl-equip-card:hover,
+    .kl-equip-item:hover
+  ) {
+  border-color: #c5cede;
+  box-shadow: 0 14px 30px rgba(29, 40, 83, 0.1);
+  transform: translateY(-4px);
+}
+
+#root main#top #faq,
+#root main#top #faqs,
+#root main#top .kl-section-dark,
+#root main#top .kl-final-cta {
+  background:
+    radial-gradient(
+      ellipse at 0% 100%,
+      rgba(73, 91, 170, 0.2),
+      transparent 34%
+    ),
+    linear-gradient(135deg, #171f46 0%, #222e62 55%, #1d2853 100%);
+  color: #fff;
+}
+
+#root
+  main#top
+  :is(#faq, #faqs)
+  :is(h2, h3, .section-head h2, .kl-section-head h2) {
+  color: #fff;
+}
+
+#root main#top :is(#faq, #faqs) :is(.section-head p, .kl-section-head p) {
+  color: #c5cde0;
+}
+
+#root main#top #faq .container,
+#root main#top #faqs .kl-container {
+  display: grid;
+  grid-template-columns: minmax(230px, 0.7fr) minmax(0, 1.3fr);
+  align-items: start;
+  gap: clamp(35px, 7vw, 92px);
+}
+
+#root main#top :is(#faq .section-head, #faqs .kl-section-head) {
+  position: sticky;
+  top: 100px;
+  grid-column: 1;
+  grid-row: 1;
+  margin: 0;
+  text-align: left;
+}
+
+#root main#top .faq-list,
+#root main#top .kl-faq-list {
+  grid-column: 2;
+  grid-row: 1;
+  max-width: none;
+  border: 0;
+  display: grid;
+  gap: 9px;
+  counter-reset: location-faq;
+}
+
+#root main#top :is(.faq-item, .kl-faq-item) {
+  overflow: hidden;
+  border: 1px solid rgba(204, 214, 235, 0.15);
+  border-radius: 10px;
+  background: rgba(12, 19, 47, 0.34);
+}
+
+#root main#top :is(.faq-q, .kl-faq-q) {
+  min-height: 70px;
+  padding: 12px 18px;
+  border: 0;
+  color: #f6f7fb;
+  font-family: "IBM Plex Sans", "Segoe UI", Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+#root main#top :is(.faq-q, .kl-faq-q)::before {
+  flex: 0 0 26px;
+  counter-increment: location-faq;
+  content: counter(location-faq, decimal-leading-zero);
+  color: #ff9aa8;
+  font-family: "IBM Plex Mono", "Courier New", monospace;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+#root main#top :is(.faq-item.is-open, .kl-faq-item.kl-open) {
+  border-color: rgba(255, 182, 192, 0.38);
+  background: rgba(12, 19, 47, 0.55);
+}
+
+#root main#top :is(.faq-a p, .kl-faq-a, .kl-faq-a p) {
+  color: #c5cde0;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+#root main#top :is(.faq-q .plus, .kl-faq-q svg, .kl-faq-q .kl-plus) {
+  color: #ff9aa8;
+}
+
+#root .mobile-cta-bar {
+  background: #1d2853;
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+@media (max-width: 980px) {
+  #root main#top :is(.hero-grid, .kl-hero-grid) {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  #root main#top :is(.hero-visual, .kl-hero-visual) {
+    width: min(100%, 560px);
+    min-height: 0;
+    margin-inline: auto;
+  }
+
+  #root main#top #about .kl-split {
+    grid-template-columns: 1fr;
+  }
+
+  #root main#top #about .kl-split > div:last-child .kl-img-slot {
+    position: relative;
+    top: auto;
+    height: clamp(340px, 62vw, 480px);
+  }
+}
+
+@media (max-width: 760px) {
+  #root main#top #faq .container,
+  #root main#top #faqs .kl-container {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  #root main#top :is(#faq .section-head, #faqs .kl-section-head) {
+    position: static;
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  #root main#top .faq-list,
+  #root main#top .kl-faq-list {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}
+
+@media (max-width: 560px) {
+  #root main#top :is(.hero, .kl-hero) {
+    padding-top: 91px;
+  }
+
+  #root main#top :is(.section, .kl-section) {
+    padding-block: 62px;
+  }
+
+  #root main#top .container,
+  #root main#top .kl-container {
+    width: min(100% - 36px, 600px);
+  }
+
+  #root main#top :is(.hero-ctas, .kl-hero-cta-row) > * {
+    flex: 1 1 100%;
+  }
+
+  #root main#top :is(.faq-q, .kl-faq-q) {
+    min-height: 54px;
+    padding-inline: 12px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 760px) {
+  #root
+    :is(.about-page-ui, .train-page-ui, .testimonial-page-ui)
+    > section:not(.site-hero):not(.hc-faq),
+  #root .contact-page > .contact-map-section,
+  #root .blog-page-ui > .blog-section,
+  #root .home-refresh > section:not(.site-hero):not(.hc-faq) {
+    padding-block: 62px;
+  }
+
+  #root .blog-page-ui .container {
+    width: min(100% - 36px, 600px);
+  }
 }

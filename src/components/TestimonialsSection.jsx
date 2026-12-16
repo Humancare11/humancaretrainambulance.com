@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import './testimonialssection.css';
+import './TestimonialsSection.css';
 import { Star, ChevronLeft, ChevronRight } from 'lucide-react';
 
 const TestimonialsSection = () => {

@@ -1,9 +1,9 @@
-import React, { useState, lazy, Suspense } from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import './header.css';
-import logo from '../assets/New-LOGO.webp';
+import React, { useState, lazy, Suspense } from "react";
+import { Link, useLocation } from "react-router-dom";
+import "./header.css";
+import logo from "../assets/New-LOGO.webp";
 
-const ContactSection = lazy(() => import('./ContactSection'));
+const ContactSection = lazy(() => import("./ContactSection"));
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -24,10 +24,25 @@ const Header = () => {
             </Link>
 
             <nav className="desktop-nav">
-              <Link to="/" className={`nav-link ${isActive('/') ? 'nav-link-active' : ''}`}>Home</Link>
-              <Link to="/about" className={`nav-link ${isActive('/about') ? 'nav-link-active' : ''}`}>About</Link>
-              <Link to="/trainambulance" className={`nav-link ${isActive('/trainambulance') ? 'nav-link-active' : ''}`}>Train Ambulance</Link>
-               <a
+              <Link
+                to="/"
+                className={`nav-link ${isActive("/") ? "nav-link-active" : ""}`}
+              >
+                Home
+              </Link>
+              <Link
+                to="/about"
+                className={`nav-link ${isActive("/about") ? "nav-link-active" : ""}`}
+              >
+                About
+              </Link>
+              <Link
+                to="/trainambulance"
+                className={`nav-link ${isActive("/trainambulance") ? "nav-link-active" : ""}`}
+              >
+                Train Ambulance
+              </Link>
+              <a
                 href="https://pmny.in/KI4pIX0tZoST"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -35,11 +50,31 @@ const Header = () => {
               >
                 Online Payment
               </a>
-              <Link to="/Testimonial" className={`nav-link ${isActive('/Testimonial') ? 'nav-link-active' : ''}`}>Testimonials</Link>
-                            <Link to="/Blogs" className={`nav-link ${isActive('/Blogs') ? 'nav-link-active' : ''}`}>Blogs</Link>
+              <Link
+                to="/india"
+                className={`nav-link ${isActive("/india") ? "nav-link-active" : ""}`}
+              >
+                Service in India
+              </Link>
+              <Link
+                to="/Testimonial"
+                className={`nav-link ${isActive("/Testimonial") ? "nav-link-active" : ""}`}
+              >
+                Testimonials
+              </Link>
+              <Link
+                to="/Blogs"
+                className={`nav-link ${isActive("/Blogs") ? "nav-link-active" : ""}`}
+              >
+                Blogs
+              </Link>
 
-              <Link to="/contact" className={`nav-link ${isActive('/contact') ? 'nav-link-active' : ''}`}>Contact</Link>
-             
+              <Link
+                to="/contact"
+                className={`nav-link ${isActive("/contact") ? "nav-link-active" : ""}`}
+              >
+                Contact
+              </Link>
             </nav>
 
             <div className="desktop-only">
@@ -49,7 +84,10 @@ const Header = () => {
               </button>
             </div>
 
-            <button className="mobile-menu-button" onClick={() => setIsMenuOpen(!isMenuOpen)}>
+            <button
+              className="mobile-menu-button"
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+            >
               <span className="menu-icon">☰</span>
             </button>
           </div>
@@ -57,10 +95,28 @@ const Header = () => {
           {isMenuOpen && (
             <div className="mobile-menu">
               <nav className="mobile-nav">
-                <Link to="/" className={`mobile-nav-link ${isActive('/') ? 'mobile-nav-link-active' : ''}`} onClick={() => setIsMenuOpen(false)}>Home</Link>
-                <Link to="/about" className={`mobile-nav-link ${isActive('/about') ? 'mobile-nav-link-active' : ''}`} onClick={() => setIsMenuOpen(false)}>About</Link>
-                <Link to="/trainambulance" className={`mobile-nav-link ${isActive('/trainambulance') ? 'mobile-nav-link-active' : ''}`} onClick={() => setIsMenuOpen(false)}>Train Ambulance</Link>
-                 <a
+                <Link
+                  to="/"
+                  className={`mobile-nav-link ${isActive("/") ? "mobile-nav-link-active" : ""}`}
+                  onClick={() => setIsMenuOpen(false)}
+                >
+                  Home
+                </Link>
+                <Link
+                  to="/about"
+                  className={`mobile-nav-link ${isActive("/about") ? "mobile-nav-link-active" : ""}`}
+                  onClick={() => setIsMenuOpen(false)}
+                >
+                  About
+                </Link>
+                <Link
+                  to="/trainambulance"
+                  className={`mobile-nav-link ${isActive("/trainambulance") ? "mobile-nav-link-active" : ""}`}
+                  onClick={() => setIsMenuOpen(false)}
+                >
+                  Train Ambulance
+                </Link>
+                <a
                   href="https://pmny.in/KI4pIX0tZoST"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -69,15 +125,36 @@ const Header = () => {
                 >
                   Online Payment
                 </a>
-                <Link to="/Testimonial" className={`mobile-nav-link ${isActive('/Testimonial') ? 'mobile-nav-link-active' : ''}`} onClick={() => setIsMenuOpen(false)}>Testimonials</Link>
-                                <Link to="/Blogs" className={`mobile-nav-link ${isActive('/Blogs') ? 'mobile-nav-link-active' : ''}`} onClick={() => setIsMenuOpen(false)}>Blogs</Link>
+                <Link
+                  to="/Testimonial"
+                  className={`mobile-nav-link ${isActive("/Testimonial") ? "mobile-nav-link-active" : ""}`}
+                  onClick={() => setIsMenuOpen(false)}
+                >
+                  Testimonials
+                </Link>
+                <Link
+                  to="/Blogs"
+                  className={`mobile-nav-link ${isActive("/Blogs") ? "mobile-nav-link-active" : ""}`}
+                  onClick={() => setIsMenuOpen(false)}
+                >
+                  Blogs
+                </Link>
 
-                <Link to="/contact" className={`mobile-nav-link ${isActive('/contact') ? 'mobile-nav-link-active' : ''}`} onClick={() => setIsMenuOpen(false)}>Contact</Link>
-               
-                <button className="mobile-cta-button" onClick={() => {
-                  setShowPopup(true);
-                  setIsMenuOpen(false);
-                }}>
+                <Link
+                  to="/contact"
+                  className={`mobile-nav-link ${isActive("/contact") ? "mobile-nav-link-active" : ""}`}
+                  onClick={() => setIsMenuOpen(false)}
+                >
+                  Contact
+                </Link>
+
+                <button
+                  className="mobile-cta-button"
+                  onClick={() => {
+                    setShowPopup(true);
+                    setIsMenuOpen(false);
+                  }}
+                >
                   <span className="button-icon">📞</span>
                   Request Ambulance
                 </button>
@@ -90,8 +167,16 @@ const Header = () => {
       {showPopup && (
         <div className="modal-overlay" onClick={closePopup}>
           <div className="modal-content" onClick={(e) => e.stopPropagation()}>
-            <button className="close-button" onClick={closePopup}>×</button>
-            <Suspense fallback={<div style={{padding: '2rem', textAlign: 'center'}}>Loading...</div>}>
+            <button className="close-button" onClick={closePopup}>
+              ×
+            </button>
+            <Suspense
+              fallback={
+                <div style={{ padding: "2rem", textAlign: "center" }}>
+                  Loading...
+                </div>
+              }
+            >
               <ContactSection />
             </Suspense>
           </div>

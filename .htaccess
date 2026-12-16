@@ -2,6 +2,51 @@ Options -MultiViews -Indexes
 RewriteEngine On
 RewriteBase /
 
+# ── HTTPS (skipped on localhost; honours a TLS-terminating proxy) ─
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:[0-9]+)?$ [NC]
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# ── Security headers (needs mod_headers; silently skipped if it is off) ──
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Permissions-Policy "geolocation=(), camera=(), microphone=(), payment=()"
+    # HSTS only over HTTPS. Start with 5 minutes; once HTTPS is verified on the live domain raise to
+    # 31536000 (1 year) and consider "includeSubDomains".
+    Header always set Strict-Transport-Security "max-age=300" "expr=%{HTTPS} == 'on'"
+    # CSP: scripts/styles keep 'unsafe-inline' because index.html carries the GTM/gtag snippets and
+    # React uses inline styles; every host below is one the site actually uses (see deployment notes).
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://*.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://googleads.g.doubleclick.net https://www.googleadservices.com https://www.google.com https://pagead2.googlesyndication.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' https:; connect-src 'self' https://google-analytics.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://*.googletagmanager.com https://*.doubleclick.net https://www.googleadservices.com https://www.google.com https://pagead2.googlesyndication.com; frame-src https://www.instagram.com https://www.youtube.com https://www.youtube-nocookie.com https://www.googletagmanager.com https://td.doubleclick.net https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+</IfModule>
+
+# ── Compression (needs mod_deflate) ──────────────────────────
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/xml application/json application/javascript text/javascript image/svg+xml
+</IfModule>
+
+# ── Browser caching (needs mod_expires / mod_headers) ────────
+# Files in /assets/ have a content hash in their name -> cache for a year. Everything else: 1 day; HTML: revalidate.
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresDefault "access plus 0 seconds"
+    ExpiresByType text/html "access plus 0 seconds"
+    ExpiresByType text/css "access plus 1 day"
+    ExpiresByType application/javascript "access plus 1 day"
+    ExpiresByType text/javascript "access plus 1 day"
+    ExpiresByType image/webp "access plus 1 day"
+    ExpiresByType image/png "access plus 1 day"
+    ExpiresByType image/jpeg "access plus 1 day"
+    ExpiresByType image/svg+xml "access plus 1 day"
+    ExpiresByType font/woff2 "access plus 1 day"
+</IfModule>
+RewriteRule ^assets/ - [E=HASHED_ASSET:1]
+<IfModule mod_headers.c>
+    Header set Cache-Control "public, max-age=31536000, immutable" env=HASHED_ASSET
+</IfModule>
+
 # ── Never serve secrets, VCS data or development files ───────
 # (Requires Apache 2.4+ / LiteSpeed. For nginx see the deployment guide.)
 <FilesMatch "^\.(env|git|ht|svn|DS_Store).*$">
@@ -20,15 +65,20 @@ RewriteRule (^|/)\.(env|git|svn) - [F,NC,L]
 
 # ── Block direct access to backend internals & setup scripts ─
 # Each internal folder also carries its own "Require all denied" .htaccess.
-RewriteCond %{THE_REQUEST} \s/backend/(config|controllers|models|helpers|middleware|database|routes)(/|\s|\?) [NC]
+RewriteCond %{THE_REQUEST} \s/backend/(config|controllers|models|helpers|middleware|database|routes|services)(/|\s|\?) [NC]
 RewriteRule ^ - [F,L]
 RewriteRule ^backend/?$ - [F,L]
 RewriteCond %{ENV:REDIRECT_STATUS} ^$
-RewriteRule ^backend/(config|controllers|models|helpers|middleware|database)(/|$) - [F,NC,L]
+RewriteRule ^backend/(config|controllers|models|helpers|middleware|database|services)(/|$) - [F,NC,L]
 
 # ── Admin API ────────────────────────────────────────────────
 RewriteRule ^backend/api/admin/(login|logout|me|stats|upload|categories|blogs)/?$ backend/routes/admin-api.php [L,QSA]
 RewriteRule ^backend/api/admin/blogs/[0-9]+(/(publish|unpublish))?/?$ backend/routes/admin-api.php [L,QSA]
+RewriteRule ^backend/api/admin/contact-enquiries/?$ backend/routes/admin-api.php [L,QSA]
+RewriteRule ^backend/api/admin/contact-enquiries/[0-9]+/?$ backend/routes/admin-api.php [L,QSA]
+
+# ── Contact form API ─────────────────────────────────────────
+RewriteRule ^backend/api/contact/?$ backend/routes/contact.php [L,QSA]
 
 # ── Public blog API ──────────────────────────────────────────
 RewriteRule ^backend/api/(blogs|categories)/?$ backend/routes/api.php [L,QSA]

@@ -17,7 +17,8 @@ function publicBlogData(array $blog): array
         'breadcrumb_title', 'og_title', 'og_description', 'og_image', 'twitter_title',
         'twitter_description', 'twitter_image', 'related_blog_ids', 'related_links', 'related_services', 'faq_enabled',
         'related_locations', 'cta_enabled', 'cta_heading', 'cta_description',
-        'cta_button_text', 'cta_url', 'faqs',
+        'cta_button_text', 'cta_url', 'faqs', 'legacy_template', 'legacy_aliases',
+        'legacy_full_markup', 'legacy_twitter_card', 'legacy_jsonld', 'og_url',
     ] as $key) {
         if (array_key_exists($key, $metadata)) {
             $publicMetadata[$key] = $metadata[$key];
@@ -45,6 +46,31 @@ function publicBlogData(array $blog): array
     ];
 }
 
+/**
+ * Slim payload for the blog LIST (cards): no article body and no heavy metadata.
+ * The full post, including sanitised content, is served by GET /backend/api/blogs/:slug.
+ */
+function publicBlogListData(array $blog): array
+{
+    $metadata = json_decode((string)($blog['metadata'] ?? ''), true);
+    $metadata = is_array($metadata) ? $metadata : [];
+    return [
+        'id' => (int)$blog['id'],
+        'title' => $blog['title'],
+        'slug' => $blog['slug'],
+        'excerpt' => $blog['excerpt'],
+        'featured_image' => $blog['featured_image'],
+        'author' => $blog['author'],
+        'category' => [
+            'id' => isset($blog['category_id']) ? (int)$blog['category_id'] : null,
+            'name' => $blog['category_name'] ?? null,
+        ],
+        'published_at' => $blog['published_at'],
+        'updated_at' => $blog['updated_at'],
+        'metadata' => array_intersect_key($metadata, ['featured_image_alt' => true]),
+    ];
+}
+
 function routeApiRequest(): void
 {
     $method = strtoupper($_SERVER['REQUEST_METHOD'] ?? 'GET');
@@ -64,7 +90,7 @@ function routeApiRequest(): void
         $total = Blog::countPublished();
         jsonResponse([
             'success' => true,
-            'data' => array_map('publicBlogData', $posts),
+            'data' => array_map('publicBlogListData', $posts),
             'pagination' => [
                 'page' => $page,
                 'per_page' => $perPage,

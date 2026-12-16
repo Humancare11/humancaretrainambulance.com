@@ -117,6 +117,28 @@
   gap: 15px; /* Space between form elements */
 }
 
+.contact-form-status {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 6px;
+  line-height: 1.5;
+}
+
+.contact-form-status--success {
+  color: #176b36;
+  background-color: #eaf6ee;
+}
+
+.contact-form-status--notice {
+  color: #684f00;
+  background-color: #fff7db;
+}
+
+.contact-form-status--error {
+  color: #9b1c27;
+  background-color: #fcebed;
+}
+
 .form-input,
 .form-select,
 .form-textarea {

@@ -1,5 +1,6 @@
 import React from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
+import { Helmet } from "react-helmet";
 import { AuthProvider } from "./context/AuthContext";
 import ProtectedRoute from "./components/ProtectedRoute";
 import AdminLayout from "./components/AdminLayout";
@@ -8,6 +9,7 @@ import AdminDashboard from "./pages/AdminDashboard";
 import AdminBlogs from "./pages/AdminBlogs";
 import AdminBlogEditor from "./pages/AdminBlogEditor";
 import AdminCategories from "./pages/AdminCategories";
+import AdminContactEnquiries from "./pages/AdminContactEnquiries";
 
 /**
  * Entry point for everything under /admin/*.
@@ -17,6 +19,10 @@ import AdminCategories from "./pages/AdminCategories";
 export default function AdminRoutes() {
   return (
     <AuthProvider>
+      <Helmet>
+        <meta name="robots" content="noindex, nofollow" />
+        <title>Admin | Humancare</title>
+      </Helmet>
       <Routes>
         <Route path="login" element={<AdminLogin />} />
         <Route element={<ProtectedRoute />}>
@@ -26,6 +32,7 @@ export default function AdminRoutes() {
             <Route path="blogs/new" element={<AdminBlogEditor />} />
             <Route path="blogs/edit/:id" element={<AdminBlogEditor />} />
             <Route path="categories" element={<AdminCategories />} />
+            <Route path="contact-enquiries" element={<AdminContactEnquiries />} />
           </Route>
         </Route>
         <Route path="*" element={<Navigate to="/admin/dashboard" replace />} />

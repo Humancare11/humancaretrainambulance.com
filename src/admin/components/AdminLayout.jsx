@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { NavLink, Outlet, useNavigate, useLocation, Link } from 'react-router-dom';
-import { FileText, FolderOpen, LayoutDashboard, LogOut, Menu, X } from 'lucide-react';
+import { FileText, FolderOpen, LayoutDashboard, LogOut, Mail, Menu, X } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import '../admin.css';
 
@@ -8,6 +8,7 @@ const NAV = [
   { to: '/admin/dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { to: '/admin/blogs', label: 'Blogs', icon: FileText },
   { to: '/admin/categories', label: 'Categories', icon: FolderOpen },
+  { to: '/admin/contact-enquiries', label: 'Contact Enquiries', icon: Mail },
 ];
 
 export default function AdminLayout() {
@@ -31,6 +32,8 @@ export default function AdminLayout() {
     ? 'Dashboard'
     : pathname === '/admin/categories'
       ? 'Categories'
+      : pathname.startsWith('/admin/contact-enquiries')
+        ? 'Contact Enquiries'
       : pathname.endsWith('/new')
         ? 'Create blog'
         : pathname.includes('/edit/')

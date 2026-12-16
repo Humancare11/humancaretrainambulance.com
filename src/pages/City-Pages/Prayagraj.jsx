@@ -6,8 +6,8 @@
  * -------------------------------------------------------------------------
  */
 
-import React, { useState } from "react";
 import "./TrainAmbulanceVaranasi.css";
+import FAQSection from "../../components/FAQSection";
 import train1 from "../../assets/City/Hyderabad/what-is-a-train-ambulance-service-in-hyderabad.webp";
 import train2 from "../../assets/City/Hyderabad/what-factors-determine-train-ambulance-cost-from-hyderabad.webp";
 import HeroBanner from "../../assets/City/Hyderabad/hyderabad-train-ambulance.webp";
@@ -21,7 +21,7 @@ const CONTACT = {
   waHref: "https://wa.me/919833997373",
   email: "ops@humancareworldwide.com",
   domain: "https://www.humancaretrainambulance.com",
-  pageUrl: "https://www.humancaretrainambulance.com/train-ambulance-services-in-prayagraj",
+  pageUrl: "https://www.humancaretrainambulance.com/india/uttar-pradesh/train-ambulance-service-in-prayagraj",
 };
 
 const IconPhone = () => (
@@ -435,7 +435,6 @@ function SeoHead() {
 }
 
 function Prayagraj() {
-  const [openFaq, setOpenFaq] = useState(0);
   return (
     <>
       <SeoHead />
@@ -668,28 +667,17 @@ function Prayagraj() {
             </div>
           </section>
 
-          <section className="kl-section" id="faqs">
-            <div className="kl-container">
-              <div className="kl-section-head kl-center">
-                <span className="kl-eyebrow">COMMON QUESTIONS</span>
-                <h2>Train Ambulance Service in Prayagraj — Frequently Asked Questions</h2>
-                <p>Families arranging a Train Ambulance Service in Prayagraj often need information about medical support, equipment, routes, pricing, booking, and ambulance connections. Here are answers to common questions about medically supported railway transfers.</p>
-              </div>
-              <div className="kl-faq-list" id="faqList">
-                {FAQS.map(([q, a], i) => {
-                  const open = openFaq === i;
-                  return (
-                    <div className={`kl-faq-item${open ? " kl-open" : ""}`} key={q}>
-                      <button className="kl-faq-q" aria-expanded={open} onClick={() => setOpenFaq(open ? -1 : i)}>
-                        {q}<span className="kl-plus">+</span>
-                      </button>
-                      <div className="kl-faq-a"><p>{a}</p></div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          </section>
+          <FAQSection
+            eyebrow="Common questions"
+            title={"Frequently Asked Questions About Train Ambulance in Prayagraj"}
+            description="Answers about train ambulance support in Prayagraj, including medical care, booking, routes, and patient transfers."
+            className="location-faq"
+            id="faqs"
+            faqs={FAQS.map(([question, answer]) => ({
+              question: question.replace(/^\d+\.\s*/, ""),
+              answer,
+            }))}
+          />
 
           <section className="kl-section kl-section-dark">
             <div className="kl-container kl-text-center">

@@ -166,6 +166,21 @@ const Blog1 = () => {
             cross-state patient travel, Humancare is not just a service — it’s a
             lifeline on rails.
           </p>
+
+          {/* CTA Banner */}
+          <div className="b5-cta-banner">
+            <div className="b5-cta-content">
+              <h3>Need a Rail Ambulance Service?</h3>
+              <p>
+                Contact Humancare Train Ambulance with the patient's medical
+                details and travel requirements. Our team will coordinate the
+                complete transfer plan across India.
+              </p>
+            </div>
+            <a href="tel:+919833997373" className="b5-cta-btn">
+              &#128222; Call Now - 24x7
+            </a>
+          </div>
         </div>
       </section>
     </>

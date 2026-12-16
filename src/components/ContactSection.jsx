@@ -1,5 +1,5 @@
-import React, { useState } from "react";
-import "./ContactSection.css";
+import React, { useRef, useState } from "react";
+import "./contactsection.css";
 
 const ContactSection = () => {
   const [formData, setFormData] = useState({
@@ -15,25 +15,51 @@ const ContactSection = () => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
+  // Same-origin PHP endpoint (backend/routes/contact.php); override for other hosts via VITE_CONTACT_API_URL.
+  const CONTACT_API_URL =
+    import.meta.env.VITE_CONTACT_API_URL || "/backend/api/contact";
+  const startedAt = useRef(Date.now());
+  const [submitting, setSubmitting] = useState(false);
+  const inFlight = useRef(false); // synchronous guard (state updates are async)
+
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (inFlight.current) return; // prevents duplicate submissions on double click
+    inFlight.current = true;
+    setSubmitting(true);
+    setStatus({ type: "", message: "" });
 
     try {
-      const res = await fetch(
-        "https://humancaretrainambulance.com/Contact.php",
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(formData),
-        },
-      );
+      const res = await fetch(CONTACT_API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...formData,
+          website: e.target.elements.website?.value || "", // honeypot (must stay empty)
+          started_at: startedAt.current,
+        }),
+      });
 
-      const result = await res.json();
+      let result = {};
+      try {
+        result = await res.json();
+      } catch {
+        // non-JSON response -> handled below
+      }
 
-      if (result.status === "success") {
+      const wasStored =
+        result?.success === true &&
+        result?.data?.stored === true &&
+        Number.isInteger(Number(result?.data?.enquiry_id)) &&
+        Number(result.data.enquiry_id) > 0;
+      if (res.ok && wasStored) {
+        const emailSent = result.data.email_status === "sent";
         setStatus({
-          type: "success",
-          message: result.message || "Message sent successfully!",
+          type: emailSent ? "success" : "notice",
+          message: emailSent
+            ? result.message ||
+              "Your enquiry has been saved and our team has been notified."
+            : "Your enquiry has been received. For an urgent response, call +91 98339 97373.",
         });
         setFormData({
           name: "",
@@ -42,14 +68,18 @@ const ContactSection = () => {
           service: "",
           message: "",
         });
+        startedAt.current = Date.now();
       } else {
         setStatus({
           type: "error",
-          message: result.message || "Something went wrong.",
+          message: result.message || "Something went wrong. Please try again.",
         });
       }
-    } catch (error) {
+    } catch {
       setStatus({ type: "error", message: "Network error. Please try again." });
+    } finally {
+      inFlight.current = false;
+      setSubmitting(false);
     }
   };
 
@@ -76,7 +106,7 @@ const ContactSection = () => {
             </a>
           </p>
         </div>
-        <p className="company-name">Humancare Medical Services</p>
+        <p className="company-name">Humancare Train Ambulance Services</p>
         <div className="action-buttons">
           <a href="tel:+919833997373" className="call-now-button">
             Call Now
@@ -96,7 +126,11 @@ const ContactSection = () => {
       <div className="contact-form-column">
         <form className="contact-form" onSubmit={handleSubmit}>
           {status.message && (
-            <p style={{ color: status.type === "success" ? "green" : "red" }}>
+            <p
+              className={`contact-form-status contact-form-status--${status.type}`}
+              role={status.type === "error" ? "alert" : "status"}
+              aria-live={status.type === "error" ? "assertive" : "polite"}
+            >
               {status.message}
             </p>
           )}
@@ -107,6 +141,7 @@ const ContactSection = () => {
             value={formData.name}
             onChange={handleChange}
             placeholder="Name"
+            aria-label="Name"
             className="form-input"
             required
           />
@@ -117,6 +152,7 @@ const ContactSection = () => {
             value={formData.email}
             onChange={handleChange}
             placeholder="Email"
+            aria-label="Email"
             className="form-input"
             required
           />
@@ -127,6 +163,7 @@ const ContactSection = () => {
             value={formData.number}
             onChange={handleChange}
             placeholder="Number"
+            aria-label="Phone number"
             className="form-input"
           /> */}
 
@@ -142,6 +179,7 @@ const ContactSection = () => {
 
           <select
             name="service"
+            aria-label="Service or enquiry type"
             value={formData.service}
             onChange={handleChange}
             className="form-input form-select"
@@ -149,7 +187,7 @@ const ContactSection = () => {
           >
             <option value="">--Please choose an option--</option>
             <option value="train-ambulance">Train Ambulance</option>
-            <option value="emergency">Emergency Medical Services</option>
+            {/* <option value="emergency">Emergency Medical Services</option> */}
             <option value="air-ambulance">Air Ambulance</option>
             <option value="medical-evacuation">Medical Evacuation</option>
             <option value="other">Other Inquiry</option>
@@ -160,11 +198,32 @@ const ContactSection = () => {
             value={formData.message}
             onChange={handleChange}
             placeholder="Message"
+            aria-label="Message"
             className="form-textarea"
           ></textarea>
 
-          <button type="submit" className="send-enquiry-button">
-            Send Enquiry
+          {/* honeypot: hidden from people, bots fill it in */}
+          <input
+            type="text"
+            name="website"
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+            style={{
+              position: "absolute",
+              left: "-9999px",
+              width: 1,
+              height: 1,
+              opacity: 0,
+            }}
+          />
+
+          <button
+            type="submit"
+            className="send-enquiry-button"
+            disabled={submitting}
+          >
+            {submitting ? "Sending..." : "Send Enquiry"}
           </button>
         </form>
       </div>

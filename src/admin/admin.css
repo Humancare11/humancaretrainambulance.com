@@ -212,6 +212,24 @@
   border: 1px solid #f1f5f9;
 }
 
+.adm-stat-card-link {
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+}
+
+.adm-stat-card-link:hover {
+  color: inherit;
+  border-color: #bfdbfe;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.1);
+  transform: translateY(-2px);
+}
+
+.adm-stat-card-link:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 3px;
+}
+
 .adm-stat-icon {
   width: 48px;
   height: 48px;
@@ -1759,5 +1777,110 @@
     scroll-behavior: auto !important;
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+.adm-enquiry-total {
+  color: #475569;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.adm-enquiry-filters .adm-search-wrap {
+  flex: 1 1 280px;
+}
+
+.adm-enquiry-filters .adm-select {
+  min-width: 150px;
+}
+
+.adm-enquiry-table {
+  min-width: 1050px;
+}
+
+.adm-enquiry-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+}
+
+.adm-enquiry-pagination > div {
+  display: flex;
+  gap: 8px;
+}
+
+.adm-enquiry-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgb(15 23 42 / 55%);
+}
+
+.adm-enquiry-detail {
+  width: min(760px, 100%);
+  max-height: min(90vh, 900px);
+  overflow-y: auto;
+  padding: 22px;
+}
+
+.adm-enquiry-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 20px;
+  margin: 18px 0 22px;
+}
+
+.adm-enquiry-details > div {
+  min-width: 0;
+}
+
+.adm-enquiry-details dt {
+  margin-bottom: 4px;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.adm-enquiry-details dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: #1e293b;
+}
+
+.adm-enquiry-message {
+  grid-column: 1 / -1;
+}
+
+.adm-enquiry-message dd {
+  min-height: 60px;
+  padding: 12px;
+  border-radius: 8px;
+  background: #f8fafc;
+  white-space: pre-wrap;
+}
+
+@media (max-width: 600px) {
+  .adm-enquiry-backdrop {
+    padding: 8px;
+  }
+  .adm-enquiry-detail {
+    padding: 16px;
+  }
+  .adm-enquiry-details {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .adm-enquiry-message {
+    grid-column: auto;
+  }
+  .adm-enquiry-pagination {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 14px;
   }
 }

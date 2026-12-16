@@ -1,13 +1,47 @@
 <?php
 
+require_once __DIR__ . '/../config/database.php';
+
+/** True when the request reached us over HTTPS (directly or via a trusted proxy). */
+function requestIsHttps(): bool
+{
+    if (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== '' && strtolower((string)$_SERVER['HTTPS']) !== 'off') {
+        return true;
+    }
+    return strtolower((string)env('TRUST_PROXY', 'false')) === 'true'
+        && strtolower((string)($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '')) === 'https';
+}
+
+/** Remove every trace of the current session (data, server file and cookie). */
+function destroyAdminSession(): void
+{
+    $_SESSION = [];
+    if (session_status() === PHP_SESSION_ACTIVE && ini_get('session.use_cookies')) {
+        $params = session_get_cookie_params();
+        setcookie(session_name(), '', [
+            'expires' => time() - 42000,
+            'path' => $params['path'],
+            'domain' => $params['domain'],
+            'secure' => $params['secure'],
+            'httponly' => $params['httponly'],
+            'samesite' => $params['samesite'] ?? 'Lax',
+        ]);
+    }
+    if (session_status() === PHP_SESSION_ACTIVE) {
+        session_destroy();
+    }
+}
+
 function ensureSessionStarted(): void
 {
     if (session_status() === PHP_SESSION_NONE) {
-        $https = isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== '' && strtolower($_SERVER['HTTPS']) !== 'off';
+        // Never accept a session ID the server did not issue; cookies only.
+        ini_set('session.use_strict_mode', '1');
+        ini_set('session.use_only_cookies', '1');
         session_set_cookie_params([
             'lifetime' => 0,
             'path' => '/',
-            'secure' => $https,
+            'secure' => requestIsHttps(),
             'httponly' => true,
             'samesite' => 'Lax',
         ]);
@@ -15,12 +49,15 @@ function ensureSessionStarted(): void
     }
 
     if (session_status() === PHP_SESSION_ACTIVE && !empty($_SESSION['admin_id'])) {
-        $lastActivity = (int)($_SESSION['last_activity'] ?? time());
-        if (time() - $lastActivity > 1800) {
-            $_SESSION = [];
+        $now = time();
+        $idleExpired = $now - (int)($_SESSION['last_activity'] ?? $now) > 1800;          // 30 min idle
+        $absoluteExpired = $now - (int)($_SESSION['created_at'] ?? $now) > 8 * 3600;     // 8 h hard limit
+        if ($idleExpired || $absoluteExpired) {
+            destroyAdminSession();
+            session_start();                // fresh anonymous session
             session_regenerate_id(true);
         } else {
-            $_SESSION['last_activity'] = time();
+            $_SESSION['last_activity'] = $now;
         }
     }
 }

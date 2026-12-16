@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { Helmet } from "react-helmet";
 import NotFound from "../pages/NotFound";
@@ -9,12 +9,13 @@ import "./DynamicBlog.css";
 const SITE_ORIGIN = "https://humancaretrainambulance.com";
 
 const ALLOWED_TAGS = new Set([
-  "a", "b", "blockquote", "br", "code", "div", "em", "h2", "h3", "h4", "hr",
-  "i", "img", "li", "ol", "p", "pre", "span", "strong", "table", "tbody",
-  "td", "tfoot", "th", "thead", "tr", "ul", "figure", "figcaption",
+  "a", "article", "b", "blockquote", "br", "button", "code", "details", "div", "em",
+  "figcaption", "figure", "h1", "h2", "h3", "h4", "h5", "h6", "hr", "i", "img",
+  "li", "main", "ol", "p", "pre", "section", "span", "strong", "table", "tbody",
+  "td", "tfoot", "th", "thead", "tr", "ul", "summary",
 ]);
 const DROP_WITH_CONTENT = new Set([
-  "script", "style", "iframe", "object", "embed", "form", "input", "button",
+  "script", "style", "iframe", "object", "embed", "form", "input",
   "textarea", "select", "svg", "math", "link", "meta", "base",
 ]);
 
@@ -52,7 +53,13 @@ function sanitize(html) {
         const ok =
           (tag === "a" && name === "href" && isSafeUrl(attr.value)) ||
           (tag === "a" && name === "title") ||
+          (tag === "meta" && name === "property") ||
+          (name === "class" && /^[A-Za-z0-9 _-]{1,512}$/.test(attr.value)) ||
           (tag === "img" && name === "src" && isSafeUrl(attr.value)) ||
+          (tag === "button" && name === "type" && attr.value === "button") ||
+          (tag === "button" && name === "aria-expanded" && ["true", "false"].includes(attr.value)) ||
+          (tag === "button" && name === "aria-controls" && /^[A-Za-z0-9_-]{1,128}$/.test(attr.value)) ||
+          (tag === "div" && name === "hidden") ||
           (tag === "img" && ["alt", "title", "width", "height"].includes(name)) ||
           ((tag === "td" || tag === "th") && ["colspan", "rowspan"].includes(name));
         if (!ok) child.removeAttribute(attr.name);
@@ -90,8 +97,10 @@ const formatDate = (value) => {
   return Number.isNaN(d.getTime()) ? "" : d.toLocaleDateString();
 };
 
-function DynamicBlog() {
-  const { slug } = useParams();
+function DynamicBlog({ slugOverride }) {
+  const params = useParams();
+  const slug = slugOverride || params.slug;
+  const articleRef = useRef(null);
   const [state, setState] = useState({
     loading: true,
     post: null,
@@ -136,6 +145,24 @@ function DynamicBlog() {
     return () => controller.abort();
   }, [slug]);
 
+  useEffect(() => {
+    const root = articleRef.current;
+    if (!root) return undefined;
+    const toggleFaq = (event) => {
+      const button = event.target.closest(".b5-faq-question");
+      if (!button || !root.contains(button)) return;
+      const item = button.closest(".b5-faq-item");
+      if (!item) return;
+      const open = !item.classList.contains("b5-faq-open");
+      item.classList.toggle("b5-faq-open", open);
+      button.setAttribute("aria-expanded", String(open));
+      const answer = button.nextElementSibling;
+      if (answer?.classList.contains("b5-faq-answer")) answer.hidden = !open;
+    };
+    root.addEventListener("click", toggleFaq);
+    return () => root.removeEventListener("click", toggleFaq);
+  }, [state.post]);
+
   const { loading, post, related, error } = state;
   const html = useMemo(() => (post ? sanitize(post.content) : ""), [post]);
 
@@ -160,7 +187,8 @@ function DynamicBlog() {
   const manualLinks = (Array.isArray(meta.related_links) ? meta.related_links : [])
     .filter((l) => l && typeof l.url === "string" && /^(\/(?!\/)|https?:\/\/)/i.test(l.url));
   const title = post.meta_title || post.title;
-  const description = post.meta_description || post.excerpt || post.title;
+  const description = post.meta_description || (meta.legacy_template ? "" : post.excerpt || post.title);
+  const documentTitle = meta.legacy_template ? title : `${title} | Humancare Blog`;
   const canonical =
     absolute(post.canonical_url) || `${SITE_ORIGIN}/blogs/${post.slug}`;
   const heroSrc = hasOwnImage(post) ? post.featured_image : fallbackImage;
@@ -182,51 +210,64 @@ function DynamicBlog() {
   return (
     <>
       <Helmet>
-        <title>{`${title} | Humancare Blog`}</title>
-        <meta name="description" content={description} />
-        <meta name="robots" content={robots} />
+        <title>{documentTitle}</title>
+        {description && <meta name="description" content={description} />}
+        {(!meta.legacy_template || meta.meta_robots) && <meta name="robots" content={robots} />}
         <link rel="canonical" href={canonical} />
-        <meta property="og:type" content="article" />
-        <meta property="og:title" content={meta.og_title || title} />
-        <meta
-          property="og:description"
-          content={meta.og_description || description}
-        />
-        <meta property="og:url" content={canonical} />
-        {shareImage && <meta property="og:image" content={shareImage} />}
-        <meta name="twitter:card" content="summary_large_image" />
-        <script type="application/ld+json">{JSON.stringify(schema)}</script>
+        {(!meta.legacy_template || meta.schema_type) && <meta property="og:type" content="article" />}
+        {(!meta.legacy_template || meta.og_title) && <meta property="og:title" content={meta.og_title || title} />}
+        {(!meta.legacy_template || meta.og_description) && <meta property="og:description" content={meta.og_description || description} />}
+        {(!meta.legacy_template || meta.og_url) && <meta property="og:url" content={meta.og_url || canonical} />}
+        {(meta.og_image || (!meta.legacy_template && shareImage)) && <meta property="og:image" content={absolute(meta.og_image) || shareImage} />}
+        {(!meta.legacy_template || meta.legacy_twitter_card) && <meta name="twitter:card" content={meta.legacy_twitter_card || "summary_large_image"} />}
+        {(!meta.legacy_template || meta.twitter_title) && <meta name="twitter:title" content={meta.twitter_title || title} />}
+        {(!meta.legacy_template || meta.twitter_description) && <meta name="twitter:description" content={meta.twitter_description || description} />}
+        {(meta.twitter_image || (!meta.legacy_template && shareImage)) && <meta name="twitter:image" content={absolute(meta.twitter_image) || shareImage} />}
+        {meta.legacy_template && Array.isArray(meta.legacy_jsonld)
+          ? meta.legacy_jsonld.map((item, index) => <script key={`legacy-schema-${index}`} type="application/ld+json">{JSON.stringify(item).replace(/</g, "\\u003c")}</script>)
+          : !meta.legacy_template && <script type="application/ld+json">{JSON.stringify(schema)}</script>}
       </Helmet>
 
-      <section className="blog-banner-d dyn-blog-banner">
-        <img
-          src={heroSrc}
-          alt={meta.featured_image_alt || post.title}
-          className="banner-img"
-          onError={(e) => {
-            if (e.currentTarget.dataset.fallback) return;
-            e.currentTarget.dataset.fallback = "1";
-            e.currentTarget.src = fallbackImage;
-          }}
+      {meta.legacy_template && meta.legacy_full_markup ? (
+        <div
+          ref={articleRef}
+          className="legacy-blog-page"
+          dangerouslySetInnerHTML={{ __html: html }}
         />
-        <div className="banner-overlay"></div>
-        <div className="banner-text">
-          <h1>{post.title}</h1>
-        </div>
-      </section>
+      ) : (
+        <>
+          <section className={meta.legacy_template ? "blog-banner-d" : "blog-banner-d dyn-blog-banner"}>
+            <img
+              src={heroSrc}
+              alt={meta.featured_image_alt || post.title}
+              className="banner-img"
+              onError={(e) => {
+                if (e.currentTarget.dataset.fallback) return;
+                e.currentTarget.dataset.fallback = "1";
+                e.currentTarget.src = fallbackImage;
+              }}
+            />
+            <div className="banner-overlay"></div>
+            <div className="banner-text"><h1>{post.title}</h1></div>
+          </section>
 
-      <section className="dyn-blog-section">
-        <div className="content-wrapper dyn-blog-body">
-          <p className="dyn-blog-meta">
-            {post.author && <span>By {post.author}</span>}
-            {post.category?.name && <span>{post.category.name}</span>}
-            {formatDate(post.published_at) && (
-              <span>{formatDate(post.published_at)}</span>
-            )}
-          </p>
-          <div dangerouslySetInnerHTML={{ __html: html }} />
-        </div>
+          <section className={meta.legacy_template ? "blog-content" : "dyn-blog-section"}>
+            <div
+              ref={articleRef}
+              className={meta.legacy_template ? "content-wrapper" : "content-wrapper dyn-blog-body"}
+            >
+              {!meta.legacy_template && <p className="dyn-blog-meta">
+                {post.author && <span>By {post.author}</span>}
+                {post.category?.name && <span>{post.category.name}</span>}
+                {formatDate(post.published_at) && <span>{formatDate(post.published_at)}</span>}
+              </p>}
+              <div dangerouslySetInnerHTML={{ __html: html }} />
+            </div>
+          </section>
+        </>
+      )}
 
+      {!meta.legacy_template && <>
         {(manualLinks.length > 0 || related.length > 0) && (
           <div className="dyn-blog-related">
             <h2>Related articles</h2>
@@ -256,7 +297,7 @@ function DynamicBlog() {
         <p className="dyn-blog-back">
           <Link to="/blogs">&larr; Back to all articles</Link>
         </p>
-      </section>
+      </>}
     </>
   );
 }

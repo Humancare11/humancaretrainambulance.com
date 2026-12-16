@@ -53,7 +53,7 @@ const VideoPlayer = () => {
                 className={`playlist-item ${video.id === currentVideo.id ? 'active' : ''}`}
                 onClick={() => setCurrentVideo(video)}
               >
-                <img src={video.thumbnail} alt={video.title} />
+                <img src={video.thumbnail} alt={video.title} loading="lazy" decoding="async" />
                 <div className="video-info">
                   <p className="video-title">{video.title}</p>
                 </div>

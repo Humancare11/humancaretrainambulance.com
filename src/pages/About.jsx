@@ -1,8 +1,8 @@
-import React, { useState } from 'react';
-import { Helmet } from 'react-helmet';
-import './about.css';
-import abImage from '../assets/about.png';
-import ContactSection from '../components/ContactSection';
+import { Helmet } from "react-helmet";
+import "./about.css";
+import abImage from "../assets/about.webp";
+import ContactSection from "../components/ContactSection";
+import FAQSection from "../components/FAQSection";
 import {
   FaUserMd,
   FaHeart,
@@ -14,7 +14,7 @@ import {
   FaRupeeSign,
   FaMapMarkerAlt,
   FaPhoneAlt,
-} from 'react-icons/fa';
+} from "react-icons/fa";
 
 const faqs = [
   {
@@ -52,13 +52,12 @@ const faqs = [
 ];
 
 function About() {
-  const [openFaq, setOpenFaq] = useState(null);
-  const toggleFaq = (idx) => setOpenFaq(openFaq === idx ? null : idx);
-
   return (
-    <>
+    <main className="about-page-ui">
       <Helmet>
-        <title>About Humancare Train Ambulance | Train Ambulance Services India</title>
+        <title>
+          About Humancare Train Ambulance | Train Ambulance Services India
+        </title>
         <meta
           name="description"
           content="Learn about Humancare Train Ambulance and our medically supported train ambulance services for safe, coordinated long-distance patient transfers across India."
@@ -66,24 +65,25 @@ function About() {
       </Helmet>
 
       {/* ── Hero Section (Home-style) ── */}
-      <section className="ab-hero-section">
-        <div className="ab-hero-container">
-          <div className="ab-hero-grid">
+      <section className="ab-hero-section site-hero">
+        <div className="ab-hero-container site-hero__container">
+          <div className="ab-hero-grid site-hero__grid">
             {/* Left: Text */}
-            <div className="ab-hero-content">
-              <h1 className="ab-hero-title">
+            <div className="ab-hero-content site-hero__content">
+              <h1 className="ab-hero-title site-hero__title">
                 About Our Train&nbsp;Ambulance Service
               </h1>
-              <h2 className="ab-hero-subtitle">
-                Safe &amp; Coordinated Long-Distance Patient Transfers Across India
+              <h2 className="ab-hero-subtitle site-hero__subtitle">
+                Safe &amp; Coordinated Long-Distance Patient Transfers Across
+                India
               </h2>
-              <p className="ab-hero-text">
+              <p className="ab-hero-text site-hero__text">
                 Humancare Train Ambulance is determined at providing safe and
-                coordinated transportation of patients. We deliver reliable
-                rail ambulance services with continuous monitoring and
-                professional medical care throughout every journey.
+                coordinated transportation of patients. We deliver reliable rail
+                ambulance services with continuous monitoring and professional
+                medical care throughout every journey.
               </p>
-              <div className="ab-hero-buttons">
+              <div className="ab-hero-buttons site-hero__actions">
                 <a href="tel:+919833997373" className="ab-btn-accent">
                   <FaPhoneAlt aria-hidden="true" />
                   <span>Call Us 24/7</span>
@@ -92,7 +92,10 @@ function About() {
                   Contact Us
                 </a>
               </div>
-              <div className="ab-hero-trust-strip" aria-label="Service highlights">
+              <div
+                className="ab-hero-trust-strip site-hero__trust"
+                aria-label="Service highlights"
+              >
                 <span>Nationwide transfers</span>
                 <span>Medical team onboard</span>
                 <span>24×7 coordination</span>
@@ -100,17 +103,17 @@ function About() {
             </div>
 
             {/* Right: Image */}
-            <div className="ab-hero-image-wrapper">
-              <div className="ab-hero-card">
+            <div className="ab-hero-image-wrapper site-hero__media">
+              <div className="ab-hero-card site-hero__card">
                 <img
                   src={abImage}
                   alt="About Humancare Train Ambulance"
-                  className="ab-hero-img"
+                  className="ab-hero-img site-hero__image"
                   loading="eager"
                 />
               </div>
-              <div className="ab-hero-image-note">
-                <span className="ab-hero-status-dot" />
+              <div className="ab-hero-image-note site-hero__note">
+                <span className="ab-hero-status-dot site-hero__status-dot" />
                 <span>
                   <strong>Care throughout the journey</strong>
                   <small>Support planned around each patient</small>
@@ -125,12 +128,17 @@ function About() {
       <section className="ab-intro-section">
         <div className="ab-intro-inner">
           <span className="ab-label">Who We Are</span>
-          <h2 className="ab-section-heading">Medical Care That Travels With You</h2>
+          <h2 className="ab-section-heading">
+            Medical Care That Travels With You
+          </h2>
           <p className="ab-intro-text">
-            Humancare Train Ambulance is determined at providing safe and co-ordinated transportation of patients.
-            Humancare Train Ambulance delivers reliable train ambulance service for the long-distance transportation of the patients.
-            Rail ambulance service is the co-operative travel on railway plus suitable medical support that assists in providing the patient with professional care.
-            Continuous monitoring will be performed with our services.
+            Humancare Train Ambulance is determined at providing safe and
+            co-ordinated transportation of patients. Humancare Train Ambulance
+            delivers reliable train ambulance service for the long-distance
+            transportation of the patients. Rail ambulance service is the
+            co-operative travel on railway plus suitable medical support that
+            assists in providing the patient with professional care. Continuous
+            monitoring will be performed with our services.
           </p>
         </div>
       </section>
@@ -139,20 +147,33 @@ function About() {
       <section className="ab-services-section">
         <div className="ab-services-inner">
           <span className="ab-label">Our Services</span>
-          <h2 className="ab-section-heading">About Our Train Ambulance Services</h2>
-          <h3 className="ab-sub-heading">Carefully Coordinated Medical Transfers Across India</h3>
+          <h2 className="ab-section-heading">
+            About Our Train Ambulance Services
+          </h2>
+          <h3 className="ab-sub-heading">
+            Carefully Coordinated Medical Transfers Across India
+          </h3>
           <div className="ab-services-text">
             <p>
-              Humancare Train Ambulance: patients requiring long-distance transportation of the train are assured of our train ambulance services.
-              Our train ambulance services are designed keeping in mind the patient's condition, comfort, and convenience ensuring you receive the requested amount of support.
+              Humancare Train Ambulance: patients requiring long-distance
+              transportation of the train are assured of our train ambulance
+              services. Our train ambulance services are designed keeping in
+              mind the patient's condition, comfort, and convenience ensuring
+              you receive the requested amount of support.
             </p>
             <p>
-              Whether it is elderly and bed-ridden people, post-operative, or medically dependent cases, our specialist team arranges well trained medical staff and equipment as per your needs.
-              The ICU Train Ambulance gives all kinds of advanced care facilities for the patients depending upon their medical necessity.
+              Whether it is elderly and bed-ridden people, post-operative, or
+              medically dependent cases, our specialist team arranges well
+              trained medical staff and equipment as per your needs. The ICU
+              Train Ambulance gives all kinds of advanced care facilities for
+              the patients depending upon their medical necessity.
             </p>
             <p>
-              Humancare Train Ambulance services assist families in planning safe patient transfer between different cities in India.
-              Whether it is metro or medical preparation, train travel assistance and destination ambulance services, Humancare train ambulance services aim to keep the patient cared for throughout the transfer.
+              Humancare Train Ambulance services assist families in planning
+              safe patient transfer between different cities in India. Whether
+              it is metro or medical preparation, train travel assistance and
+              destination ambulance services, Humancare train ambulance services
+              aim to keep the patient cared for throughout the transfer.
             </p>
           </div>
         </div>
@@ -194,7 +215,9 @@ function About() {
       <section className="ab-commitment-section">
         <div className="ab-commitment-inner">
           <span className="ab-label">Our Promise</span>
-          <h2 className="ab-section-heading">Our Commitment to Every Patient</h2>
+          <h2 className="ab-section-heading">
+            Our Commitment to Every Patient
+          </h2>
           <div className="ab-commitment-grid">
             {[
               {
@@ -227,9 +250,13 @@ function About() {
       <section className="ab-diff-section">
         <div className="ab-diff-inner">
           <span className="ab-label">Why Choose Us</span>
-          <h2 className="ab-section-heading">What Makes Our Train Ambulance Service Different</h2>
+          <h2 className="ab-section-heading">
+            What Makes Our Train Ambulance Service Different
+          </h2>
           <p className="ab-diff-lead">
-            From medical planning and equipment preparation to railway coordination and destination support, we focus on every important part of the patient transfer.
+            From medical planning and equipment preparation to railway
+            coordination and destination support, we focus on every important
+            part of the patient transfer.
           </p>
           <div className="ab-diff-grid">
             {[
@@ -263,39 +290,18 @@ function About() {
           </div>
         </div>
       </section>
-
-      {/* ── FAQ ── */}
-      <section className="ab-faq-section">
-        <div className="ab-faq-inner">
-          <span className="ab-label">FAQs</span>
-          <h2 className="ab-section-heading">Frequently Asked Questions</h2>
-          <div className="ab-faq-list">
-            {faqs.map((faq, idx) => (
-              <div
-                className={`ab-faq-item ${openFaq === idx ? "ab-faq-open" : ""}`}
-                key={idx}
-              >
-                <button
-                  className="ab-faq-question"
-                  onClick={() => toggleFaq(idx)}
-                  aria-expanded={openFaq === idx}
-                >
-                  <span>{faq.q}</span>
-                  <span className="ab-faq-icon">{openFaq === idx ? "−" : "+"}</span>
-                </button>
-                {openFaq === idx && (
-                  <div className="ab-faq-answer">
-                    <p>{faq.a}</p>
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       <ContactSection />
-    </>
+      {/* ── FAQ ── */}
+      <FAQSection
+        eyebrow="Need a quick answer?"
+        title="Frequently Asked Questions About Humancare"
+        description="Learn how Humancare coordinates medically supported train ambulance transfers for patients and families."
+        faqs={faqs.map(({ q, a }) => ({
+          question: q.replace(/^\d+\.\s*/, ""),
+          answer: a,
+        }))}
+      />
+    </main>
   );
 }
 

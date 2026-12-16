@@ -2,7 +2,7 @@
 .blog-banner-d {
   position: relative;
   width: 100%;
-  height: 420px;
+  height: 520px;
   overflow: hidden;
   background: none;
   background-repeat: no-repeat;
@@ -28,61 +28,68 @@
 .banner-overlay {
   position: absolute;
   inset: 0;
-  background: rgba(0, 0, 0, 0.45);
+  background:
+    linear-gradient(90deg, rgba(57, 50, 102, 0.94), rgba(57, 50, 102, 0.35)),
+    linear-gradient(0deg, rgba(49, 60, 143, 0.28), transparent 70%);
 }
 
 .banner-text {
   position: absolute;
   top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  text-align: center;
+  left: max(24px, calc((100vw - 1200px) / 2));
+  transform: translateY(-50%);
+  text-align: left;
   color: #fff;
-  max-width: 1000px;
-  padding: 0 20px;
+  width: min(840px, calc(100% - 48px));
+  padding: 0;
 }
 
 .banner-text h1 {
-  font-size: 2.6rem;
+  font-size: clamp(2.5rem, 5vw, 4.25rem);
   font-weight: 700;
-  line-height: 1.3;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  color: #fff;
 }
 
 /* ===== BLOG CONTENT SECTION ===== */
 .blog-content {
-  background-color: #f8fafc;
-  padding: 60px 0;
+  background-color: var(--brand-wash);
+  padding: 0 24px 84px;
 }
 
 .content-wrapper {
+  position: relative;
+  z-index: 1;
   background: #fff;
-  max-width: 1250px;
-  margin: 0 auto;
-  border-radius: 20px;
-  padding: 40px 36px;
-  box-shadow: 0 8px 30px rgba(15, 23, 42, 0.08);
+  max-width: 920px;
+  margin: -76px auto 0;
+  border: 1px solid var(--brand-line);
+  border-radius: 22px;
+  padding: clamp(28px, 5vw, 58px);
+  box-shadow: var(--brand-shadow);
 }
 
 .content-wrapper p {
   font-size: 17px;
   line-height: 1.8;
   margin-bottom: 16px;
-  color: #475569;
+  color: var(--brand-muted);
 }
 
 .content-wrapper h2 {
   font-size: 22px;
   font-weight: 600;
-  color: #0f172a;
+  color: var(--brand-blue);
   margin: 28px 0 14px;
-  border-left: 4px solid #ef4444;
+  border-left: 4px solid var(--brand-red);
   padding-left: 12px;
 }
 
 .content-wrapper ul {
   list-style: disc;
   margin-left: 22px;
-  color: #475569;
+  color: var(--brand-muted);
   margin-bottom: 18px;
 }
 
@@ -92,14 +99,14 @@
 }
 
 .content-wrapper strong {
-  color: #0f172a;
+  color: var(--brand-blue);
   font-weight: 600;
 }
 
 /* ===== Responsive ===== */
 @media (max-width: 768px) {
-  .blog-banner {
-    height: 280px;
+  .blog-banner-d {
+    height: 340px;
   }
 
   .banner-text h1 {
@@ -107,8 +114,12 @@
   }
 
   .content-wrapper {
-    margin: 0 16px;
+    margin: -44px 0 0;
     padding: 28px 22px;
+  }
+
+  .blog-content {
+    padding: 0 16px 58px;
   }
 
   .content-wrapper p {

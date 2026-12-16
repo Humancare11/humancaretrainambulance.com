@@ -195,6 +195,20 @@ const Blog4 = () => {
             Understanding how it works helps you make better, informed decisions
             when it matters the most.
           </p>
+          {/* CTA Banner */}
+          <div className="b5-cta-banner">
+            <div className="b5-cta-content">
+              <h3>Arrange a Train Ambulance Transfer</h3>
+              <p>
+                Contact Humancare Train Ambulance with the patient's medical
+                details and travel requirements. We will help you choose the
+                right option and coordinate the complete transfer plan.
+              </p>
+            </div>
+            <a href="tel:+919833997373" className="b5-cta-btn">
+              &#128222; Call Now - 24x7
+            </a>
+          </div>
         </div>
       </section>
     </>

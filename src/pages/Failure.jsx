@@ -1,12 +1,12 @@
 import React from "react";
-import { useLocation } from "react-router-dom";
 
+// Informational only: the gateway redirect parameters are NOT trusted or displayed.
+// Order/payment status must be confirmed server-side from the gateway callback.
 export default function Failure() {
-  const location = useLocation();
   return (
-    <div style={{ textAlign: "center", marginTop: "50px" }}>
-      <h1>Payment Failed ❌</h1>
-      <p>{location.search}</p>
+    <div style={{ textAlign: "center", marginTop: "50px", padding: "0 16px" }}>
+      <h1>Payment not completed</h1>
+      <p>Your payment was not completed and you have not been charged by this page. Please try again or call us for help.</p>
     </div>
   );
 }

@@ -33,7 +33,7 @@ function getRouteConfig(routePath) {
   if (p === '/trainambulance') {
     return { priority: '0.9', changefreq: 'weekly' };
   }
-  if (p.startsWith('/train-ambulance-services-in-')) {
+  if (/^\/india\/[^/]+\/train-ambulance-service-in-[^/]+$/.test(p)) {
     return { priority: '0.8', changefreq: 'weekly' };
   }
   if (['/about', '/contact', '/blogs', '/testimonial'].includes(p)) {
@@ -106,13 +106,13 @@ function generate() {
     '/blogs',
     '/termsandconditions',
     '/privacypolicy',
-    '/train-ambulance-services-in-varanasi',
-    '/train-ambulance-services-in-mumbai',
-    '/train-ambulance-services-in-kolkata',
-    '/train-ambulance-services-in-chennai',
-    '/train-ambulance-services-in-delhi',
-    '/train-ambulance-services-in-bengaluru',
-    '/train-ambulance-services-in-hyderabad',
+    '/india/uttar-pradesh/train-ambulance-service-in-varanasi',
+    '/india/maharashtra/train-ambulance-service-in-mumbai',
+    '/india/west-bengal/train-ambulance-service-in-kolkata',
+    '/india/tamil-nadu/train-ambulance-service-in-chennai',
+    '/india/delhi/train-ambulance-service-in-delhi',
+    '/india/karnataka/train-ambulance-service-in-bengaluru',
+    '/india/telangana/train-ambulance-service-in-hyderabad',
     '/train-ambulance-services',
     '/rail-ambulance-services',
     '/train-ambulance-cost',

@@ -6,8 +6,8 @@
  * -------------------------------------------------------------------------
  */
 
-import React, { useState } from "react";
 import "./TrainAmbulanceVaranasi.css";
+import FAQSection from "../../components/FAQSection";
 import train1 from "../../assets/City/Delhi/medical-transport-team-with-patient-stretcher-at-delhi-railway-station.webp";
 import train2 from "../../assets/City/Delhi/train-ambulance-cost-estimate.webp";
 import HeroBanner from "../../assets/City/Delhi/train-ambulance-service-in-delhi.jpg";
@@ -25,7 +25,7 @@ const CONTACT = {
   email: "ops@humancareworldwide.com",
   domain: "https://www.humancaretrainambulance.com",
   pageUrl:
-    "https://www.humancaretrainambulance.com/train-ambulance-services-in-indore",
+    "https://www.humancaretrainambulance.com/india/madhya-pradesh/train-ambulance-service-in-indore",
 };
 
 /* =========================================================================
@@ -740,7 +740,6 @@ function SeoHead() {
    PAGE COMPONENT
    ========================================================================= */
 function Indore() {
-  const [openFaq, setOpenFaq] = useState(0);
 
   return (
     <>
@@ -1187,44 +1186,17 @@ function Indore() {
           </section>
 
           {/* ============ FAQ ============ */}
-          <section className="kl-section" id="faqs">
-            <div className="kl-container">
-              <div className="kl-section-head kl-center">
-                <span className="kl-eyebrow">FAQ</span>
-                <h2>
-                  Frequently Asked Questions About Train Ambulance Services in
-                  Indore
-                </h2>
-                <p>
-                  Find answers to common questions about booking, escorts,
-                  equipment, costs, and transfer arrangements from Indore.
-                </p>
-              </div>
-              <div className="kl-faq-list" id="faqList">
-                {FAQS.map(([q, a], i) => {
-                  const open = openFaq === i;
-                  return (
-                    <div
-                      className={`kl-faq-item${open ? " kl-open" : ""}`}
-                      key={q}
-                    >
-                      <button
-                        className="kl-faq-q"
-                        aria-expanded={open}
-                        onClick={() => setOpenFaq(open ? -1 : i)}
-                      >
-                        {q}
-                        <span className="kl-plus">+</span>
-                      </button>
-                      <div className="kl-faq-a">
-                        <p>{a}</p>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          </section>
+          <FAQSection
+            eyebrow="Common questions"
+            title={"Frequently Asked Questions About Train Ambulance in Indore"}
+            description="Answers about train ambulance support in Indore, including medical care, booking, routes, and patient transfers."
+            className="location-faq"
+            id="faqs"
+            faqs={FAQS.map(([question, answer]) => ({
+              question: question.replace(/^\d+\.\s*/, ""),
+              answer,
+            }))}
+          />
 
           {/* ============ FINAL CTA ============ */}
           <section className="kl-section kl-section-dark">

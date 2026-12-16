@@ -1,5 +1,5 @@
 /* =========================================================
-   trainambulance.css — Premium redesign (white/grey/blue)
+   Train ambulance page service-first layout
    ========================================================= */
 
 :root {
@@ -74,11 +74,11 @@
 .ta-hero-section {
   position: relative;
   isolation: isolate;
-  min-height: 640px;
-  padding: 100px 24px 76px;
+  min-height: 660px;
+  padding: 112px 24px 82px;
   background:
-    radial-gradient(ellipse at 78% 30%, rgba(69, 123, 157, 0.42), transparent 35%),
-    linear-gradient(135deg, #142a49 0%, #1d3557 52%, #24496b 100%);
+    radial-gradient(ellipse at 82% 5%, rgba(49, 60, 143, 0.34), transparent 38%),
+    linear-gradient(135deg, #0a004c 0%, #0a004c 55%, #0a004c 100%);
   overflow: hidden;
 }
 
@@ -89,7 +89,7 @@
   width: 240px;
   height: 240px;
   border-radius: 50%;
-  background: rgba(230, 57, 70, 0.12);
+  background: rgba(171, 30, 48, 0.2);
   filter: blur(2px);
   z-index: -1;
   content: "";
@@ -103,7 +103,7 @@
   width: 180px;
   height: 180px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.07);
+  background: rgba(49, 60, 143, 0.22);
   filter: blur(2px);
   z-index: -1;
   content: "";
@@ -117,13 +117,15 @@
 
 .ta-hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-  gap: clamp(36px, 6vw, 80px);
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: clamp(38px, 6vw, 82px);
   align-items: center;
   min-height: 480px;
 }
 
 .ta-hero-content {
+  grid-column: 2;
+  grid-row: 1;
   display: flex;
   flex-direction: column;
 }
@@ -135,6 +137,10 @@
   line-height: 1.08;
   color: #ffffff;
   margin: 0 0 16px;
+}
+
+#root .site-hero .ta-hero-title.site-hero__title {
+  font-size: clamp(2.35rem, 4.2vw, 3.6rem);
 }
 
 .ta-hero-subtitle {
@@ -221,12 +227,14 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #4cc9f0;
+  background: var(--brand-red);
   content: "";
 }
 
 .ta-hero-image-wrapper {
   position: relative;
+  grid-column: 1;
+  grid-row: 1;
   display: flex;
   justify-content: center;
 }
@@ -337,7 +345,7 @@
 /* ── Stats + ICU Section ── */
 .ta-stats-section {
   padding: 72px 24px;
-  background: linear-gradient(135deg, #142a49 0%, #1d3557 100%);
+  background: linear-gradient(125deg, var(--brand-blue), var(--brand-light-blue));
   color: #ffffff;
 }
 
@@ -345,7 +353,7 @@
   max-width: 1200px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: 1.2fr 1fr;
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
   gap: clamp(32px, 5vw, 64px);
   align-items: center;
 }
@@ -362,8 +370,8 @@
   width: 60px;
   height: 60px;
   border-radius: 16px;
-  background: rgba(230, 57, 70, 0.2);
-  color: #ff6b6b;
+  background: rgba(171, 30, 48, 0.2);
+  color: var(--brand-red);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -416,7 +424,7 @@
 .ta-stat-label {
   font-size: 0.82rem;
   font-weight: 600;
-  color: #a8dadc;
+  color: rgba(255, 255, 255, 0.82);
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
@@ -629,8 +637,8 @@
 .ta-cta-section {
   padding: 76px 24px;
   background:
-    radial-gradient(ellipse at 80% 50%, rgba(69, 123, 157, 0.35), transparent 45%),
-    linear-gradient(135deg, #142a49 0%, #1d3557 55%, #24496b 100%);
+    radial-gradient(ellipse at 80% 50%, rgba(49, 60, 143, 0.5), transparent 42%),
+    linear-gradient(125deg, var(--brand-blue), var(--brand-light-blue));
   color: #ffffff;
   text-align: center;
 }
@@ -710,6 +718,12 @@
     grid-template-columns: 1fr;
     gap: 40px;
   }
+
+  .ta-hero-content,
+  .ta-hero-image-wrapper {
+    grid-column: 1;
+    grid-row: auto;
+  }
   .ta-hero-content {
     text-align: center;
     align-items: center;
@@ -765,4 +779,148 @@
     right: 10px;
     padding: 10px 14px;
   }
+}
+
+/* Page layout rules moved from site-page-ui.css. */
+/* Shared section and card treatment for the main pages, following /india. */
+#root
+  :is(
+    .home-refresh,
+    .about-page-ui,
+    .train-page-ui,
+    .testimonial-page-ui,
+    .blog-page-ui,
+    .contact-page
+  ) {
+  --page-navy: #1d2853;
+  --page-blue: #313c8f;
+  --page-red: var(--brand-red);
+  --page-ink: #18213c;
+  --page-muted: #61708a;
+  --page-line: #dce3ed;
+  --page-soft: #f5f7fb;
+  color: var(--page-ink);
+  font-family: "IBM Plex Sans", "Segoe UI", Arial, sans-serif;
+}
+
+#root
+  :is(.about-page-ui, .train-page-ui, .testimonial-page-ui)
+  > section:not(.site-hero):not(.hc-faq) {
+  padding-block: clamp(68px, 8vw, 104px);
+}
+
+#root
+  :is(.about-page-ui, .train-page-ui, .testimonial-page-ui)
+  :is(
+    .ab-intro-section,
+    .ab-services-section,
+    .ab-values-section,
+    .ab-commitment-section,
+    .ab-diff-section,
+    .ta-about-section,
+    .ta-how-section,
+    .ta-benefits-section,
+    .tm-metrics-section,
+    .tm-reviews-section,
+    .tm-network-section
+  ) {
+  background-color: #fff;
+}
+
+#root
+  :is(.about-page-ui, .train-page-ui, .testimonial-page-ui)
+  :is(
+    .ab-values-section,
+    .ab-diff-section,
+    .ta-benefits-section,
+    .tm-network-section
+  ) {
+  background-color: var(--page-soft);
+}
+
+#root
+  :is(.about-page-ui, .train-page-ui, .testimonial-page-ui)
+  :is(.ab-section-heading, .ta-section-heading, .tm-section-heading) {
+  color: var(--page-navy);
+  font-family: "IBM Plex Sans", "Segoe UI", Arial, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+}
+
+#root
+  :is(.about-page-ui, .train-page-ui, .testimonial-page-ui)
+  :is(
+    .ab-intro-text,
+    .ab-services-text,
+    .ab-commitment-text,
+    .ab-diff-text,
+    .ta-about-text,
+    .ta-how-desc,
+    .ta-benefit-desc,
+    .tm-section-desc,
+    .tm-partner-desc
+  ) {
+  color: var(--page-muted);
+  line-height: 1.75;
+}
+
+#root
+  :is(.about-page-ui, .train-page-ui, .testimonial-page-ui)
+  :is(.ab-label, .ta-label, .tm-label) {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--page-red);
+  font-family: "IBM Plex Mono", "Courier New", monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+
+#root
+  :is(.about-page-ui, .train-page-ui)
+  :is(.ab-commitment-card, .ab-diff-card, .ta-how-card, .ta-benefit-card) {
+  border: 1px solid var(--page-line);
+  border-radius: 14px;
+  background: linear-gradient(150deg, #fff, #f8faff);
+  box-shadow: 0 4px 16px rgba(29, 40, 83, 0.055);
+}
+
+#root
+  :is(.about-page-ui, .train-page-ui, .testimonial-page-ui)
+  :is(
+    .ab-commitment-card:hover,
+    .ab-diff-card:hover,
+    .ta-how-card:hover,
+    .ta-benefit-card:hover,
+    .tm-metric-card:hover,
+    .tm-partner-card:hover
+  ) {
+  border-color: #c5cede;
+  box-shadow: 0 14px 30px rgba(29, 40, 83, 0.1);
+  transform: translateY(-4px);
+}
+
+#root .train-page-ui :is(.ta-stats-section, .ta-cta-section) {
+  background:
+    radial-gradient(
+      ellipse at 82% 5%,
+      rgba(84, 101, 190, 0.34),
+      transparent 38%
+    ),
+    linear-gradient(135deg, #171f46 0%, #222e62 55%, #1d2853 100%);
+}
+
+#root
+  :is(.about-page-ui, .train-page-ui, .testimonial-page-ui)
+  .ab-section-heading::after,
+#root
+  :is(.about-page-ui, .train-page-ui, .testimonial-page-ui)
+  .ta-section-heading::after,
+#root
+  :is(.about-page-ui, .train-page-ui, .testimonial-page-ui)
+  .tm-section-heading::after {
+  display: none;
 }

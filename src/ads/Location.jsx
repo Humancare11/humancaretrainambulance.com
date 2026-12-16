@@ -1,6 +1,6 @@
 import React from 'react'
 import "./core.css"
-import serv3 from "../assets/testimonial.png";
+import serv3 from "../assets/testimonial.webp";
 import {
   Phone,
   MessageCircle,
@@ -213,7 +213,7 @@ function Location() {
 
           {/* Rigth Image */}
           <div className="core-section-two-image">
-            <img src={serv3} alt="transport" />
+            <img src={serv3} alt="transport" loading="lazy" decoding="async" />
           </div>
         </div>
       </section>

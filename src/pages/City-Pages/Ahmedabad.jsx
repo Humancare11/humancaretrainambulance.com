@@ -6,8 +6,8 @@
  * -------------------------------------------------------------------------
  */
 
-import React, { useState } from "react";
 import "./TrainAmbulanceVaranasi.css";
+import FAQSection from "../../components/FAQSection";
 import train1 from "../../assets/City/Delhi/medical-transport-team-with-patient-stretcher-at-delhi-railway-station.webp";
 import train2 from "../../assets/City/Delhi/train-ambulance-cost-estimate.webp";
 import HeroBanner from "../../assets/City/Delhi/train-ambulance-service-in-delhi.jpg";
@@ -25,7 +25,7 @@ const CONTACT = {
   email: "ops@humancareworldwide.com",
   domain: "https://www.humancaretrainambulance.com",
   pageUrl:
-    "https://www.humancaretrainambulance.com/train-ambulance-services-in-ahmedabad",
+    "https://www.humancaretrainambulance.com/india/gujarat/train-ambulance-service-in-ahmedabad",
 };
 
 /* =========================================================================
@@ -371,19 +371,19 @@ const ROUTES = [
 
 const BOOKING = [
   [
-    "1. Send the Patient's Transfer Information",
+    "Send the Patient's Transfer Information",
     "Provide details about the patient's current condition, medical reports, Ahmedabad pickup address, hospital information and destination city.",
   ],
   [
-    "2. Identify the Required Medical Assistance",
+    "Identify the Required Medical Assistance",
     "Our team discusses the patient's mobility, oxygen needs, monitoring requirements, medical escort, and other support needed during the journey.",
   ],
   [
-    "3. Organise the Train and Ground Movement",
+    "Organise the Train and Ground Movement",
     "Suitable railway arrangements, patient handling, medical support, and ambulance transportation are coordinated according to the transfer plan.",
   ],
   [
-    "4. Approve the Arrangement and Begin Travel",
+    "Approve the Arrangement and Begin Travel",
     "After confirmation, the team coordinates with the relevant parties and manages the patient's movement from the Ahmedabad pickup location to the destination hospital.",
   ],
 ];
@@ -805,7 +805,6 @@ function SeoHead() {
    PAGE COMPONENT
    ========================================================================= */
 function Ahmedabad() {
-  const [openFaq, setOpenFaq] = useState(0);
 
   return (
     <>
@@ -824,7 +823,9 @@ function Ahmedabad() {
                   <li>
                     <a href={CONTACT.pageUrl}>Ahmedabad</a>
                   </li>
-                  <li aria-current="page">Train Ambulance Service in Ahmedabad</li>
+                  <li aria-current="page">
+                    Train Ambulance Service in Ahmedabad
+                  </li>
                 </ol>
               </nav>
               <div className="kl-hero-grid">
@@ -854,9 +855,9 @@ function Ahmedabad() {
                     Humancare Train Ambulance makes patient transfers by train
                     easier with medical attendants, nursing support, oxygen
                     supply, monitoring devices and road ambulance connections.
-                    All the arrangements are made based on the patient's
-                    medical condition, the distance that needs to be covered,
-                    and the requirements of the receiving hospital.
+                    All the arrangements are made based on the patient's medical
+                    condition, the distance that needs to be covered, and the
+                    requirements of the receiving hospital.
                   </p>
                   <div className="kl-hero-cta-row">
                     <a
@@ -910,12 +911,12 @@ function Ahmedabad() {
                     for the trip by train.
                   </p>
                   <p>
-                    Taking of charge at different stages of the transfer
-                    process is Humancare which covers medical staff hiring,
-                    patient transportation handling, coordination through the
-                    railway, and providing ambulance facilities at the initial
-                    point and also at the final destination. Patients' families
-                    might opt to take benefit of the service when the patient's
+                    Taking of charge at different stages of the transfer process
+                    is Humancare which covers medical staff hiring, patient
+                    transportation handling, coordination through the railway,
+                    and providing ambulance facilities at the initial point and
+                    also at the final destination. Patients' families might opt
+                    to take benefit of the service when the patient's
                     requirement is to move from Ahmedabad to another location
                     for specialist consultation, post-treatment care, advanced
                     medical treatments, homecoming support or to take advantage
@@ -954,11 +955,11 @@ function Ahmedabad() {
             <div className="kl-container">
               <div className="kl-section-head kl-center">
                 <span className="kl-eyebrow">HOW WE HELP FAMILIES</span>
-                <h2>
-                  How Humancare Manages Patient Transfers from Ahmedabad
-                </h2>
+                <h2>How Humancare Manages Patient Transfers from Ahmedabad</h2>
                 <p>
-                  <strong>A Planned Transfer With Medical and Travel Coordination:</strong>{" "}
+                  <strong>
+                    A Planned Transfer With Medical and Travel Coordination:
+                  </strong>{" "}
                   A patient transfer by train involves several connected
                   arrangements. Hospital communication, medical supervision,
                   railway travel, patient movement and road transportation must
@@ -992,10 +993,11 @@ function Ahmedabad() {
                     Medical Facilities That May Be Included During the Journey
                   </h2>
                   <p>
-                    The equipment required for a train ambulance transfer depends
-                    on the patient's health condition and the level of medical
-                    supervision needed. Humancare coordinates the relevant
-                    equipment after reviewing the transfer requirements.
+                    The equipment required for a train ambulance transfer
+                    depends on the patient's health condition and the level of
+                    medical supervision needed. Humancare coordinates the
+                    relevant equipment after reviewing the transfer
+                    requirements.
                   </p>
                 </div>
                 <div className="kl-split-visual">
@@ -1140,7 +1142,8 @@ function Ahmedabad() {
                 <div>
                   <span className="kl-eyebrow">UNDERSTANDING COST</span>
                   <h2>
-                    Factors That Influence Train Ambulance Charges from Ahmedabad
+                    Factors That Influence Train Ambulance Charges from
+                    Ahmedabad
                   </h2>
                   <p>
                     The fee to hire a train ambulance from Ahmedabad varies
@@ -1263,46 +1266,17 @@ function Ahmedabad() {
           </section>
 
           {/* ============ FAQ ============ */}
-          <section className="kl-section" id="faqs">
-            <div className="kl-container">
-              <div className="kl-section-head kl-center">
-                <span className="kl-eyebrow">COMMON QUESTIONS</span>
-                <h2>
-                  Train Ambulance Service in Ahmedabad — Frequently Asked Questions
-                </h2>
-                <p>
-                  Answers to common questions families ask about arranging a
-                  train ambulance in Ahmedabad, medical support, booking, routes
-                  and patient transportation by rail. These FAQs are also
-                  structured to support clear answers for search engines and
-                  AI-generated results.
-                </p>
-              </div>
-              <div className="kl-faq-list" id="faqList">
-                {FAQS.map(([q, a], i) => {
-                  const open = openFaq === i;
-                  return (
-                    <div
-                      className={`kl-faq-item${open ? " kl-open" : ""}`}
-                      key={q}
-                    >
-                      <button
-                        className="kl-faq-q"
-                        aria-expanded={open}
-                        onClick={() => setOpenFaq(open ? -1 : i)}
-                      >
-                        {q}
-                        <span className="kl-plus">+</span>
-                      </button>
-                      <div className="kl-faq-a">
-                        <p>{a}</p>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          </section>
+          <FAQSection
+            eyebrow="Common questions"
+            title={"Frequently Asked Questions About Train Ambulance in Ahmedabad"}
+            description="Answers about train ambulance support in Ahmedabad, including medical care, booking, routes, and patient transfers."
+            className="location-faq"
+            id="faqs"
+            faqs={FAQS.map(([question, answer]) => ({
+              question: question.replace(/^\d+\.\s*/, ""),
+              answer,
+            }))}
+          />
 
           {/* ============ FINAL CTA ============ */}
           <section className="kl-section kl-section-dark">
@@ -1313,7 +1287,9 @@ function Ahmedabad() {
               >
                 Every Minute Matters
               </span>
-              <h2 className="kl-mt-8">Need a Train Ambulance from Ahmedabad?</h2>
+              <h2 className="kl-mt-8">
+                Need a Train Ambulance from Ahmedabad?
+              </h2>
               <p
                 className="kl-mt-16"
                 style={{ maxWidth: "64ch", marginInline: "auto" }}

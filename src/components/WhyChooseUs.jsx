@@ -1,5 +1,5 @@
 import React from 'react';
-import './whychooseus.css';
+import './WhyChooseUs.css';
 
 
 
@@ -23,7 +23,7 @@ const WhyChooseUs = () => {
       <div className="features-container">
         <div className="feature-box-1">
           <div className="feature-icon bg-lightgreen">
-            <img src="https://img.icons8.com/external-microdots-premium-microdot-graphic/64/external-icu-medical-healthcare-vol1-microdots-premium-microdot-graphic.png" alt="team" />
+            <img src="https://img.icons8.com/external-microdots-premium-microdot-graphic/64/external-icu-medical-healthcare-vol1-microdots-premium-microdot-graphic.png" alt="team" loading="lazy" decoding="async" />
           </div>
           <h4>On-Board ICU Setup</h4>
           <p> Our ICU train ambulance is equipped with ventilators, cardiac monitors, suction machines, oxygen support, and all essential critical-care equipment to ensure continuous medical monitoring during the train ambulance journey.</p>
@@ -31,7 +31,7 @@ const WhyChooseUs = () => {
 
         <div className="feature-box-1">
           <div className="feature-icon bg-blue">
-            <img src="https://img.icons8.com/ios-filled/50/1E88E5/shield.png" alt="support" />
+            <img src="https://img.icons8.com/ios-filled/50/1E88E5/shield.png" alt="support" loading="lazy" decoding="async" />
           </div>
           <h4>Pan-India Network</h4>
           <p>  Our train ambulance service in India operates through a strong rail ambulance India network, coordinating with major railway zones and hospitals to enable timely and well-planned medical transfers across states.
@@ -41,7 +41,7 @@ const WhyChooseUs = () => {
 
         <div className="feature-box-1">
           <div className="feature-icon bg-red">
-            <img src="https://img.icons8.com/ios-filled/50/F44336/clock.png" alt="24/7" />
+            <img src="https://img.icons8.com/ios-filled/50/F44336/clock.png" alt="24/7" loading="lazy" decoding="async" />
           </div>
           <h4>Comfortable Journey – 24/7 Care</h4>
           <p> Every train ambulance service is managed to provide a smooth, stable, and comfortable experience for patients and accompanying family members, with uninterrupted medical attention throughout the transfer.
@@ -50,7 +50,7 @@ const WhyChooseUs = () => {
 
         <div className="feature-box-1">
           <div className="feature-icon bg-lightgreen">
-            <img src="https://img.icons8.com/ios-filled/50/4CAF50/phone.png" alt="connectivity" />
+            <img src="https://img.icons8.com/ios-filled/50/4CAF50/phone.png" alt="connectivity" loading="lazy" decoding="async" />
           </div>
           <h4>24/7 Coordination & Support</h4>
           <p>
